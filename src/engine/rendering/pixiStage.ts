@@ -6,6 +6,7 @@ import type {
   CharacterId,
   CharacterPosition,
   GameConfig,
+  MusicCategory,
   Scene,
   SceneCharacterPlacement,
 } from '../../types/game';
@@ -52,8 +53,10 @@ export class PixiStageManager {
   private vignetteOverlay: Graphics | null = null;
   private fadeOverlay: Graphics | null = null;
   private speakerGlow: Graphics | null = null;
+  private atmosphereLayer: Container | null = null;
   private characterNodes = new Map<Exclude<CharacterId, 'narrator'>, CharacterNode>();
   private activeTweens: gsap.core.Tween[] = [];
+  private ambientTweens: gsap.core.Tween[] = [];
   private activeSpeaker: CharacterId | null = null;
   private onViewportResize: ((width: number, height: number) => void) | null = null;
 
@@ -144,6 +147,11 @@ export class PixiStageManager {
     const vignette = new Graphics();
     this.layers.environment.addChild(vignette);
     this.vignetteOverlay = vignette;
+
+    const atmosphere = new Container();
+    atmosphere.label = 'atmosphere-motes';
+    this.layers.environment.addChild(atmosphere);
+    this.atmosphereLayer = atmosphere;
 
     const fade = new Graphics();
     fade.alpha = 0;
@@ -242,10 +250,49 @@ export class PixiStageManager {
   ): Promise<void> {
     if (!this.layers) return;
     this.killCharacterTweens();
+    this.killAmbientTweens();
 
     const bgPath = resolveBackgroundPath(scene, registry);
     await this.setBackground(bgPath, registry?.fallbacks?.background);
     await this.setCharacters(scene.characters, config, registry);
+    this.setAtmosphere(scene.audio?.musicCategory);
+  }
+
+  private setAtmosphere(mood?: MusicCategory): void {
+    if (!this.atmosphereLayer) return;
+    this.atmosphereLayer.removeChildren().forEach((c) => c.destroy());
+
+    if (prefersReducedMotion()) return;
+    if (mood !== 'romantic' && mood !== 'cinematic' && mood !== 'emotional') return;
+
+    const { width, height } = this.getViewportSize();
+    const count = 12;
+    const color = mood === 'emotional' ? 0xb8d4f0 : 0xffe4c4;
+    const maxAlpha = mood === 'emotional' ? 0.16 : 0.24;
+
+    for (let i = 0; i < count; i++) {
+      const mote = new Graphics();
+      const radius = 2 + (i % 3) * 1.4;
+      mote.circle(0, 0, radius).fill({ color, alpha: maxAlpha });
+      const startX = ((i + 0.5) / count) * width;
+      const startY = height * (0.2 + ((i * 37) % 60) / 100);
+      mote.position.set(startX, startY);
+      mote.alpha = 0.2;
+      this.atmosphereLayer.addChild(mote);
+
+      this.ambientTweens.push(
+        gsap.to(mote, {
+          y: startY - (18 + (i % 4) * 8),
+          x: startX + (i % 2 === 0 ? 12 : -12),
+          alpha: 0.75,
+          duration: 3.2 + (i % 4) * 0.7,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: (i % 5) * 0.35,
+        })
+      );
+    }
   }
 
   private async setBackground(assetPath: string, fallbackPath?: string): Promise<void> {
@@ -367,7 +414,7 @@ export class PixiStageManager {
 
     this.layoutCharacters();
 
-    // Entrance animation
+    // Entrance animation & subtle idle breathing
     if (!reduced) {
       for (const node of this.characterNodes.values()) {
         const targetX = node.container.x;
@@ -381,6 +428,18 @@ export class PixiStageManager {
             alpha: 1,
             duration: 0.65,
             ease: 'power2.out',
+          })
+        );
+
+        // Subtle idle breathing (lightweight y-offset yoyo)
+        this.ambientTweens.push(
+          gsap.to(node.sprite, {
+            y: -3,
+            duration: 2.6,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: node.id === 'girl' ? 0.6 : 0,
           })
         );
       }
@@ -441,6 +500,7 @@ export class PixiStageManager {
     this.layoutCharacters();
 
     if (!prefersReducedMotion()) {
+      gsap.killTweensOf(node.sprite, 'alpha');
       node.sprite.alpha = 0.78;
       this.trackTween(
         gsap.to(node.sprite, {
@@ -449,7 +509,67 @@ export class PixiStageManager {
           ease: 'power1.out',
         })
       );
+      this.triggerExpressionMotion(characterId, expression);
     }
+  }
+
+  private triggerExpressionMotion(
+    characterId: Exclude<CharacterId, 'narrator'>,
+    expression: string
+  ): void {
+    const node = this.characterNodes.get(characterId);
+    if (!node || prefersReducedMotion()) return;
+
+    gsap.killTweensOf(node.sprite, 'x');
+    node.sprite.x = 0;
+
+    if (expression === 'shy') {
+      this.trackTween(
+        gsap.to(node.sprite, {
+          x: characterId === 'boy' ? -5 : 5,
+          duration: 0.22,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.inOut',
+        })
+      );
+    } else if (expression === 'surprised') {
+      gsap.killTweensOf(node.container, 'y');
+      const { height } = this.getViewportSize();
+      const baseY = (height * node.resolvedPosition.yPercent) / 100;
+      node.container.y = baseY;
+      this.trackTween(
+        gsap.to(node.container, {
+          y: baseY - 10,
+          duration: 0.14,
+          yoyo: true,
+          repeat: 1,
+          ease: 'power2.out',
+        })
+      );
+    }
+  }
+
+  async playCharacterExit(durationMs = 280): Promise<void> {
+    if (prefersReducedMotion() || this.characterNodes.size === 0) return;
+    const duration = Math.max(0.1, durationMs / 1000);
+    await Promise.all(
+      Array.from(this.characterNodes.values()).map(
+        (node) =>
+          new Promise<void>((resolve) => {
+            const offset = node.resolvedPosition.preset === 'left' ? -24 : 24;
+            this.trackTween(
+              gsap.to(node.container, {
+                x: node.container.x + offset,
+                alpha: 0,
+                duration,
+                ease: 'power2.in',
+                onComplete: resolve,
+              })
+            );
+          })
+      )
+    );
   }
 
   updateSpeakerHighlight(speakerId: CharacterId | null, immediate = false): void {
@@ -470,9 +590,13 @@ export class PixiStageManager {
       node.sprite.tint = targetTint;
 
       if (duration === 0) {
+        gsap.killTweensOf(node.container.scale);
+        gsap.killTweensOf(node.container, 'alpha');
         node.container.scale.set(targetScale);
         node.container.alpha = targetAlpha;
       } else {
+        gsap.killTweensOf(node.container.scale);
+        gsap.killTweensOf(node.container, 'alpha');
         this.trackTween(
           gsap.to(node.container.scale, {
             x: targetScale,
@@ -492,6 +616,7 @@ export class PixiStageManager {
     }
 
     if (this.speakerGlow) {
+      gsap.killTweensOf(this.speakerGlow, 'alpha');
       const activeNode =
         speakerId === 'boy' || speakerId === 'girl' ? this.characterNodes.get(speakerId) : null;
       if (activeNode) {
@@ -560,9 +685,17 @@ export class PixiStageManager {
     this.activeTweens = [];
   }
 
+  private killAmbientTweens(): void {
+    for (const tween of this.ambientTweens) {
+      tween.kill();
+    }
+    this.ambientTweens = [];
+  }
+
   destroy(): void {
     this.destroyed = true;
     this.killCharacterTweens();
+    this.killAmbientTweens();
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;

@@ -264,6 +264,7 @@ export function VisualNovelStage() {
     const durationMs = scene.transition?.durationMs ?? 550;
 
     try {
+      await stage.playCharacterExit(240);
       await stage.fadeOut(durationMs);
       loadedSceneIdRef.current = nextScene.id;
       await stage.loadScene(nextScene, config, assetRegistry);
@@ -363,11 +364,36 @@ export function VisualNovelStage() {
       : 'Next';
 
   const activeVoicePath = dialogue ? resolveDialogueVoicePath(dialogue, assetRegistry) : null;
+  const isRomanticHighlight =
+    dialogue?.soundEffect === 'romantic' ||
+    scene?.id === 'ch03-scene-02' ||
+    scene?.id === 'ch05-scene-02';
+  const showChapterIntro =
+    Boolean(activeChapter) &&
+    currentSceneIndex === 0 &&
+    currentDialogueIndex === 0 &&
+    !isChapterComplete;
 
   return (
-    <main className="relative h-[100dvh] w-screen overflow-hidden bg-[#0b0b12] select-none">
+    <main
+      className="relative h-[100dvh] w-screen overflow-hidden bg-[#0b0b12] select-none"
+      onClick={() => {
+        if (!isTypingComplete && dialogue && !isTransitioning && !isChapterComplete) {
+          unlockAudio();
+          setRevealedCount(dialogue.text.length);
+        }
+      }}
+    >
       {/* Single PixiJS Canvas Host */}
       <div ref={canvasHostRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+
+      {/* Warm romantic confession / ending atmosphere glow */}
+      {isRomanticHighlight && (
+        <div
+          className="pointer-events-none absolute inset-0 z-10 bg-radial from-rose-300/12 via-transparent to-amber-900/15 transition-opacity duration-700"
+          aria-hidden="true"
+        />
+      )}
 
       {/* Subtle cinematic letterbox framing */}
       <div
@@ -389,7 +415,10 @@ export function VisualNovelStage() {
             </span>
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-2">
+          <div
+            className="pointer-events-auto flex items-center gap-2"
+            onClick={(e) => e.stopPropagation()}
+          >
             <AudioSettingsControl
               hasVoiceForLine={Boolean(activeVoicePath)}
               onReplayVoice={() => audioEngine.replayLastVoice()}
@@ -408,6 +437,21 @@ export function VisualNovelStage() {
             </button>
           </div>
         </header>
+      )}
+
+      {/* Subtle Chapter Opening Card on Chapter Start */}
+      {showChapterIntro && activeChapter && (
+        <div
+          key={activeChapter.id}
+          className="animate-bubble-enter pointer-events-none absolute inset-x-0 top-16 z-20 flex justify-center px-4 sm:top-20"
+          aria-hidden="true"
+        >
+          <div className="rounded-full border border-rose-200/20 bg-black/45 px-5 py-1.5 text-center backdrop-blur-md">
+            <span className="text-[11px] font-medium tracking-[0.18em] text-rose-200/90 uppercase">
+              Chapter {activeChapter.order} — {activeChapter.title}
+            </span>
+          </div>
+        </div>
       )}
 
       {/* Accessible Dialogue Overlay */}
@@ -431,7 +475,10 @@ export function VisualNovelStage() {
 
       {/* Romantic Next Button — Bottom-Right Corner */}
       {!isChapterComplete && dialogue && (
-        <div className="absolute bottom-5 right-5 z-40 sm:bottom-7 sm:right-8">
+        <div
+          className="absolute bottom-5 right-5 z-40 sm:bottom-7 sm:right-8"
+          onClick={(e) => e.stopPropagation()}
+        >
           <button
             type="button"
             onClick={handleNext}
@@ -464,7 +511,7 @@ export function VisualNovelStage() {
         >
           <div className="w-full max-w-md rounded-3xl border border-rose-200/25 bg-[#171320]/90 p-8 text-center shadow-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-300/90">
-              Chapter Complete
+              {nextChapter ? 'Chapter Complete' : 'Our Little Universe — Fin'}
             </p>
             <h2
               className="mt-2 text-2xl font-medium text-[#f9f3ef]"
@@ -475,7 +522,7 @@ export function VisualNovelStage() {
             <p className="mt-2 text-sm text-zinc-300/85">
               {nextChapter
                 ? `Chapter ${nextChapter.order} is now unlocked.`
-                : 'All available chapters completed.'}
+                : 'All available chapters completed. Thank you for sharing this story.'}
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               {nextChapter && (
