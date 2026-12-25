@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "backgrounds": {
     "cafe": {
       "id": "cafe",
@@ -37,6 +37,29 @@
       "surprised": "/assets/characters/hana_surprised.svg",
       "shy": "/assets/characters/hana_happy.svg",
       "thoughtful": "/assets/characters/hana_neutral.svg"
+    }
+  },
+  "audio": {
+    "music": {
+      "romantic": "/assets/music/romantic-theme.wav",
+      "playful": "/assets/music/playful-theme.wav",
+      "emotional": "/assets/music/emotional-theme.wav",
+      "cinematic": "/assets/music/cinematic-theme.wav"
+    },
+    "sfx": {
+      "dialogue": "/assets/sound-effects/dialogue-click.wav",
+      "button": "/assets/sound-effects/button-click.wav",
+      "transition": "/assets/sound-effects/scene-transition.wav",
+      "unlock": "/assets/sound-effects/chapter-unlock.wav",
+      "romantic": "/assets/sound-effects/romantic-chime.wav"
+    },
+    "voices": {
+      "boy": {
+        "sample": "/assets/voices/boy/sample-ren.wav"
+      },
+      "girl": {
+        "sample": "/assets/voices/girl/sample-hana.wav"
+      }
     }
   },
   "fallbacks": {

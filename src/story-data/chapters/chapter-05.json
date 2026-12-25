@@ -24,6 +24,10 @@
           "expression": "happy"
         }
       ],
+      "audio": {
+        "musicCategory": "cinematic",
+        "crossfadeMs": 800
+      },
       "transition": {
         "type": "fade",
         "durationMs": 550
@@ -104,6 +108,10 @@
           "expression": "shy"
         }
       ],
+      "audio": {
+        "musicCategory": "cinematic",
+        "crossfadeMs": 800
+      },
       "transition": {
         "type": "fade",
         "durationMs": 650
@@ -135,6 +143,7 @@
           "text": "Enakkum adhe dhaan, Hana. Welcome to our little universe — today, tomorrow, and always.",
           "expression": "smiling",
           "pose": "standing",
+          "soundEffect": "romantic",
           "cameraEffect": {
             "preset": "wide-shot",
             "durationSeconds": 1.3

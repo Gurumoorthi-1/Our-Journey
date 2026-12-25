@@ -1,12 +1,22 @@
 import { ArrowLeft, CheckCircle2, Lock, Play, RotateCcw } from 'lucide-react';
+import { playUiSfx } from '../audio/audioEngine';
 import { useGameStore } from '../state/gameStore';
+import { resolveSfxPath } from '../utils/storyLoader';
+import { AudioSettingsControl } from './AudioSettingsControl';
 
 export function ChapterSelectScreen() {
   const chapters = useGameStore((s) => s.chapters);
+  const assetRegistry = useGameStore((s) => s.assetRegistry);
   const unlockedChapterIds = useGameStore((s) => s.unlockedChapterIds);
   const completedChapterIds = useGameStore((s) => s.completedChapterIds);
+  const unlockAudio = useGameStore((s) => s.unlockAudio);
   const startChapter = useGameStore((s) => s.startChapter);
   const setScreen = useGameStore((s) => s.setScreen);
+
+  const triggerButtonSfx = () => {
+    unlockAudio();
+    playUiSfx(resolveSfxPath('button', assetRegistry), 'ui');
+  };
 
   return (
     <main className="relative flex min-h-[100dvh] w-screen flex-col items-center justify-center overflow-y-auto bg-[#0b0b12] px-4 py-10 text-[#f4f1ee] sm:px-6">
@@ -19,7 +29,10 @@ export function ChapterSelectScreen() {
         <div className="mb-6 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => setScreen('title')}
+            onClick={() => {
+              triggerButtonSfx();
+              setScreen('title');
+            }}
             className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-rose-100 transition-colors hover:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
           >
             <ArrowLeft size={15} aria-hidden="true" />
@@ -33,7 +46,7 @@ export function ChapterSelectScreen() {
             Chapter Selection
           </h1>
 
-          <div className="w-16" aria-hidden="true" />
+          <AudioSettingsControl />
         </div>
 
         <div className="grid gap-4">
@@ -87,7 +100,10 @@ export function ChapterSelectScreen() {
                     {isUnlocked ? (
                       <button
                         type="button"
-                        onClick={() => startChapter(chapter.id)}
+                        onClick={() => {
+                          triggerButtonSfx();
+                          startChapter(chapter.id);
+                        }}
                         className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-rose-200/40 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f5d5c8] px-5 py-2 text-xs font-semibold tracking-wide text-[#3d2530] shadow-md transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
                       >
                         {isCompleted ? (

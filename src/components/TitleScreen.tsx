@@ -1,15 +1,20 @@
 import { useState } from 'react';
 import { BookOpen, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { playUiSfx } from '../audio/audioEngine';
 import { useGameStore } from '../state/gameStore';
+import { resolveSfxPath } from '../utils/storyLoader';
+import { AudioSettingsControl } from './AudioSettingsControl';
 
 export function TitleScreen() {
   const config = useGameStore((s) => s.config);
+  const assetRegistry = useGameStore((s) => s.assetRegistry);
   const chapters = useGameStore((s) => s.chapters);
   const currentChapterId = useGameStore((s) => s.currentChapterId);
   const currentSceneId = useGameStore((s) => s.currentSceneId);
   const hasSavedProgress = useGameStore((s) => s.hasSavedProgress);
   const completedChapterIds = useGameStore((s) => s.completedChapterIds);
 
+  const unlockAudio = useGameStore((s) => s.unlockAudio);
   const continueStory = useGameStore((s) => s.continueStory);
   const startChapter = useGameStore((s) => s.startChapter);
   const setScreen = useGameStore((s) => s.setScreen);
@@ -27,8 +32,16 @@ export function TitleScreen() {
     setConfirmResetOpen(false);
   };
 
+  const triggerButtonSfx = () => {
+    unlockAudio();
+    playUiSfx(resolveSfxPath('button', assetRegistry), 'ui');
+  };
+
   return (
     <main className="relative flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#0b0b12] px-6 text-[#f4f1ee]">
+      <div className="absolute right-5 top-5 z-30">
+        <AudioSettingsControl />
+      </div>
       {/* Soft romantic ambient glow */}
       <div
         className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-rose-400/10 blur-[120px]"
@@ -66,7 +79,10 @@ export function TitleScreen() {
           {hasSavedProgress ? (
             <button
               type="button"
-              onClick={continueStory}
+              onClick={() => {
+                triggerButtonSfx();
+                continueStory();
+              }}
               className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/45 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f5d5c8] px-6 py-3 text-sm font-semibold tracking-wide text-[#3d2530] shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
             >
               <Play size={16} aria-hidden="true" />
@@ -75,7 +91,10 @@ export function TitleScreen() {
           ) : (
             <button
               type="button"
-              onClick={() => startChapter(initialChapterId)}
+              onClick={() => {
+                triggerButtonSfx();
+                startChapter(initialChapterId);
+              }}
               className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/45 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f5d5c8] px-6 py-3 text-sm font-semibold tracking-wide text-[#3d2530] shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
             >
               <Play size={16} aria-hidden="true" />
@@ -85,7 +104,10 @@ export function TitleScreen() {
 
           <button
             type="button"
-            onClick={() => setScreen('chapter-selection')}
+            onClick={() => {
+              triggerButtonSfx();
+              setScreen('chapter-selection');
+            }}
             className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-2.5 text-sm font-medium text-rose-50 transition-all duration-200 hover:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
           >
             <BookOpen size={16} aria-hidden="true" />

@@ -3,9 +3,11 @@ import type {
   Chapter,
   CharacterId,
   CharacterPosition,
+  Dialogue,
   GameConfig,
   Scene,
   SceneCharacterPlacement,
+  SfxEvent,
 } from '../types/game';
 
 const chapterModules = import.meta.glob<Chapter>('../story-data/chapters/*.json');
@@ -128,6 +130,35 @@ export function resolveCharacterFallbackPath(
     registry?.characters[characterId]?.neutral ??
     null
   );
+}
+
+export function resolveSceneMusicPath(
+  scene: Scene,
+  registry?: AssetRegistry | null
+): string | null {
+  if (scene.audio?.music) return scene.audio.music;
+  if (scene.audio?.musicCategory && registry?.audio?.music[scene.audio.musicCategory]) {
+    return registry.audio.music[scene.audio.musicCategory];
+  }
+  return null;
+}
+
+export function resolveDialogueVoicePath(
+  dialogue: Dialogue,
+  registry?: AssetRegistry | null
+): string | null {
+  if (!dialogue.voiceAudio) return null;
+  if (dialogue.voiceAudio.startsWith('/') || dialogue.voiceAudio.startsWith('http')) {
+    return dialogue.voiceAudio;
+  }
+  if (dialogue.speakerId === 'boy' || dialogue.speakerId === 'girl') {
+    return registry?.audio?.voices?.[dialogue.speakerId]?.[dialogue.voiceAudio] ?? null;
+  }
+  return null;
+}
+
+export function resolveSfxPath(event: SfxEvent, registry?: AssetRegistry | null): string | null {
+  return registry?.audio?.sfx[event] ?? null;
 }
 
 export function preloadSceneAssets(

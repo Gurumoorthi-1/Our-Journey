@@ -32,10 +32,21 @@ export interface AssetEntry {
   label?: string;
 }
 
+export type MusicCategory = 'romantic' | 'playful' | 'emotional' | 'cinematic';
+
+export type SfxEvent = 'dialogue' | 'button' | 'transition' | 'unlock' | 'romantic';
+
+export interface AudioRegistry {
+  music: Record<MusicCategory, string>;
+  sfx: Record<SfxEvent, string>;
+  voices?: Partial<Record<Exclude<CharacterId, 'narrator'>, Record<string, string>>>;
+}
+
 export interface AssetRegistry {
   version: string;
   backgrounds: Record<string, AssetEntry>;
   characters: Record<Exclude<CharacterId, 'narrator'>, Record<string, string>>;
+  audio?: AudioRegistry;
   fallbacks?: {
     background?: string;
     character?: Partial<Record<Exclude<CharacterId, 'narrator'>, string>>;
@@ -56,6 +67,7 @@ export interface CameraEffect {
 
 export interface AudioConfig {
   music?: string;
+  musicCategory?: MusicCategory;
   musicVolume?: number;
   ambient?: string;
   ambientVolume?: number;

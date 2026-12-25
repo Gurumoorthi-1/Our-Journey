@@ -1,10 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, RotateCcw, Sparkles } from 'lucide-react';
+import { audioEngine, playUiSfx } from '../audio/audioEngine';
 import { CameraController } from '../camera/cameraController';
 import { prefersReducedMotion } from '../config/constants';
 import { PixiStageManager } from '../engine/rendering/pixiStage';
 import { useGameStore } from '../state/gameStore';
-import { preloadSceneAssets, resolveCharacterPlacement } from '../utils/storyLoader';
+import {
+  preloadSceneAssets,
+  resolveCharacterPlacement,
+  resolveDialogueVoicePath,
+  resolveSceneMusicPath,
+  resolveSfxPath,
+} from '../utils/storyLoader';
+import { AudioSettingsControl } from './AudioSettingsControl';
 import { SpeechBubble } from './SpeechBubble';
 
 export function VisualNovelStage() {
@@ -16,6 +24,9 @@ export function VisualNovelStage() {
   const currentDialogueIndex = useGameStore((s) => s.currentDialogueIndex);
   const isTransitioning = useGameStore((s) => s.isTransitioning);
   const isChapterComplete = useGameStore((s) => s.isChapterComplete);
+  const audioUnlocked = useGameStore((s) => s.audioUnlocked);
+
+  const unlockAudio = useGameStore((s) => s.unlockAudio);
 
   const setDialogueIndex = useGameStore((s) => s.setDialogueIndex);
   const setSceneIndex = useGameStore((s) => s.setSceneIndex);
@@ -79,6 +90,7 @@ export function VisualNovelStage() {
       setStageReady(false);
       camera.dispose();
       stage.destroy();
+      audioEngine.cleanupSceneAudio();
       stageRef.current = null;
       cameraRef.current = null;
       loadedSceneIdRef.current = null;
@@ -135,6 +147,49 @@ export function VisualNovelStage() {
       cancelled = true;
     };
   }, [stageReady, scene, config, assetRegistry, activeChapter, currentSceneIndex]);
+
+  // Play scene background music (crossfades only when track changes)
+  useEffect(() => {
+    if (!audioUnlocked || !scene) return;
+    const musicPath = resolveSceneMusicPath(scene, assetRegistry);
+    if (musicPath) {
+      audioEngine.playMusic(
+        musicPath,
+        scene.audio?.crossfadeMs ?? 650,
+        scene.audio?.musicVolume ?? 1
+      );
+    }
+  }, [audioUnlocked, scene, assetRegistry]);
+
+  // Play optional dialogue voice & dialogue sound effect; stop previous voice on change
+  useEffect(() => {
+    if (!audioUnlocked || !dialogue) return;
+    const voicePath = resolveDialogueVoicePath(dialogue, assetRegistry);
+    if (voicePath) {
+      audioEngine.playVoice(voicePath);
+    } else {
+      audioEngine.stopVoice();
+    }
+
+    if (dialogue.soundEffect) {
+      const sfxKey =
+        dialogue.soundEffect === 'romantic' ||
+        dialogue.soundEffect === 'unlock' ||
+        dialogue.soundEffect === 'transition' ||
+        dialogue.soundEffect === 'button' ||
+        dialogue.soundEffect === 'dialogue'
+          ? dialogue.soundEffect
+          : null;
+      const sfxPath = sfxKey ? resolveSfxPath(sfxKey, assetRegistry) : dialogue.soundEffect;
+      if (sfxPath) {
+        audioEngine.playOneShot(sfxPath, 'sfx');
+      }
+    }
+
+    return () => {
+      audioEngine.stopVoice();
+    };
+  }, [audioUnlocked, dialogue, assetRegistry]);
 
   // Apply dialogue updates: expression, speaker highlight, and camera preset
   useEffect(() => {
@@ -193,6 +248,7 @@ export function VisualNovelStage() {
     if (!activeChapter || !scene || isTransitioning) return;
 
     if (isLastScene) {
+      playUiSfx(resolveSfxPath('unlock', assetRegistry), 'sfx');
       completeCurrentChapter();
       return;
     }
@@ -202,6 +258,7 @@ export function VisualNovelStage() {
     if (!nextScene || !stageRef.current || !config) return;
 
     setIsTransitioning(true);
+    playUiSfx(resolveSfxPath('transition', assetRegistry), 'sfx');
     const stage = stageRef.current;
     const camera = cameraRef.current;
     const durationMs = scene.transition?.durationMs ?? 550;
@@ -242,6 +299,7 @@ export function VisualNovelStage() {
   ]);
 
   const handleNext = useCallback(() => {
+    unlockAudio();
     if (!dialogue || !scene || isTransitioning || isChapterComplete) return;
     if (advanceLockRef.current) return;
 
@@ -249,6 +307,8 @@ export function VisualNovelStage() {
     window.setTimeout(() => {
       advanceLockRef.current = false;
     }, 160);
+
+    playUiSfx(resolveSfxPath('dialogue', assetRegistry), 'ui');
 
     if (!isTypingComplete) {
       setRevealedCount(dialogue.text.length);
@@ -269,6 +329,8 @@ export function VisualNovelStage() {
     isTypingComplete,
     isLastDialogue,
     currentDialogueIndex,
+    assetRegistry,
+    unlockAudio,
     setDialogueIndex,
     setRevealedCount,
     transitionToNextScene,
@@ -300,6 +362,8 @@ export function VisualNovelStage() {
         : 'Next Scene'
       : 'Next';
 
+  const activeVoicePath = dialogue ? resolveDialogueVoicePath(dialogue, assetRegistry) : null;
+
   return (
     <main className="relative h-[100dvh] w-screen overflow-hidden bg-[#0b0b12] select-none">
       {/* Single PixiJS Canvas Host */}
@@ -325,14 +389,24 @@ export function VisualNovelStage() {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setScreen('chapter-selection')}
-            className="pointer-events-auto inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3.5 py-1 text-[11px] font-medium tracking-wider text-rose-100/90 uppercase backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 sm:text-xs"
-          >
-            <BookOpen size={13} aria-hidden="true" />
-            <span>Chapters</span>
-          </button>
+          <div className="pointer-events-auto flex items-center gap-2">
+            <AudioSettingsControl
+              hasVoiceForLine={Boolean(activeVoicePath)}
+              onReplayVoice={() => audioEngine.replayLastVoice()}
+            />
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                playUiSfx(resolveSfxPath('button', assetRegistry), 'ui');
+                setScreen('chapter-selection');
+              }}
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3.5 py-1 text-[11px] font-medium tracking-wider text-rose-100/90 uppercase backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 sm:text-xs"
+            >
+              <BookOpen size={13} aria-hidden="true" />
+              <span>Chapters</span>
+            </button>
+          </div>
         </header>
       )}
 

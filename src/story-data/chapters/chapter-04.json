@@ -24,6 +24,10 @@
           "expression": "angry"
         }
       ],
+      "audio": {
+        "musicCategory": "emotional",
+        "crossfadeMs": 700
+      },
       "transition": {
         "type": "fade",
         "durationMs": 550
@@ -93,6 +97,10 @@
           "expression": "thoughtful"
         }
       ],
+      "audio": {
+        "musicCategory": "emotional",
+        "crossfadeMs": 700
+      },
       "transition": {
         "type": "fade",
         "durationMs": 600

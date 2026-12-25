@@ -3,7 +3,7 @@ import { ChapterSelectScreen } from './components/ChapterSelectScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { VisualNovelStage } from './components/VisualNovelStage';
 import { useGameStore } from './state/gameStore';
-import { loadProgress, sanitizeProgress } from './storage/progressStorage';
+import { loadAudioPreferences, loadProgress, sanitizeProgress } from './storage/progressStorage';
 import { loadAllChapters, loadAssetRegistry, loadGameConfig } from './utils/storyLoader';
 
 export function App() {
@@ -19,10 +19,11 @@ export function App() {
       setLoadStatus('loading');
       try {
         const loadedConfig = await loadGameConfig();
-        const [loadedRegistry, loadedChapters, rawProgress] = await Promise.all([
+        const [loadedRegistry, loadedChapters, rawProgress, savedAudioPrefs] = await Promise.all([
           loadAssetRegistry(),
           loadAllChapters(loadedConfig),
           loadProgress(),
+          loadAudioPreferences(),
         ]);
 
         if (!active) return;
@@ -36,6 +37,7 @@ export function App() {
           loadedChapters,
           loadedConfig.initialChapterId
         );
+        progress.audioPreferences = savedAudioPrefs;
 
         initializeStory(loadedConfig, loadedRegistry, loadedChapters, progress, hadValidSave);
         setLoadStatus('ready');

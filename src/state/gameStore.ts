@@ -1,6 +1,7 @@
 import { create } from 'zustand';
+import { audioEngine } from '../audio/audioEngine';
 import { DEFAULT_AUDIO_PREFERENCES, SAVE_SCHEMA_VERSION } from '../config/constants';
-import { resetProgress, saveProgress } from '../storage/progressStorage';
+import { resetProgress, saveAudioPreferences, saveProgress } from '../storage/progressStorage';
 import type {
   AssetRegistry,
   AudioPreferences,
@@ -29,11 +30,13 @@ export interface GameRuntimeState {
   hasSavedProgress: boolean;
   unlockedChapterIds: string[];
   completedChapterIds: string[];
+  audioUnlocked: boolean;
   audioPreferences: AudioPreferences;
   saveStatus: AsyncStatus;
   loadStatus: AsyncStatus;
 
   setScreen: (screen: GameScreen) => void;
+  unlockAudio: () => void;
   initializeStory: (
     config: GameConfig,
     assetRegistry: AssetRegistry,
@@ -87,11 +90,17 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
   hasSavedProgress: false,
   unlockedChapterIds: ['chapter-01'],
   completedChapterIds: [],
+  audioUnlocked: false,
   audioPreferences: DEFAULT_AUDIO_PREFERENCES,
   saveStatus: 'idle',
   loadStatus: 'idle',
 
   setScreen: (screen) => set({ currentScreen: screen }),
+
+  unlockAudio: () => {
+    audioEngine.unlock();
+    set({ audioUnlocked: true });
+  },
 
   initializeStory: (config, assetRegistry, chapters, progress, hadValidSave) => {
     const chapter = chapters.find((c) => c.id === progress.currentChapterId) ?? chapters[0] ?? null;
@@ -105,6 +114,8 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
       Math.max(0, (scene?.dialogues.length ?? 1) - 1)
     );
     const speaker = scene?.dialogues[dlgIdx]?.speakerId ?? null;
+
+    audioEngine.applyPreferences(progress.audioPreferences);
 
     set({
       config,
@@ -279,9 +290,12 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
   setChapterComplete: (isChapterComplete) => set({ isChapterComplete }),
 
   setAudioPreferences: (prefs) =>
-    set((state) => ({
-      audioPreferences: { ...state.audioPreferences, ...prefs },
-    })),
+    set((state) => {
+      const updated = { ...state.audioPreferences, ...prefs };
+      audioEngine.applyPreferences(updated);
+      void saveAudioPreferences(updated);
+      return { audioPreferences: updated };
+    }),
 
   setLoadStatus: (loadStatus) => set({ loadStatus }),
   setSaveStatus: (saveStatus) => set({ saveStatus }),

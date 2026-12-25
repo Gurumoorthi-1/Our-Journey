@@ -24,6 +24,10 @@
           "expression": "neutral"
         }
       ],
+      "audio": {
+        "musicCategory": "playful",
+        "crossfadeMs": 600
+      },
       "transition": {
         "type": "fade",
         "durationMs": 550
@@ -44,6 +48,7 @@
           "text": "Appada... 15 minutes munnadiye vandhuttom pola. Ivlo neram menu card-aye thiruppi thiruppi padichittu irukken.",
           "expression": "shy",
           "pose": "standing",
+          "voiceAudio": "sample",
           "cameraEffect": {
             "preset": "boy-close-up",
             "durationSeconds": 0.9
@@ -55,6 +60,7 @@
           "text": "Excuse me... Ren dhaane? Sorry, traffic konjam heavy-a irundhuchu. Romba neram wait pannitingala?",
           "expression": "surprised",
           "pose": "standing",
+          "voiceAudio": "sample",
           "cameraEffect": {
             "preset": "girl-close-up",
             "durationSeconds": 0.9
@@ -104,6 +110,10 @@
           "expression": "happy"
         }
       ],
+      "audio": {
+        "musicCategory": "playful",
+        "crossfadeMs": 600
+      },
       "transition": {
         "type": "fade",
         "durationMs": 500

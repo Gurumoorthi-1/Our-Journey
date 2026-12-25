@@ -24,6 +24,10 @@
           "expression": "smiling"
         }
       ],
+      "audio": {
+        "musicCategory": "romantic",
+        "crossfadeMs": 700
+      },
       "transition": {
         "type": "fade",
         "durationMs": 550
@@ -93,6 +97,10 @@
           "expression": "shy"
         }
       ],
+      "audio": {
+        "musicCategory": "romantic",
+        "crossfadeMs": 700
+      },
       "transition": {
         "type": "fade",
         "durationMs": 600
@@ -146,6 +154,7 @@
           "text": "I love you too, Ren. Nee eppovume en little universe-oda favorite part.",
           "expression": "shy",
           "pose": "standing",
+          "soundEffect": "romantic",
           "cameraEffect": {
             "preset": "wide-shot",
             "durationSeconds": 1.2

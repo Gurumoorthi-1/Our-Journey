@@ -24,6 +24,10 @@
           "expression": "happy"
         }
       ],
+      "audio": {
+        "musicCategory": "playful",
+        "crossfadeMs": 600
+      },
       "transition": {
         "type": "fade",
         "durationMs": 550
@@ -105,6 +109,10 @@
           "expression": "neutral"
         }
       ],
+      "audio": {
+        "musicCategory": "romantic",
+        "crossfadeMs": 700
+      },
       "transition": {
         "type": "fade",
         "durationMs": 550
