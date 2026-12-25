@@ -1,0 +1,155 @@
+{
+  "id": "chapter-05",
+  "title": "Our Tomorrow",
+  "description": "Meaningful promises, shared dreams for the future, and a warm cinematic ending.",
+  "order": 5,
+  "scenes": [
+    {
+      "id": "ch05-scene-01",
+      "title": "Sunset Terrace — Promises",
+      "backgroundId": "sunset",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 31 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "smiling"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 69 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "happy"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch05-sc01-dlg01",
+          "speakerId": "narrator",
+          "text": "Sila maasangal kadandhu pochu. Adhe sunset terrace, aana ippo avanga rendu peroda bonding innum strong-a, calm-a maariduchu.",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.2
+          }
+        },
+        {
+          "id": "ch05-sc01-dlg02",
+          "speakerId": "girl",
+          "text": "Ren, namma first meet panna antha Saturday nyabagam irukka? Nee menu card-a padichittu nervous-a ukkaandhirundhadhu?",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch05-sc01-dlg03",
+          "speakerId": "boy",
+          "text": "Haha, adha marakka mudiyuma! Aana antha oru awkward coffee dhaan en life-oda best memory-a aagum-nu naan nenaikave illa.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch05-sc01-dlg04",
+          "speakerId": "boy",
+          "text": "Future-la namma enga ponalum, enna work vandhaalum, weekend-la oru chinna coffee date eppovume miss aaga koodadhu. Deal?",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.95
+          }
+        },
+        {
+          "id": "ch05-sc01-dlg05",
+          "speakerId": "girl",
+          "text": "Deal! Athu mattum illa, namma travel list-la irukura ella places-ukkum onna poganum. Nee camera eduthuttu vaa, naan snacks pack pandren.",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch05-scene-02",
+      "title": "Under the Evening Sky — Our Little Universe",
+      "backgroundId": "sunset",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 34 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "smiling"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 66 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "shy"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 650
+      },
+      "dialogues": [
+        {
+          "id": "ch05-sc02-dlg01",
+          "speakerId": "narrator",
+          "text": "Vaanam muzhukka warm gold light paravidhu. Rendu perum kai korthu nikkuraanga, munnaadi irukura naalai-ya oru pudhu kanavoda paakuraanga.",
+          "cameraEffect": {
+            "preset": "slow-zoom",
+            "durationSeconds": 1.6
+          }
+        },
+        {
+          "id": "ch05-sc02-dlg02",
+          "speakerId": "girl",
+          "text": "Indha ulagam evlo perusa irundhaalum, un kooda irukkura indha chinna space dhaan enakkana ellame, Ren.",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 1.0
+          }
+        },
+        {
+          "id": "ch05-sc02-dlg03",
+          "speakerId": "boy",
+          "text": "Enakkum adhe dhaan, Hana. Welcome to our little universe — today, tomorrow, and always.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.3
+          }
+        },
+        {
+          "id": "ch05-sc02-dlg04",
+          "speakerId": "narrator",
+          "text": "Oru chinna hello-la aarambicha kadhai, ippo oru azhagaana naalaikku kaathirukku. — End of Our Little Universe.",
+          "cameraEffect": {
+            "preset": "fade",
+            "durationSeconds": 1.2
+          }
+        }
+      ]
+    }
+  ]
+}

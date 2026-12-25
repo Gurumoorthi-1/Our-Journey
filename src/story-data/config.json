@@ -1,13 +1,13 @@
 {
-  "title": "OwnStory",
-  "subtitle": "Cinematic Visual Novel Prototype",
-  "version": "0.4.0",
+  "title": "Our Little Universe",
+  "subtitle": "Two hearts, one quiet coffee shop, and a thousand little moments",
+  "version": "1.0.0",
   "initialChapterId": "chapter-01",
   "assetsPath": "assets.json",
   "characters": {
     "boy": {
       "id": "boy",
-      "displayName": "Character A",
+      "displayName": "Ren",
       "defaultPosition": {
         "preset": "left",
         "xPercent": 28,
@@ -34,7 +34,7 @@
     },
     "girl": {
       "id": "girl",
-      "displayName": "Character B",
+      "displayName": "Hana",
       "defaultPosition": {
         "preset": "right",
         "xPercent": 72,
@@ -75,6 +75,16 @@
       "id": "chapter-03",
       "order": 3,
       "path": "chapters/chapter-03.json"
+    },
+    {
+      "id": "chapter-04",
+      "order": 4,
+      "path": "chapters/chapter-04.json"
+    },
+    {
+      "id": "chapter-05",
+      "order": 5,
+      "path": "chapters/chapter-05.json"
     }
   ]
 }

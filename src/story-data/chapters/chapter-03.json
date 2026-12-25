@@ -1,12 +1,12 @@
 {
   "id": "chapter-03",
-  "title": "Chapter 3 — Morning Table",
-  "description": "A quiet morning catch-up at the corner cafe with plans for the week ahead.",
+  "title": "Something More",
+  "description": "Shy glances, unspoken feelings growing stronger, and a quiet confession at sunset.",
   "order": 3,
   "scenes": [
     {
       "id": "ch03-scene-01",
-      "title": "Morning Cafe",
+      "title": "Quiet Café — Unspoken Feelings",
       "backgroundId": "cafe",
       "characters": [
         {
@@ -14,14 +14,14 @@
           "position": { "preset": "left", "xPercent": 28 },
           "visible": true,
           "pose": "standing",
-          "expression": "neutral"
+          "expression": "shy"
         },
         {
           "characterId": "girl",
           "position": { "preset": "right", "xPercent": 72 },
           "visible": true,
           "pose": "standing",
-          "expression": "neutral"
+          "expression": "smiling"
         }
       ],
       "transition": {
@@ -32,7 +32,7 @@
         {
           "id": "ch03-sc01-dlg01",
           "speakerId": "narrator",
-          "text": "Morning sunlight fills the corner cafe, catching the steam rising from two porcelain cups.",
+          "text": "Adhe corner café. Aana indha thadava table naduvula irukura silence-la oru pudhu shyness-um sweetness-um irukku.",
           "cameraEffect": {
             "preset": "wide-shot",
             "durationSeconds": 1.1
@@ -41,8 +41,8 @@
         {
           "id": "ch03-sc01-dlg02",
           "speakerId": "girl",
-          "text": "I brought the notebook with the trail map we talked about yesterday.",
-          "expression": "happy",
+          "text": "Ren, innaikku nee romba quiet-a irukkiye? Enna vishayam, etho solla vandhu yosikira maari irukku.",
+          "expression": "smiling",
           "pose": "standing",
           "cameraEffect": {
             "preset": "girl-close-up",
@@ -52,81 +52,103 @@
         {
           "id": "ch03-sc01-dlg03",
           "speakerId": "boy",
-          "text": "That northern loop looks promising—especially the overlook near the cedar grove.",
-          "expression": "thoughtful",
+          "text": "Illa... naan just observe pannittu irundhen. Nee sirikkum podhu un hair-a kaadhu pinnadi thalluva-la, adha paathuttu irundhen.",
+          "expression": "shy",
           "pose": "standing",
           "cameraEffect": {
             "preset": "boy-close-up",
-            "durationSeconds": 0.9
+            "durationSeconds": 0.95
           }
         },
         {
           "id": "ch03-sc01-dlg04",
           "speakerId": "girl",
-          "text": "Then it's settled. Let's mark it for Saturday morning.",
-          "expression": "smiling",
+          "text": "Yei... ipdi straight-a sonna naan epdi react pandradhu? Eppovum kindal pandra ennaaye blush panna vachittiye!",
+          "expression": "shy",
           "pose": "standing",
           "cameraEffect": {
-            "preset": "slow-zoom",
-            "durationSeconds": 1.2
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
           }
         }
       ]
     },
     {
       "id": "ch03-scene-02",
-      "title": "Distant Horizon",
+      "title": "Sunset Overlook — Mutual Confession",
       "backgroundId": "sunset",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28 },
+          "position": { "preset": "left", "xPercent": 32 },
           "visible": true,
           "pose": "standing",
-          "expression": "smiling"
+          "expression": "thoughtful"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72 },
+          "position": { "preset": "right", "xPercent": 68 },
           "visible": true,
           "pose": "standing",
-          "expression": "happy"
+          "expression": "shy"
         }
       ],
       "transition": {
         "type": "fade",
-        "durationMs": 550
+        "durationMs": 600
       },
       "dialogues": [
         {
           "id": "ch03-sc02-dlg01",
           "speakerId": "narrator",
-          "text": "With the route planned and the sky wide open ahead, a new chapter waits just beyond the horizon.",
+          "text": "Golden sunset velichathula rendu perum pakkathula nikkuraanga. Kaathu adikkum podhu Ren oru deep breath eduthu Hana-va paakuraan.",
           "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.3
+            "preset": "slow-zoom",
+            "durationSeconds": 1.4
           }
         },
         {
           "id": "ch03-sc02-dlg02",
           "speakerId": "boy",
-          "text": "Looking forward to the next trip.",
-          "expression": "smiling",
+          "text": "Hana, naan onnu sollanum. Namma friendship-a naan romba value pandren... aana ippo en manasula adha vida melaya oru feeling vandhuduchu.",
+          "expression": "shy",
           "pose": "standing",
           "cameraEffect": {
             "preset": "boy-close-up",
-            "durationSeconds": 0.9
+            "durationSeconds": 1.0
           }
         },
         {
           "id": "ch03-sc02-dlg03",
+          "speakerId": "boy",
+          "text": "Unna paakama oru naal kooda complete aagadha maari irukku. I really love you, Hana. Unakku time venumna eduthukko, naan pressure panna maatten.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 1.0
+          }
+        },
+        {
+          "id": "ch03-sc02-dlg04",
           "speakerId": "girl",
-          "text": "Me too. Until next time!",
+          "text": "Stupid... ivlo naal wait panna vachittu ippo solriya? Naanum adhe dhaan sollanum-nu evlo naala think pannittu irundhen theriyuma?",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
-            "preset": "fade",
+            "preset": "girl-close-up",
             "durationSeconds": 1.0
+          }
+        },
+        {
+          "id": "ch03-sc02-dlg05",
+          "speakerId": "girl",
+          "text": "I love you too, Ren. Nee eppovume en little universe-oda favorite part.",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.2
           }
         }
       ]

@@ -1,0 +1,147 @@
+{
+  "id": "chapter-04",
+  "title": "Through the Storm",
+  "description": "A small misunderstanding tests their bond, leading to honest tears and gentle reconciliation.",
+  "order": 4,
+  "scenes": [
+    {
+      "id": "ch04-scene-01",
+      "title": "Quiet Café — The Misunderstanding",
+      "backgroundId": "cafe",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 26 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "sad"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 74 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "angry"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch04-sc01-dlg01",
+          "speakerId": "narrator",
+          "text": "Rendu naal proper-a pesaadhadhala oru chinna distance. Innaikku café-la sandhikkum podhu rendu peroda mukathulayum oru tension theriyudhu.",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.1
+          }
+        },
+        {
+          "id": "ch04-sc01-dlg02",
+          "speakerId": "girl",
+          "text": "Ren, unakku work busy-nu puriyudhu. Aana oru chinna message kooda panna mudiyadha alavukku naan important illama poittena?",
+          "expression": "angry",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch04-sc01-dlg03",
+          "speakerId": "boy",
+          "text": "Hana, please... apdi illa. En project deadline collapse aayiduchu, naan romba stress-la irundhen. Unna hurt pannanum-nu naan nenaikave illa.",
+          "expression": "sad",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch04-sc01-dlg04",
+          "speakerId": "girl",
+          "text": "Stress irundha en kitta sollanum Ren, thaniya silent-a maranju pogakoodadhu. Naan romba bayandhutten theriyuma?",
+          "expression": "sad",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch04-scene-02",
+      "title": "Garden Path — Reconciliation",
+      "backgroundId": "garden",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 32 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "sad"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 68 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "thoughtful"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "dialogues": [
+        {
+          "id": "ch04-sc02-dlg01",
+          "speakerId": "narrator",
+          "text": "Café-la irundhu veliya vandhu garden path-la nadakkuraanga. Cool breeze-la konjam manasu aarudhu.",
+          "cameraEffect": {
+            "preset": "pan",
+            "panX": 12,
+            "durationSeconds": 1.3
+          }
+        },
+        {
+          "id": "ch04-sc02-dlg02",
+          "speakerId": "boy",
+          "text": "Nee sonnadhu 100% correct Hana. Enakku problem vandha naan unna burden panna koodadhu-nu thaniya handle panna paathen. Adhu thappu dhaan. I'm really sorry.",
+          "expression": "sad",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.95
+          }
+        },
+        {
+          "id": "ch04-sc02-dlg03",
+          "speakerId": "girl",
+          "text": "Naanum konjam over-a react pannitten pola... un stress puriyama pesitten. Aana ini enna aanalum namma share pannikalam, okay?",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          }
+        },
+        {
+          "id": "ch04-sc02-dlg04",
+          "speakerId": "boy",
+          "text": "Promise. Ini no disappearing acts, no silent walls. Eppovum un kooda dhaan iruppen.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.1
+          }
+        }
+      ]
+    }
+  ]
+}
