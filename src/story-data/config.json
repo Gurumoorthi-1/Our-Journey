@@ -1,7 +1,7 @@
 {
   "title": "OwnStory",
   "subtitle": "Cinematic Visual Novel Prototype",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "initialChapterId": "chapter-01",
   "characters": {
     "boy": {
@@ -38,6 +38,16 @@
       "id": "chapter-01",
       "order": 1,
       "path": "chapters/chapter-01.json"
+    },
+    {
+      "id": "chapter-02",
+      "order": 2,
+      "path": "chapters/chapter-02.json"
+    },
+    {
+      "id": "chapter-03",
+      "order": 3,
+      "path": "chapters/chapter-03.json"
     }
   ]
 }

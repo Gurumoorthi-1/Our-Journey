@@ -15,6 +15,12 @@ export async function loadChapterByPath(relativePath: string): Promise<Chapter |
   return (mod as unknown as { default?: Chapter }).default ?? mod;
 }
 
+export async function loadAllChapters(config: GameConfig): Promise<Chapter[]> {
+  const sortedFiles = [...config.chapterFiles].sort((a, b) => a.order - b.order);
+  const loaded = await Promise.all(sortedFiles.map((entry) => loadChapterByPath(entry.path)));
+  return loaded.filter((ch): ch is Chapter => ch !== null);
+}
+
 const preloadedAssets = new Set<string>();
 
 function preloadImageUrl(url: string): void {

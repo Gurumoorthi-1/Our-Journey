@@ -1,82 +1,125 @@
-import { motion } from 'motion/react';
-import { ArrowLeft, CheckCircle2, Lock, Play } from 'lucide-react';
-import { audioManager } from '../audio/audioManager';
-import { useGameStore } from '../store/useGameStore';
+import { ArrowLeft, CheckCircle2, Lock, Play, RotateCcw } from 'lucide-react';
+import { useGameStore } from '../state/gameStore';
 
 export function ChapterSelectScreen() {
-  const manifest = useGameStore((s) => s.manifest);
+  const chapters = useGameStore((s) => s.chapters);
   const unlockedChapterIds = useGameStore((s) => s.unlockedChapterIds);
   const completedChapterIds = useGameStore((s) => s.completedChapterIds);
-  const selectChapter = useGameStore((s) => s.selectChapter);
-  const goToTitle = useGameStore((s) => s.goToTitle);
-
-  const handleSelect = async (chapterId: string) => {
-    audioManager.unlock();
-    await selectChapter(chapterId);
-  };
+  const startChapter = useGameStore((s) => s.startChapter);
+  const setScreen = useGameStore((s) => s.setScreen);
 
   return (
-    <div className="screen-overlay chapter-screen">
-      {manifest?.titleBackground && (
-        <img src={manifest.titleBackground} alt="" className="screen-bg-img" draggable={false} />
-      )}
-      <div className="screen-scrim screen-scrim-strong" />
+    <main className="relative flex min-h-[100dvh] w-screen flex-col items-center justify-center overflow-y-auto bg-[#0b0b12] px-4 py-10 text-[#f4f1ee] sm:px-6">
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 h-[360px] w-[420px] -translate-x-1/2 rounded-full bg-rose-400/10 blur-[120px]"
+        aria-hidden="true"
+      />
 
-      <div className="chapter-container">
-        <div className="chapter-header">
-          <button type="button" className="btn-ghost" onClick={goToTitle}>
-            <ArrowLeft size={16} />
+      <section className="relative z-10 w-full max-w-2xl">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => setScreen('title')}
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-rose-100 transition-colors hover:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+          >
+            <ArrowLeft size={15} aria-hidden="true" />
             <span>Back</span>
           </button>
-          <h2>Select Chapter</h2>
+
+          <h1
+            className="text-xl font-normal tracking-tight text-[#faf4f0] sm:text-2xl"
+            style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
+          >
+            Chapter Selection
+          </h1>
+
+          <div className="w-16" aria-hidden="true" />
         </div>
 
-        <div className="chapter-grid">
-          {manifest?.chapters.map((chapter, idx) => {
-            const isUnlocked = idx === 0 || unlockedChapterIds.includes(chapter.id);
+        <div className="grid gap-4">
+          {chapters.map((chapter) => {
+            const isUnlocked = unlockedChapterIds.includes(chapter.id);
             const isCompleted = completedChapterIds.includes(chapter.id);
 
             return (
-              <motion.button
+              <article
                 key={chapter.id}
-                type="button"
-                disabled={!isUnlocked}
-                className={`chapter-card ${!isUnlocked ? 'chapter-locked' : ''}`}
-                whileHover={isUnlocked ? { y: -3 } : undefined}
-                whileTap={isUnlocked ? { scale: 0.98 } : undefined}
-                onClick={() => isUnlocked && handleSelect(chapter.id)}
+                className={`rounded-2xl border p-5 transition-all backdrop-blur-md sm:p-6 ${
+                  isUnlocked
+                    ? 'border-rose-200/20 bg-[#171322]/90 shadow-xl'
+                    : 'border-white/8 bg-[#12101a]/60 opacity-65'
+                }`}
               >
-                <div className="chapter-thumb">
-                  {chapter.thumbnail && <img src={chapter.thumbnail} alt="" draggable={false} />}
-                  <span className="chapter-num">Ch. {chapter.number}</span>
-                  {isCompleted && (
-                    <span className="chapter-badge-done" title="Completed">
-                      <CheckCircle2 size={15} />
-                    </span>
-                  )}
-                </div>
-                <div className="chapter-info">
-                  <h3>{chapter.title}</h3>
-                  {chapter.description && <p>{chapter.description}</p>}
-                  <div className="chapter-cta">
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-rose-300/90">
+                        Chapter {chapter.order}
+                      </span>
+
+                      {isCompleted && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                          <CheckCircle2 size={12} aria-hidden="true" />
+                          <span>Completed</span>
+                        </span>
+                      )}
+
+                      {!isUnlocked && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
+                          <Lock size={12} aria-hidden="true" />
+                          <span>Locked</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <h2
+                      className="text-lg font-medium text-[#faf4f0] sm:text-xl"
+                      style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
+                    >
+                      {chapter.title}
+                    </h2>
+                    <p className="text-xs leading-relaxed text-zinc-300/80 sm:text-sm">
+                      {chapter.description}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0">
                     {isUnlocked ? (
-                      <>
-                        <Play size={14} fill="currentColor" />
-                        <span>Play Chapter</span>
-                      </>
+                      <button
+                        type="button"
+                        onClick={() => startChapter(chapter.id)}
+                        className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-rose-200/40 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f5d5c8] px-5 py-2 text-xs font-semibold tracking-wide text-[#3d2530] shadow-md transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+                      >
+                        {isCompleted ? (
+                          <>
+                            <RotateCcw size={14} aria-hidden="true" />
+                            <span>Replay</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play size={14} aria-hidden="true" />
+                            <span>Play</span>
+                          </>
+                        )}
+                      </button>
                     ) : (
-                      <>
-                        <Lock size={14} />
+                      <button
+                        type="button"
+                        disabled
+                        aria-label={`Chapter ${chapter.order} locked`}
+                        className="inline-flex min-h-[42px] cursor-not-allowed items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2 text-xs font-medium text-zinc-400"
+                      >
+                        <Lock size={14} aria-hidden="true" />
                         <span>Locked</span>
-                      </>
+                      </button>
                     )}
                   </div>
                 </div>
-              </motion.button>
+              </article>
             );
           })}
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

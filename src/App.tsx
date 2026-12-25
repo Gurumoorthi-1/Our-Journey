@@ -1,12 +1,16 @@
 import { useEffect } from 'react';
+import { ChapterSelectScreen } from './components/ChapterSelectScreen';
+import { TitleScreen } from './components/TitleScreen';
 import { VisualNovelStage } from './components/VisualNovelStage';
 import { useGameStore } from './state/gameStore';
-import { loadChapterByPath, loadGameConfig } from './utils/storyLoader';
+import { loadProgress, sanitizeProgress } from './storage/progressStorage';
+import { loadAllChapters, loadGameConfig } from './utils/storyLoader';
 
 export function App() {
+  const currentScreen = useGameStore((s) => s.currentScreen);
   const loadStatus = useGameStore((s) => s.loadStatus);
   const setLoadStatus = useGameStore((s) => s.setLoadStatus);
-  const setStoryData = useGameStore((s) => s.setStoryData);
+  const initializeStory = useGameStore((s) => s.initializeStory);
 
   useEffect(() => {
     let active = true;
@@ -15,16 +19,24 @@ export function App() {
       setLoadStatus('loading');
       try {
         const loadedConfig = await loadGameConfig();
-        const firstChapterPath = loadedConfig.chapterFiles[0]?.path;
-        const loadedChapter = firstChapterPath ? await loadChapterByPath(firstChapterPath) : null;
+        const [loadedChapters, rawProgress] = await Promise.all([
+          loadAllChapters(loadedConfig),
+          loadProgress(),
+        ]);
 
         if (!active) return;
-        if (!loadedChapter) {
+        if (loadedChapters.length === 0) {
           setLoadStatus('error');
           return;
         }
 
-        setStoryData(loadedConfig, loadedChapter);
+        const { progress, hadValidSave } = sanitizeProgress(
+          rawProgress,
+          loadedChapters,
+          loadedConfig.initialChapterId
+        );
+
+        initializeStory(loadedConfig, loadedChapters, progress, hadValidSave);
         setLoadStatus('ready');
       } catch {
         if (active) setLoadStatus('error');
@@ -35,7 +47,7 @@ export function App() {
     return () => {
       active = false;
     };
-  }, [setLoadStatus, setStoryData]);
+  }, [setLoadStatus, initializeStory]);
 
   if (loadStatus === 'error') {
     return (
@@ -51,10 +63,18 @@ export function App() {
     return (
       <main className="flex h-[100dvh] w-screen items-center justify-center bg-[#0b0b12] text-[#f4f1ee]">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-rose-200/80">
-          Preparing Stage…
+          Preparing Story…
         </p>
       </main>
     );
+  }
+
+  if (currentScreen === 'title') {
+    return <TitleScreen />;
+  }
+
+  if (currentScreen === 'chapter-selection') {
+    return <ChapterSelectScreen />;
   }
 
   return <VisualNovelStage />;

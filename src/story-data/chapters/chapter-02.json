@@ -1,0 +1,132 @@
+{
+  "id": "chapter-02",
+  "title": "Chapter 2 — Golden Terrace",
+  "description": "An evening stroll along the upper terrace as dusk settles over the hills.",
+  "order": 2,
+  "scenes": [
+    {
+      "id": "ch02-scene-01",
+      "title": "Upper Terrace",
+      "backgroundAssetPath": "/assets/backgrounds/sunset.svg",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "pose": "standing",
+          "expression": "thoughtful"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "pose": "standing",
+          "expression": "neutral"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch02-sc01-dlg01",
+          "speakerId": "narrator",
+          "text": "Amber light stretches across the stone balustrade as the sun dips toward the distant ridge.",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.1
+          }
+        },
+        {
+          "id": "ch02-sc01-dlg02",
+          "speakerId": "boy",
+          "text": "You can see the entire valley from up here once the afternoon haze clears.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch02-sc01-dlg03",
+          "speakerId": "girl",
+          "text": "And look—the streetlamps along the lower avenue are switching on one by one.",
+          "expression": "surprised",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch02-sc01-dlg04",
+          "speakerId": "boy",
+          "text": "Let's take the eastern steps back toward the main square before it gets dark.",
+          "expression": "neutral",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "slow-zoom",
+            "durationSeconds": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch02-scene-02",
+      "title": "Lantern Path",
+      "backgroundAssetPath": "/assets/backgrounds/garden.svg",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "pose": "standing",
+          "expression": "neutral"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "pose": "standing",
+          "expression": "happy"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch02-sc02-dlg01",
+          "speakerId": "narrator",
+          "text": "Warm lantern light reflects off the damp flagstones along the quiet eastern path.",
+          "cameraEffect": {
+            "preset": "pan",
+            "panX": 14,
+            "durationSeconds": 1.4
+          }
+        },
+        {
+          "id": "ch02-sc02-dlg02",
+          "speakerId": "girl",
+          "text": "That walk was worth it. The evening air feels much fresher down here.",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch02-sc02-dlg03",
+          "speakerId": "boy",
+          "text": "Definitely. Same time tomorrow if the weather stays clear?",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.1
+          }
+        }
+      ]
+    }
+  ]
+}

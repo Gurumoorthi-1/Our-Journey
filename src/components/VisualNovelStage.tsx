@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, RotateCcw, Sparkles } from 'lucide-react';
 import { CameraController } from '../camera/cameraController';
 import { prefersReducedMotion } from '../config/constants';
 import { PixiStageManager } from '../engine/rendering/pixiStage';
@@ -8,6 +8,7 @@ import { preloadSceneAssets } from '../utils/storyLoader';
 import { SpeechBubble } from './SpeechBubble';
 
 export function VisualNovelStage() {
+  const chapters = useGameStore((s) => s.chapters);
   const config = useGameStore((s) => s.config);
   const activeChapter = useGameStore((s) => s.activeChapter);
   const currentSceneIndex = useGameStore((s) => s.currentSceneIndex);
@@ -18,8 +19,10 @@ export function VisualNovelStage() {
   const setDialogueIndex = useGameStore((s) => s.setDialogueIndex);
   const setSceneIndex = useGameStore((s) => s.setSceneIndex);
   const setIsTransitioning = useGameStore((s) => s.setIsTransitioning);
-  const setChapterComplete = useGameStore((s) => s.setChapterComplete);
-  const restartChapter = useGameStore((s) => s.restartChapter);
+  const completeCurrentChapter = useGameStore((s) => s.completeCurrentChapter);
+  const restartCurrentChapter = useGameStore((s) => s.restartCurrentChapter);
+  const startChapter = useGameStore((s) => s.startChapter);
+  const setScreen = useGameStore((s) => s.setScreen);
 
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<PixiStageManager | null>(null);
@@ -162,11 +165,17 @@ export function VisualNovelStage() {
   const isLastDialogue = scene ? currentDialogueIndex >= scene.dialogues.length - 1 : false;
   const isLastScene = activeChapter ? currentSceneIndex >= activeChapter.scenes.length - 1 : true;
 
+  const nextChapter = useMemo(() => {
+    if (!activeChapter) return null;
+    const idx = chapters.findIndex((c) => c.id === activeChapter.id);
+    return idx >= 0 ? (chapters[idx + 1] ?? null) : null;
+  }, [activeChapter, chapters]);
+
   const transitionToNextScene = useCallback(async () => {
     if (!activeChapter || !scene || isTransitioning) return;
 
     if (isLastScene) {
-      setChapterComplete(true);
+      completeCurrentChapter();
       return;
     }
 
@@ -208,7 +217,7 @@ export function VisualNovelStage() {
     isLastScene,
     currentSceneIndex,
     config,
-    setChapterComplete,
+    completeCurrentChapter,
     setIsTransitioning,
     setSceneIndex,
   ]);
@@ -287,15 +296,24 @@ export function VisualNovelStage() {
         aria-hidden="true"
       />
 
-      {/* Minimal Scene Title Indicator */}
+      {/* Minimal Scene Title & Chapters Navigation */}
       {scene && (
-        <header className="pointer-events-none absolute left-4 top-4 z-20 sm:left-7 sm:top-6">
+        <header className="pointer-events-none absolute inset-x-4 top-4 z-20 flex items-center justify-between sm:inset-x-7 sm:top-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3.5 py-1.5 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-rose-300/80" aria-hidden="true" />
             <span className="text-[11px] font-medium tracking-[0.14em] text-rose-100/90 uppercase sm:text-xs">
               {scene.title}
             </span>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setScreen('chapter-selection')}
+            className="pointer-events-auto inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3.5 py-1 text-[11px] font-medium tracking-wider text-rose-100/90 uppercase backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 sm:text-xs"
+          >
+            <BookOpen size={13} aria-hidden="true" />
+            <span>Chapters</span>
+          </button>
         </header>
       )}
 
@@ -353,7 +371,7 @@ export function VisualNovelStage() {
         >
           <div className="w-full max-w-md rounded-3xl border border-rose-200/25 bg-[#171320]/90 p-8 text-center shadow-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-300/90">
-              Scene Complete
+              Chapter Complete
             </p>
             <h2
               className="mt-2 text-2xl font-medium text-[#f9f3ef]"
@@ -361,15 +379,39 @@ export function VisualNovelStage() {
             >
               {activeChapter?.title ?? 'Chapter Complete'}
             </h2>
-            <p className="mt-2 text-sm text-zinc-300/85">End of the Phase 2 prototype sequence.</p>
-            <button
-              type="button"
-              onClick={restartChapter}
-              className="mt-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-rose-200/40 bg-rose-200/90 px-6 py-2.5 text-sm font-semibold text-[#3a222d] shadow-lg transition-all duration-200 hover:scale-[1.03] hover:bg-rose-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
-            >
-              <RotateCcw size={15} aria-hidden="true" />
-              <span>Replay Prototype</span>
-            </button>
+            <p className="mt-2 text-sm text-zinc-300/85">
+              {nextChapter
+                ? `Chapter ${nextChapter.order} is now unlocked.`
+                : 'All available chapters completed.'}
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+              {nextChapter && (
+                <button
+                  type="button"
+                  onClick={() => startChapter(nextChapter.id)}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/40 bg-rose-200/90 px-5 py-2.5 text-sm font-semibold text-[#3a222d] shadow-lg transition-all duration-200 hover:scale-[1.03] hover:bg-rose-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+                >
+                  <span>Next Chapter</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={restartCurrentChapter}
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-5 py-2.5 text-sm font-medium text-rose-50 transition-all duration-200 hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+              >
+                <RotateCcw size={15} aria-hidden="true" />
+                <span>Replay</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setScreen('chapter-selection')}
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-all duration-200 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+              >
+                <BookOpen size={15} aria-hidden="true" />
+                <span>Chapters</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
