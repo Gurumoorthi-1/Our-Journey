@@ -32,7 +32,7 @@ export interface AssetEntry {
   label?: string;
 }
 
-export type MusicCategory = 'romantic' | 'playful' | 'emotional' | 'cinematic';
+export type MusicCategory = 'menu' | 'romantic' | 'playful' | 'emotional' | 'cinematic';
 
 export type SfxEvent = 'dialogue' | 'button' | 'transition' | 'unlock' | 'romantic';
 

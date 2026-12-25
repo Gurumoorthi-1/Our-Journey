@@ -13,17 +13,24 @@ export function ChapterSelectScreen() {
   const startChapter = useGameStore((s) => s.startChapter);
   const setScreen = useGameStore((s) => s.setScreen);
 
+  const menuBgPath = assetRegistry?.backgrounds.menu?.path ?? null;
+
   const triggerButtonSfx = () => {
     unlockAudio();
     playUiSfx(resolveSfxPath('button', assetRegistry), 'ui');
   };
 
   return (
-    <main className="relative flex min-h-[100dvh] w-screen flex-col items-center justify-center overflow-y-auto bg-[#0b0b12] px-4 py-10 text-[#f4f1ee] sm:px-6">
-      <div
-        className="pointer-events-none absolute top-0 left-1/2 h-[360px] w-[420px] -translate-x-1/2 rounded-full bg-rose-400/10 blur-[120px]"
-        aria-hidden="true"
-      />
+    <main className="relative flex min-h-[100dvh] w-screen flex-col items-center justify-center overflow-y-auto bg-[#211620] px-4 py-10 text-[#f4f1ee] sm:px-6">
+      {menuBgPath && (
+        <img
+          src={menuBgPath}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 h-full w-full object-cover object-right opacity-45 blur-[3px] select-none"
+        />
+      )}
+      <div className="pointer-events-none fixed inset-0 bg-[#1c131d]/75" aria-hidden="true" />
 
       <section className="relative z-10 w-full max-w-2xl">
         <div className="mb-6 flex items-center justify-between gap-4">

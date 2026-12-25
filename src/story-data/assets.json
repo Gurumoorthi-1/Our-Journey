@@ -1,6 +1,11 @@
 {
   "version": "1.1.0",
   "backgrounds": {
+    "menu": {
+      "id": "menu",
+      "path": "/assets/backgrounds/menu-bg.jpg",
+      "label": "Menu Sunset"
+    },
     "cafe": {
       "id": "cafe",
       "path": "/assets/backgrounds/cafe.svg",
@@ -41,8 +46,9 @@
   },
   "audio": {
     "music": {
+      "menu": "/assets/music/menu-theme.mp3",
       "romantic": "/assets/music/romantic-theme.wav",
-      "playful": "/assets/music/playful-theme.wav",
+      "playful": "/assets/audio/calm-theme.wav",
       "emotional": "/assets/music/emotional-theme.wav",
       "cinematic": "/assets/music/cinematic-theme.wav"
     },

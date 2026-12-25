@@ -90,7 +90,7 @@ export function VisualNovelStage() {
       setStageReady(false);
       camera.dispose();
       stage.destroy();
-      audioEngine.cleanupSceneAudio();
+      audioEngine.stopVoice();
       stageRef.current = null;
       cameraRef.current = null;
       loadedSceneIdRef.current = null;

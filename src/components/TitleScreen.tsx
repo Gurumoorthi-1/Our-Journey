@@ -26,6 +26,7 @@ export function TitleScreen() {
   const savedScene = savedChapter?.scenes.find((s) => s.id === currentSceneId);
   const initialChapterId = config?.initialChapterId ?? chapters[0]?.id ?? 'chapter-01';
   const canRestart = hasSavedProgress || completedChapterIds.length > 0;
+  const menuBgPath = assetRegistry?.backgrounds.menu?.path ?? null;
 
   const handleConfirmReset = async () => {
     await restartAllProgress();
@@ -38,92 +39,115 @@ export function TitleScreen() {
   };
 
   return (
-    <main className="relative flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#0b0b12] px-6 text-[#f4f1ee]">
+    <main className="relative flex h-[100dvh] w-screen items-center overflow-hidden bg-[#211620] text-[#f4f1ee]">
+      {/* Full-screen sunset couple menu background */}
+      {menuBgPath && (
+        <img
+          src={menuBgPath}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none"
+        />
+      )}
+
+      {/* Smooth left-side dark-plum gradient to cleanly conceal baked-in text and frame our UI */}
+      <div
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{
+          background:
+            'linear-gradient(90deg, #211620 0%, #241822 33%, rgba(36, 24, 34, 0.92) 41%, rgba(36, 24, 34, 0.25) 54%, rgba(36, 24, 34, 0) 68%)',
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 md:hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(33, 22, 32, 0.88) 0%, rgba(33, 22, 32, 0.78) 55%, rgba(33, 22, 32, 0.92) 100%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Top-right Audio Controls */}
       <div className="absolute right-5 top-5 z-30">
         <AudioSettingsControl />
       </div>
-      {/* Soft romantic ambient glow */}
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-rose-400/10 blur-[120px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 right-1/4 h-[320px] w-[320px] rounded-full bg-amber-300/10 blur-[110px]"
-        aria-hidden="true"
-      />
 
-      <section className="relative z-10 w-full max-w-lg rounded-3xl border border-rose-200/15 bg-[#15121e]/85 p-8 text-center shadow-2xl backdrop-blur-md sm:p-10">
-        <div className="inline-flex items-center gap-2 rounded-full border border-rose-200/20 bg-rose-200/10 px-3.5 py-1 text-xs font-medium tracking-[0.18em] text-rose-200 uppercase">
-          <Sparkles size={13} aria-hidden="true" />
-          <span>Interactive Visual Novel</span>
-        </div>
+      {/* Left-aligned Menu Column */}
+      <section className="relative z-10 mx-auto flex w-full max-w-6xl px-6 sm:px-10 md:px-14">
+        <div className="w-full max-w-md text-center md:text-left">
+          <div className="inline-flex items-center gap-2 rounded-full border border-rose-200/25 bg-rose-200/10 px-3.5 py-1 text-[11px] font-medium tracking-[0.18em] text-rose-200 uppercase backdrop-blur-sm">
+            <Sparkles size={13} aria-hidden="true" />
+            <span>Interactive Visual Novel</span>
+          </div>
 
-        <h1
-          className="mt-5 text-4xl font-normal tracking-tight text-[#faf4f0] sm:text-5xl"
-          style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
-        >
-          {config?.title ?? 'OwnStory'}
-        </h1>
-        <p className="mt-2 text-sm text-zinc-300/80">
-          {config?.subtitle ?? 'Cinematic Visual Novel Prototype'}
-        </p>
-
-        {hasSavedProgress && savedChapter && (
-          <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-xs text-rose-100/80">
-            Saved: {savedChapter.title}
-            {savedScene ? ` · ${savedScene.title}` : ''}
-          </p>
-        )}
-
-        <div className="mt-7 flex flex-col gap-3">
-          {hasSavedProgress ? (
-            <button
-              type="button"
-              onClick={() => {
-                triggerButtonSfx();
-                continueStory();
-              }}
-              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/45 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f5d5c8] px-6 py-3 text-sm font-semibold tracking-wide text-[#3d2530] shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
-            >
-              <Play size={16} aria-hidden="true" />
-              <span>Continue</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                triggerButtonSfx();
-                startChapter(initialChapterId);
-              }}
-              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/45 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f5d5c8] px-6 py-3 text-sm font-semibold tracking-wide text-[#3d2530] shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
-            >
-              <Play size={16} aria-hidden="true" />
-              <span>Start Story</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => {
-              triggerButtonSfx();
-              setScreen('chapter-selection');
-            }}
-            className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-2.5 text-sm font-medium text-rose-50 transition-all duration-200 hover:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+          <h1
+            className="mt-4 text-4xl font-normal tracking-tight text-[#fff5ee] drop-shadow-[0_4px_20px_rgba(255,190,165,0.28)] sm:text-5xl"
+            style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
           >
-            <BookOpen size={16} aria-hidden="true" />
-            <span>Chapter Selection</span>
-          </button>
+            {config?.title ?? 'Our Little Universe'}
+          </h1>
+          <p className="mt-2.5 text-sm leading-relaxed text-rose-100/80">
+            {config?.subtitle ?? 'Two hearts, one quiet coffee shop, and a thousand little moments'}
+          </p>
 
-          {canRestart && (
+          {hasSavedProgress && savedChapter && (
+            <p className="mt-5 inline-block rounded-full border border-rose-200/20 bg-black/30 px-4 py-1.5 text-xs text-rose-100/90 backdrop-blur-sm">
+              Saved: {savedChapter.title}
+              {savedScene ? ` · ${savedScene.title}` : ''}
+            </p>
+          )}
+
+          <div className="mt-7 flex flex-col gap-3 sm:max-w-xs md:mx-0 mx-auto">
+            {hasSavedProgress ? (
+              <button
+                type="button"
+                onClick={() => {
+                  triggerButtonSfx();
+                  continueStory();
+                }}
+                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-amber-200/50 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f3d1bd] px-7 py-3 text-sm font-semibold tracking-wider text-[#3d2530] uppercase shadow-[0_10px_28px_-6px_rgba(248,196,178,0.45)] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+              >
+                <Play size={16} aria-hidden="true" />
+                <span>Continue</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  triggerButtonSfx();
+                  startChapter(initialChapterId);
+                }}
+                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-amber-200/50 bg-gradient-to-r from-[#f7d8dc] via-[#fcebe8] to-[#f3d1bd] px-7 py-3 text-sm font-semibold tracking-wider text-[#3d2530] uppercase shadow-[0_10px_28px_-6px_rgba(248,196,178,0.45)] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+              >
+                <Play size={16} aria-hidden="true" />
+                <span>Start Story</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={() => setConfirmResetOpen(true)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-300/20 bg-transparent px-6 py-2 text-xs font-medium tracking-wide text-rose-200/80 transition-colors hover:bg-rose-500/10 hover:text-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+              onClick={() => {
+                triggerButtonSfx();
+                setScreen('chapter-selection');
+              }}
+              className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-rose-100/25 bg-black/35 px-7 py-2.5 text-sm font-medium tracking-wider text-rose-50 uppercase backdrop-blur-md transition-all duration-200 hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
             >
-              <RotateCcw size={14} aria-hidden="true" />
-              <span>Restart Story</span>
+              <BookOpen size={16} aria-hidden="true" />
+              <span>Chapter Selection</span>
             </button>
-          )}
+
+            {canRestart && (
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(true)}
+                className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/20 bg-black/25 px-6 py-2 text-xs font-medium tracking-wider text-rose-200/90 uppercase backdrop-blur-sm transition-colors hover:bg-rose-500/15 hover:text-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Restart Story</span>
+              </button>
+            )}
+          </div>
         </div>
       </section>
 

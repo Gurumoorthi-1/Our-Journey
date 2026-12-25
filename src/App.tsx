@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { audioEngine } from './audio/audioEngine';
 import { ChapterSelectScreen } from './components/ChapterSelectScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { VisualNovelStage } from './components/VisualNovelStage';
@@ -9,8 +10,11 @@ import { loadAllChapters, loadAssetRegistry, loadGameConfig } from './utils/stor
 export function App() {
   const currentScreen = useGameStore((s) => s.currentScreen);
   const loadStatus = useGameStore((s) => s.loadStatus);
+  const audioUnlocked = useGameStore((s) => s.audioUnlocked);
+  const assetRegistry = useGameStore((s) => s.assetRegistry);
   const setLoadStatus = useGameStore((s) => s.setLoadStatus);
   const initializeStory = useGameStore((s) => s.initializeStory);
+  const unlockAudio = useGameStore((s) => s.unlockAudio);
 
   useEffect(() => {
     let active = true;
@@ -51,6 +55,31 @@ export function App() {
       active = false;
     };
   }, [setLoadStatus, initializeStory]);
+
+  // Unlock Web Audio on first user interaction anywhere in the app
+  useEffect(() => {
+    if (audioUnlocked) return;
+    const handleFirstInteraction = () => {
+      unlockAudio();
+    };
+    window.addEventListener('pointerdown', handleFirstInteraction, { once: true });
+    window.addEventListener('keydown', handleFirstInteraction, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    };
+  }, [audioUnlocked, unlockAudio]);
+
+  // Play menu-theme only on menu screens (Title & Chapter Selection); crossfades to scene BGM in-game
+  useEffect(() => {
+    if (loadStatus !== 'ready' || !audioUnlocked) return;
+    if (currentScreen === 'title' || currentScreen === 'chapter-selection') {
+      const menuMusic = assetRegistry?.audio?.music.menu;
+      if (menuMusic) {
+        audioEngine.playMusic(menuMusic, 600);
+      }
+    }
+  }, [loadStatus, audioUnlocked, currentScreen, assetRegistry]);
 
   if (loadStatus === 'error') {
     return (
