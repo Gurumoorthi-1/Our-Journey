@@ -1,0 +1,154 @@
+{
+  "id": "chapter-01",
+  "title": "Chapter 1 — Afternoon Light",
+  "description": "Neutral prototype chapter demonstrating two scenes, expressions, and camera presets.",
+  "order": 1,
+  "scenes": [
+    {
+      "id": "ch01-scene-01",
+      "title": "Corner Cafe",
+      "backgroundAssetPath": "/assets/backgrounds/cafe.svg",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "pose": "standing",
+          "expression": "neutral"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "pose": "standing",
+          "expression": "neutral"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch01-sc01-dlg01",
+          "speakerId": "narrator",
+          "text": "Warm afternoon light filters through the tall cafe windows, casting soft shadows across the wooden tables.",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.1
+          }
+        },
+        {
+          "id": "ch01-sc01-dlg02",
+          "speakerId": "boy",
+          "text": "It is much quieter here than I expected. This corner table has a good view of the street.",
+          "expression": "thoughtful",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch01-sc01-dlg03",
+          "speakerId": "girl",
+          "text": "I thought you might like it. The afternoon breeze usually picks up right around this hour.",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch01-sc01-dlg04",
+          "speakerId": "boy",
+          "text": "Shall we head outside toward the botanical walkway before the sun starts to dip?",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "slow-zoom",
+            "durationSeconds": 1.4
+          }
+        },
+        {
+          "id": "ch01-sc01-dlg05",
+          "speakerId": "girl",
+          "text": "Wait—look at the sky outside. The clouds are turning gold already. Let's go.",
+          "expression": "surprised",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "fade",
+            "durationSeconds": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch01-scene-02",
+      "title": "Garden Walkway",
+      "backgroundAssetPath": "/assets/backgrounds/garden.svg",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "pose": "standing",
+          "expression": "neutral"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "pose": "standing",
+          "expression": "happy"
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "dialogues": [
+        {
+          "id": "ch01-sc02-dlg01",
+          "speakerId": "narrator",
+          "text": "Stepping out onto the stone path, the air carries the cool scent of damp leaves and late-blooming blossoms.",
+          "cameraEffect": {
+            "preset": "pan",
+            "panX": -18,
+            "durationSeconds": 1.5
+          }
+        },
+        {
+          "id": "ch01-sc02-dlg02",
+          "speakerId": "girl",
+          "text": "The lanterns along the garden path are already starting to flicker on.",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch01-sc02-dlg03",
+          "speakerId": "boy",
+          "text": "Everything looks calmer out here. It feels like time slows down a little at dusk.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch01-sc02-dlg04",
+          "speakerId": "girl",
+          "text": "Let's walk to the end of the terrace and watch the evening settle in.",
+          "expression": "neutral",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.2
+          }
+        }
+      ]
+    }
+  ]
+}

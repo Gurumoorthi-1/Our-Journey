@@ -1,0 +1,31 @@
+{
+  "id": "chapter-2",
+  "title": "Lanterns at Dusk",
+  "scenes": [
+    {
+      "id": "ch2-scene-1",
+      "title": "Golden Hour",
+      "background": "./assets/backgrounds/sunset.svg",
+      "music": "./assets/audio/calm-theme.wav",
+      "musicVolume": 0.45,
+      "letterbox": true,
+      "transition": { "type": "fade", "duration": 0.9 },
+      "characters": [
+        { "id": "hana", "position": "center", "expression": "happy", "scale": 1.02 }
+      ],
+      "dialogues": [
+        {
+          "speaker": null,
+          "text": "As dusk settled over the rooftops, the first paper lanterns began to glow.",
+          "camera": { "zoom": 1.05, "panY": -2, "duration": 4 }
+        },
+        {
+          "speaker": "hana",
+          "expression": "happy",
+          "text": "This is where your own story begins. Edit the JSON files in public/story to write your next chapter!",
+          "camera": { "focusSpeaker": true, "zoom": 1.12, "duration": 1.2 }
+        }
+      ]
+    }
+  ]
+}

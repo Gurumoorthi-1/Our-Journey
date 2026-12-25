@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 680">
+  <!-- Hair back -->
+  <path d="M110,170 Q90,320 115,430 L305,430 Q330,320 310,170 Z" fill="#5e3a4c"/>
+  <!-- Body / Coat -->
+  <path d="M85,680 L115,450 Q210,415 305,450 L335,680 Z" fill="#f28fa3"/>
+  <path d="M165,440 L210,540 L255,440 Z" fill="#fff7f9"/>
+  <!-- Neck & Head -->
+  <rect x="190" y="370" width="40" height="75" rx="16" fill="#fde2d4"/>
+  <ellipse cx="210" cy="245" rx="88" ry="102" fill="#fde2d4"/>
+  <!-- Hair front -->
+  <path d="M115,230 Q120,115 210,115 Q300,115 305,230 Q265,175 210,190 Q155,175 115,230 Z" fill="#6d4357"/>
+  <!-- Eyes (neutral) -->
+  <ellipse cx="174" cy="252" rx="11" ry="14" fill="#3a2934"/>
+  <ellipse cx="246" cy="252" rx="11" ry="14" fill="#3a2934"/>
+  <circle cx="178" cy="247" r="4" fill="#ffffff"/>
+  <circle cx="250" cy="247" r="4" fill="#ffffff"/>
+  <!-- Brows -->
+  <path d="M158,228 Q174,222 190,228" fill="none" stroke="#5e3a4c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M230,228 Q246,222 262,228" fill="none" stroke="#5e3a4c" stroke-width="4" stroke-linecap="round"/>
+  <!-- Blush & Mouth -->
+  <ellipse cx="152" cy="276" rx="14" ry="7" fill="#f6a6b2" opacity="0.5"/>
+  <ellipse cx="268" cy="276" rx="14" ry="7" fill="#f6a6b2" opacity="0.5"/>
+  <path d="M196,304 Q210,312 224,304" fill="none" stroke="#a85b67" stroke-width="4" stroke-linecap="round"/>
+</svg>

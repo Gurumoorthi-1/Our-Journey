@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 680">
+  <path d="M110,170 Q90,320 115,430 L305,430 Q330,320 310,170 Z" fill="#5e3a4c"/>
+  <path d="M85,680 L115,450 Q210,415 305,450 L335,680 Z" fill="#f28fa3"/>
+  <path d="M165,440 L210,540 L255,440 Z" fill="#fff7f9"/>
+  <rect x="190" y="370" width="40" height="75" rx="16" fill="#fde2d4"/>
+  <ellipse cx="210" cy="245" rx="88" ry="102" fill="#fde2d4"/>
+  <path d="M115,230 Q120,115 210,115 Q300,115 305,230 Q265,175 210,190 Q155,175 115,230 Z" fill="#6d4357"/>
+  <!-- Wide surprised eyes -->
+  <ellipse cx="174" cy="252" rx="13" ry="17" fill="#3a2934"/>
+  <ellipse cx="246" cy="252" rx="13" ry="17" fill="#3a2934"/>
+  <circle cx="178" cy="245" r="5" fill="#ffffff"/>
+  <circle cx="250" cy="245" r="5" fill="#ffffff"/>
+  <!-- Raised brows -->
+  <path d="M158,216 Q174,206 190,216" fill="none" stroke="#5e3a4c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M230,216 Q246,206 262,216" fill="none" stroke="#5e3a4c" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="152" cy="276" rx="14" ry="7" fill="#f6a6b2" opacity="0.5"/>
+  <ellipse cx="268" cy="276" rx="14" ry="7" fill="#f6a6b2" opacity="0.5"/>
+  <ellipse cx="210" cy="308" rx="10" ry="12" fill="#d96b78"/>
+</svg>

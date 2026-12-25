@@ -1,0 +1,535 @@
+import gsap from 'gsap';
+import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
+import { RENDER_LAYERS, prefersReducedMotion } from '../../config/constants';
+import type { CharacterId, GameConfig, Scene, SceneCharacterPlacement } from '../../types/game';
+import { resolveCharacterSpritePath } from '../../utils/storyLoader';
+
+export interface StageLayers {
+  root: Container;
+  background: Container;
+  environment: Container;
+  characters: Container;
+  highlight: Container;
+  cinematic: Container;
+}
+
+interface CharacterNode {
+  id: Exclude<CharacterId, 'narrator'>;
+  container: Container;
+  sprite: Sprite;
+  placement: SceneCharacterPlacement;
+  currentSpritePath: string | null;
+}
+
+/**
+ * PixiJS v8 2D stage manager with 5 layered containers:
+ * background -> environment -> characters -> highlight -> cinematic.
+ * Manages responsive aspect-ratio scaling, expression swaps, speaker highlighting,
+ * entrance animations, and smooth fade transitions.
+ */
+export class PixiStageManager {
+  private app: Application | null = null;
+  private layers: StageLayers | null = null;
+  private resizeObserver: ResizeObserver | null = null;
+  private destroyed = false;
+
+  private textureCache = new Map<string, Texture>();
+  private backgroundSprite: Sprite | null = null;
+  private backgroundFallback: Graphics | null = null;
+  private vignetteOverlay: Graphics | null = null;
+  private fadeOverlay: Graphics | null = null;
+  private speakerGlow: Graphics | null = null;
+  private characterNodes = new Map<Exclude<CharacterId, 'narrator'>, CharacterNode>();
+  private activeTweens: gsap.core.Tween[] = [];
+  private activeSpeaker: CharacterId | null = null;
+  private onViewportResize: ((width: number, height: number) => void) | null = null;
+
+  async init(
+    hostElement: HTMLElement,
+    onResize?: (width: number, height: number) => void
+  ): Promise<StageLayers | null> {
+    this.destroyed = false;
+    this.onViewportResize = onResize ?? null;
+
+    const app = new Application();
+    await app.init({
+      resizeTo: hostElement,
+      backgroundColor: 0x0b0b12,
+      antialias: true,
+      autoDensity: true,
+      resolution: Math.min(window.devicePixelRatio || 1, 2),
+    });
+
+    if (this.destroyed) {
+      app.destroy(true, { children: true });
+      return null;
+    }
+
+    app.canvas.style.position = 'absolute';
+    app.canvas.style.inset = '0';
+    app.canvas.style.display = 'block';
+    app.canvas.style.width = '100%';
+    app.canvas.style.height = '100%';
+    hostElement.replaceChildren(app.canvas);
+
+    const root = new Container();
+    root.label = 'camera-root';
+
+    const background = new Container();
+    background.label = RENDER_LAYERS.BACKGROUND;
+
+    const environment = new Container();
+    environment.label = RENDER_LAYERS.ENVIRONMENT;
+
+    const characters = new Container();
+    characters.label = RENDER_LAYERS.CHARACTERS;
+    characters.sortableChildren = true;
+
+    const highlight = new Container();
+    highlight.label = RENDER_LAYERS.HIGHLIGHT;
+
+    const cinematic = new Container();
+    cinematic.label = RENDER_LAYERS.CINEMATIC;
+
+    root.addChild(background, environment, characters, highlight);
+    app.stage.addChild(root, cinematic);
+
+    this.app = app;
+    this.layers = { root, background, environment, characters, highlight, cinematic };
+
+    this.initOverlays();
+    this.syncRootPivot();
+
+    this.resizeObserver = new ResizeObserver(() => {
+      this.handleResize();
+    });
+    this.resizeObserver.observe(hostElement);
+
+    return this.layers;
+  }
+
+  getViewportSize(): { width: number; height: number } {
+    if (!this.app) return { width: 1280, height: 720 };
+    return {
+      width: Math.max(1, this.app.screen.width),
+      height: Math.max(1, this.app.screen.height),
+    };
+  }
+
+  getLayers(): StageLayers | null {
+    return this.layers;
+  }
+
+  private initOverlays(): void {
+    if (!this.layers) return;
+
+    const glow = new Graphics();
+    glow.alpha = 0;
+    this.layers.highlight.addChild(glow);
+    this.speakerGlow = glow;
+
+    const vignette = new Graphics();
+    this.layers.environment.addChild(vignette);
+    this.vignetteOverlay = vignette;
+
+    const fade = new Graphics();
+    fade.alpha = 0;
+    this.layers.cinematic.addChild(fade);
+    this.fadeOverlay = fade;
+
+    this.redrawOverlays();
+  }
+
+  private syncRootPivot(): void {
+    if (!this.layers || !this.app) return;
+    const { width, height } = this.getViewportSize();
+    this.layers.root.pivot.set(width / 2, height / 2);
+    this.layers.root.position.set(width / 2, height / 2);
+  }
+
+  private redrawOverlays(): void {
+    const { width, height } = this.getViewportSize();
+
+    if (this.vignetteOverlay) {
+      this.vignetteOverlay.clear();
+      // Subtle warm romantic top/bottom edge framing
+      this.vignetteOverlay.rect(0, 0, width, height * 0.14).fill({ color: 0x0b0b12, alpha: 0.24 });
+      this.vignetteOverlay
+        .rect(0, height * 0.78, width, height * 0.22)
+        .fill({ color: 0x0b0b12, alpha: 0.36 });
+    }
+
+    if (this.fadeOverlay) {
+      this.fadeOverlay.clear();
+      this.fadeOverlay.rect(0, 0, width, height).fill({ color: 0x09080f, alpha: 1 });
+    }
+
+    if (this.speakerGlow) {
+      this.speakerGlow.clear();
+      this.speakerGlow
+        .ellipse(0, 0, Math.min(220, width * 0.22), Math.min(300, height * 0.38))
+        .fill({ color: 0xffe6d0, alpha: 0.12 });
+    }
+  }
+
+  private handleResize(): void {
+    if (!this.app || !this.layers) return;
+    this.app.resize();
+    this.syncRootPivot();
+    this.redrawOverlays();
+    this.layoutBackground();
+    this.layoutCharacters();
+    const { width, height } = this.getViewportSize();
+    this.onViewportResize?.(width, height);
+  }
+
+  private async loadTextureSafe(url: string): Promise<Texture | null> {
+    if (!url) return null;
+    const cached = this.textureCache.get(url);
+    if (cached) return cached;
+
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          if (url.toLowerCase().endsWith('.svg')) {
+            const w = img.naturalWidth || img.width || 1600;
+            const h = img.naturalHeight || img.height || 900;
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              resolve(null);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, w, h);
+            const texture = Texture.from(canvas);
+            this.textureCache.set(url, texture);
+            resolve(texture);
+          } else {
+            const texture = Texture.from(img);
+            this.textureCache.set(url, texture);
+            resolve(texture);
+          }
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
+
+  async loadScene(scene: Scene, config: GameConfig): Promise<void> {
+    if (!this.layers) return;
+    this.killCharacterTweens();
+
+    await this.setBackground(scene.backgroundAssetPath);
+    await this.setCharacters(scene.characters, config);
+  }
+
+  private async setBackground(assetPath: string): Promise<void> {
+    if (!this.layers) return;
+
+    if (this.backgroundSprite) {
+      this.layers.background.removeChild(this.backgroundSprite);
+      this.backgroundSprite.destroy();
+      this.backgroundSprite = null;
+    }
+    if (this.backgroundFallback) {
+      this.layers.background.removeChild(this.backgroundFallback);
+      this.backgroundFallback.destroy();
+      this.backgroundFallback = null;
+    }
+
+    const texture = await this.loadTextureSafe(assetPath);
+    if (!this.layers) return;
+
+    if (texture) {
+      const sprite = new Sprite(texture);
+      sprite.anchor.set(0.5);
+      this.layers.background.addChild(sprite);
+      this.backgroundSprite = sprite;
+      this.layoutBackground();
+    } else {
+      const fallback = new Graphics();
+      const { width, height } = this.getViewportSize();
+      fallback.rect(0, 0, width, height).fill({ color: 0x1a1726 });
+      this.layers.background.addChild(fallback);
+      this.backgroundFallback = fallback;
+    }
+  }
+
+  private layoutBackground(): void {
+    const { width, height } = this.getViewportSize();
+    if (this.backgroundSprite && this.backgroundSprite.texture) {
+      const texW = Math.max(1, this.backgroundSprite.texture.width);
+      const texH = Math.max(1, this.backgroundSprite.texture.height);
+      // Slight 1.06x overscan prevents edge gaps during camera pan/zoom
+      const scale = Math.max(width / texW, height / texH) * 1.06;
+      this.backgroundSprite.scale.set(scale);
+      this.backgroundSprite.position.set(width / 2, height / 2);
+    }
+    if (this.backgroundFallback) {
+      this.backgroundFallback.clear();
+      this.backgroundFallback.rect(0, 0, width, height).fill({ color: 0x1a1726 });
+    }
+  }
+
+  private async setCharacters(
+    placements: SceneCharacterPlacement[],
+    config: GameConfig
+  ): Promise<void> {
+    if (!this.layers) return;
+
+    for (const node of this.characterNodes.values()) {
+      this.layers.characters.removeChild(node.container);
+      node.container.destroy({ children: true });
+    }
+    this.characterNodes.clear();
+
+    const reduced = prefersReducedMotion();
+
+    await Promise.all(
+      placements.map(async (placement) => {
+        if (!this.layers) return;
+        const spritePath = resolveCharacterSpritePath(
+          config,
+          placement.characterId,
+          placement.pose,
+          placement.expression
+        );
+        const texture = spritePath ? await this.loadTextureSafe(spritePath) : null;
+        if (!this.layers) return;
+
+        const container = new Container();
+        container.label = `character-${placement.characterId}`;
+
+        const sprite = new Sprite(texture ?? Texture.WHITE);
+        sprite.anchor.set(0.5, 1);
+        if (!texture) {
+          sprite.width = 220;
+          sprite.height = 420;
+          sprite.tint = placement.characterId === 'boy' ? 0x4b6b8a : 0x9b5a6f;
+        }
+
+        container.addChild(sprite);
+        this.layers.characters.addChild(container);
+
+        const node: CharacterNode = {
+          id: placement.characterId,
+          container,
+          sprite,
+          placement,
+          currentSpritePath: spritePath,
+        };
+        this.characterNodes.set(placement.characterId, node);
+      })
+    );
+
+    this.layoutCharacters();
+
+    // Entrance animation
+    if (!reduced) {
+      for (const node of this.characterNodes.values()) {
+        const targetX = node.container.x;
+        const offset = node.placement.position.preset === 'left' ? -36 : 36;
+        node.container.x = targetX + offset;
+        node.container.alpha = 0;
+
+        this.trackTween(
+          gsap.to(node.container, {
+            x: targetX,
+            alpha: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+          })
+        );
+      }
+    }
+  }
+
+  private layoutCharacters(): void {
+    const { width, height } = this.getViewportSize();
+    const isNarrow = width < 640;
+
+    for (const node of this.characterNodes.values()) {
+      const { placement, sprite, container } = node;
+      let xPct = placement.position.xPercent;
+      if (isNarrow) {
+        // Keep left/right characters comfortably inside narrow mobile viewports
+        xPct = placement.characterId === 'boy' ? Math.max(24, xPct) : Math.min(76, xPct);
+      }
+
+      const targetHeight = Math.max(260, Math.min(height * 0.78, isNarrow ? height * 0.68 : 660));
+      const texHeight = Math.max(1, sprite.texture.height);
+      const baseScale = (targetHeight / texHeight) * (placement.position.scale ?? 1);
+      const flip = placement.position.flipX ? -1 : 1;
+
+      sprite.scale.set(baseScale * flip, baseScale);
+
+      const yPct = placement.position.yPercent ?? 100;
+      container.position.set((width * xPct) / 100, (height * yPct) / 100);
+    }
+
+    this.updateSpeakerHighlight(this.activeSpeaker, true);
+  }
+
+  async updateCharacterExpression(
+    characterId: Exclude<CharacterId, 'narrator'>,
+    pose: string,
+    expression: string,
+    config: GameConfig
+  ): Promise<void> {
+    const node = this.characterNodes.get(characterId);
+    if (!node) return;
+
+    const spritePath = resolveCharacterSpritePath(config, characterId, pose, expression);
+    if (!spritePath || spritePath === node.currentSpritePath) return;
+
+    const texture = await this.loadTextureSafe(spritePath);
+    if (!texture || !this.characterNodes.has(characterId)) return;
+
+    node.sprite.texture = texture;
+    node.currentSpritePath = spritePath;
+    this.layoutCharacters();
+
+    if (!prefersReducedMotion()) {
+      node.sprite.alpha = 0.78;
+      this.trackTween(
+        gsap.to(node.sprite, {
+          alpha: 1,
+          duration: 0.22,
+          ease: 'power1.out',
+        })
+      );
+    }
+  }
+
+  updateSpeakerHighlight(speakerId: CharacterId | null, immediate = false): void {
+    this.activeSpeaker = speakerId;
+    const duration = immediate || prefersReducedMotion() ? 0 : 0.35;
+    const hasCharacterSpeaker = speakerId === 'boy' || speakerId === 'girl';
+
+    for (const node of this.characterNodes.values()) {
+      const isSpeaking = speakerId === node.id;
+      const isDimmed = hasCharacterSpeaker && !isSpeaking;
+
+      node.container.zIndex = isSpeaking ? 20 : 10;
+
+      const targetScale = isSpeaking ? 1.04 : isDimmed ? 0.96 : 1.0;
+      const targetAlpha = isDimmed ? 0.78 : 1.0;
+      const targetTint = isDimmed ? 0x8b8696 : 0xffffff;
+
+      node.sprite.tint = targetTint;
+
+      if (duration === 0) {
+        node.container.scale.set(targetScale);
+        node.container.alpha = targetAlpha;
+      } else {
+        this.trackTween(
+          gsap.to(node.container.scale, {
+            x: targetScale,
+            y: targetScale,
+            duration,
+            ease: 'power2.out',
+          })
+        );
+        this.trackTween(
+          gsap.to(node.container, {
+            alpha: targetAlpha,
+            duration,
+            ease: 'power2.out',
+          })
+        );
+      }
+    }
+
+    if (this.speakerGlow) {
+      const activeNode =
+        speakerId === 'boy' || speakerId === 'girl' ? this.characterNodes.get(speakerId) : null;
+      if (activeNode) {
+        const { height } = this.getViewportSize();
+        this.speakerGlow.position.set(
+          activeNode.container.x,
+          activeNode.container.y - height * 0.35
+        );
+        this.trackTween(
+          gsap.to(this.speakerGlow, {
+            alpha: 1,
+            duration,
+            ease: 'power2.out',
+          })
+        );
+      } else {
+        this.trackTween(
+          gsap.to(this.speakerGlow, {
+            alpha: 0,
+            duration,
+            ease: 'power2.out',
+          })
+        );
+      }
+    }
+  }
+
+  async fadeOut(durationMs: number): Promise<void> {
+    if (!this.fadeOverlay) return;
+    const duration = prefersReducedMotion() ? 0 : Math.max(0.1, durationMs / 1000);
+    await new Promise<void>((resolve) => {
+      this.trackTween(
+        gsap.to(this.fadeOverlay!, {
+          alpha: 1,
+          duration,
+          ease: 'power2.inOut',
+          onComplete: resolve,
+        })
+      );
+    });
+  }
+
+  async fadeIn(durationMs: number): Promise<void> {
+    if (!this.fadeOverlay) return;
+    const duration = prefersReducedMotion() ? 0 : Math.max(0.1, durationMs / 1000);
+    await new Promise<void>((resolve) => {
+      this.trackTween(
+        gsap.to(this.fadeOverlay!, {
+          alpha: 0,
+          duration,
+          ease: 'power2.inOut',
+          onComplete: resolve,
+        })
+      );
+    });
+  }
+
+  private trackTween(tween: gsap.core.Tween): void {
+    this.activeTweens.push(tween);
+  }
+
+  private killCharacterTweens(): void {
+    for (const tween of this.activeTweens) {
+      tween.kill();
+    }
+    this.activeTweens = [];
+  }
+
+  destroy(): void {
+    this.destroyed = true;
+    this.killCharacterTweens();
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
+    this.characterNodes.clear();
+    this.textureCache.clear();
+    if (this.app) {
+      this.app.canvas.remove();
+      this.app.destroy(true, { children: true });
+      this.app = null;
+    }
+    this.layers = null;
+  }
+}

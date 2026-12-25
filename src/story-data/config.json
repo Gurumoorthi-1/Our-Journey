@@ -1,0 +1,43 @@
+{
+  "title": "OwnStory",
+  "subtitle": "Cinematic Visual Novel Prototype",
+  "version": "0.2.0",
+  "initialChapterId": "chapter-01",
+  "characters": {
+    "boy": {
+      "id": "boy",
+      "displayName": "Character A",
+      "defaultPose": "standing",
+      "defaultExpression": "neutral",
+      "accentColor": "#3b5978",
+      "bubbleColor": "#f7f9fc",
+      "sprites": {
+        "standing:neutral": "/assets/characters/ren_neutral.svg",
+        "standing:smiling": "/assets/characters/ren_smile.svg",
+        "standing:happy": "/assets/characters/ren_smile.svg",
+        "standing:thoughtful": "/assets/characters/ren_thinking.svg"
+      }
+    },
+    "girl": {
+      "id": "girl",
+      "displayName": "Character B",
+      "defaultPose": "standing",
+      "defaultExpression": "neutral",
+      "accentColor": "#8c4a5e",
+      "bubbleColor": "#fcf7f8",
+      "sprites": {
+        "standing:neutral": "/assets/characters/hana_neutral.svg",
+        "standing:happy": "/assets/characters/hana_happy.svg",
+        "standing:smiling": "/assets/characters/hana_happy.svg",
+        "standing:surprised": "/assets/characters/hana_surprised.svg"
+      }
+    }
+  },
+  "chapterFiles": [
+    {
+      "id": "chapter-01",
+      "order": 1,
+      "path": "chapters/chapter-01.json"
+    }
+  ]
+}
