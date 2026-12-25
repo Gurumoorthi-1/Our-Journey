@@ -1,8 +1,20 @@
 import gsap from 'gsap';
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { RENDER_LAYERS, prefersReducedMotion } from '../../config/constants';
-import type { CharacterId, GameConfig, Scene, SceneCharacterPlacement } from '../../types/game';
-import { resolveCharacterSpritePath } from '../../utils/storyLoader';
+import type {
+  AssetRegistry,
+  CharacterId,
+  CharacterPosition,
+  GameConfig,
+  Scene,
+  SceneCharacterPlacement,
+} from '../../types/game';
+import {
+  resolveBackgroundPath,
+  resolveCharacterFallbackPath,
+  resolveCharacterPlacement,
+  resolveCharacterSpritePath,
+} from '../../utils/storyLoader';
 
 export interface StageLayers {
   root: Container;
@@ -18,6 +30,7 @@ interface CharacterNode {
   container: Container;
   sprite: Sprite;
   placement: SceneCharacterPlacement;
+  resolvedPosition: Required<CharacterPosition>;
   currentSpritePath: string | null;
 }
 
@@ -222,15 +235,20 @@ export class PixiStageManager {
     });
   }
 
-  async loadScene(scene: Scene, config: GameConfig): Promise<void> {
+  async loadScene(
+    scene: Scene,
+    config: GameConfig,
+    registry?: AssetRegistry | null
+  ): Promise<void> {
     if (!this.layers) return;
     this.killCharacterTweens();
 
-    await this.setBackground(scene.backgroundAssetPath);
-    await this.setCharacters(scene.characters, config);
+    const bgPath = resolveBackgroundPath(scene, registry);
+    await this.setBackground(bgPath, registry?.fallbacks?.background);
+    await this.setCharacters(scene.characters, config, registry);
   }
 
-  private async setBackground(assetPath: string): Promise<void> {
+  private async setBackground(assetPath: string, fallbackPath?: string): Promise<void> {
     if (!this.layers) return;
 
     if (this.backgroundSprite) {
@@ -244,7 +262,10 @@ export class PixiStageManager {
       this.backgroundFallback = null;
     }
 
-    const texture = await this.loadTextureSafe(assetPath);
+    let texture = await this.loadTextureSafe(assetPath);
+    if (!texture && fallbackPath && fallbackPath !== assetPath) {
+      texture = await this.loadTextureSafe(fallbackPath);
+    }
     if (!this.layers) return;
 
     if (texture) {
@@ -280,7 +301,8 @@ export class PixiStageManager {
 
   private async setCharacters(
     placements: SceneCharacterPlacement[],
-    config: GameConfig
+    config: GameConfig,
+    registry?: AssetRegistry | null
   ): Promise<void> {
     if (!this.layers) return;
 
@@ -291,17 +313,30 @@ export class PixiStageManager {
     this.characterNodes.clear();
 
     const reduced = prefersReducedMotion();
+    const visiblePlacements = placements.filter((p) => p.visible !== false);
 
     await Promise.all(
-      placements.map(async (placement) => {
+      visiblePlacements.map(async (placement) => {
         if (!this.layers) return;
-        const spritePath = resolveCharacterSpritePath(
+        const charDef = config.characters[placement.characterId];
+        const pose = placement.pose ?? charDef?.defaultPose ?? 'standing';
+        const expression = placement.expression ?? charDef?.defaultExpression ?? 'neutral';
+
+        let spritePath = resolveCharacterSpritePath(
           config,
           placement.characterId,
-          placement.pose,
-          placement.expression
+          pose,
+          expression,
+          registry
         );
-        const texture = spritePath ? await this.loadTextureSafe(spritePath) : null;
+        let texture = spritePath ? await this.loadTextureSafe(spritePath) : null;
+        if (!texture) {
+          const fallbackPath = resolveCharacterFallbackPath(placement.characterId, registry);
+          if (fallbackPath && fallbackPath !== spritePath) {
+            texture = await this.loadTextureSafe(fallbackPath);
+            if (texture) spritePath = fallbackPath;
+          }
+        }
         if (!this.layers) return;
 
         const container = new Container();
@@ -323,6 +358,7 @@ export class PixiStageManager {
           container,
           sprite,
           placement,
+          resolvedPosition: resolveCharacterPlacement(placement, config),
           currentSpritePath: spritePath,
         };
         this.characterNodes.set(placement.characterId, node);
@@ -335,7 +371,7 @@ export class PixiStageManager {
     if (!reduced) {
       for (const node of this.characterNodes.values()) {
         const targetX = node.container.x;
-        const offset = node.placement.position.preset === 'left' ? -36 : 36;
+        const offset = node.resolvedPosition.preset === 'left' ? -36 : 36;
         node.container.x = targetX + offset;
         node.container.alpha = 0;
 
@@ -356,21 +392,21 @@ export class PixiStageManager {
     const isNarrow = width < 640;
 
     for (const node of this.characterNodes.values()) {
-      const { placement, sprite, container } = node;
-      let xPct = placement.position.xPercent;
+      const { resolvedPosition, sprite, container } = node;
+      let xPct = resolvedPosition.xPercent;
       if (isNarrow) {
         // Keep left/right characters comfortably inside narrow mobile viewports
-        xPct = placement.characterId === 'boy' ? Math.max(24, xPct) : Math.min(76, xPct);
+        xPct = node.id === 'boy' ? Math.max(24, xPct) : Math.min(76, xPct);
       }
 
       const targetHeight = Math.max(260, Math.min(height * 0.78, isNarrow ? height * 0.68 : 660));
       const texHeight = Math.max(1, sprite.texture.height);
-      const baseScale = (targetHeight / texHeight) * (placement.position.scale ?? 1);
-      const flip = placement.position.flipX ? -1 : 1;
+      const baseScale = (targetHeight / texHeight) * resolvedPosition.scale;
+      const flip = resolvedPosition.flipX ? -1 : 1;
 
       sprite.scale.set(baseScale * flip, baseScale);
 
-      const yPct = placement.position.yPercent ?? 100;
+      const yPct = resolvedPosition.yPercent;
       container.position.set((width * xPct) / 100, (height * yPct) / 100);
     }
 
@@ -381,15 +417,23 @@ export class PixiStageManager {
     characterId: Exclude<CharacterId, 'narrator'>,
     pose: string,
     expression: string,
-    config: GameConfig
+    config: GameConfig,
+    registry?: AssetRegistry | null
   ): Promise<void> {
     const node = this.characterNodes.get(characterId);
     if (!node) return;
 
-    const spritePath = resolveCharacterSpritePath(config, characterId, pose, expression);
+    let spritePath = resolveCharacterSpritePath(config, characterId, pose, expression, registry);
     if (!spritePath || spritePath === node.currentSpritePath) return;
 
-    const texture = await this.loadTextureSafe(spritePath);
+    let texture = await this.loadTextureSafe(spritePath);
+    if (!texture) {
+      const fallbackPath = resolveCharacterFallbackPath(characterId, registry);
+      if (fallbackPath && fallbackPath !== spritePath) {
+        texture = await this.loadTextureSafe(fallbackPath);
+        if (texture) spritePath = fallbackPath;
+      }
+    }
     if (!texture || !this.characterNodes.has(characterId)) return;
 
     node.sprite.texture = texture;

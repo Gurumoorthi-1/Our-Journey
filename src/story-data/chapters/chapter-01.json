@@ -7,17 +7,23 @@
     {
       "id": "ch01-scene-01",
       "title": "Corner Cafe",
-      "backgroundAssetPath": "/assets/backgrounds/cafe.svg",
+      "backgroundId": "cafe",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "position": { "preset": "left", "xPercent": 28 },
+          "scale": 1,
+          "flipX": false,
+          "visible": true,
           "pose": "standing",
           "expression": "neutral"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "position": { "preset": "right", "xPercent": 72 },
+          "scale": 1,
+          "flipX": false,
+          "visible": true,
           "pose": "standing",
           "expression": "neutral"
         }
@@ -85,17 +91,19 @@
     {
       "id": "ch01-scene-02",
       "title": "Garden Walkway",
-      "backgroundAssetPath": "/assets/backgrounds/garden.svg",
+      "backgroundId": "garden",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "position": { "preset": "left", "xPercent": 28 },
+          "visible": true,
           "pose": "standing",
           "expression": "neutral"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "position": { "preset": "right", "xPercent": 72 },
+          "visible": true,
           "pose": "standing",
           "expression": "happy"
         }

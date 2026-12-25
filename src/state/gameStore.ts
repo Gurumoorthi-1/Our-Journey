@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { DEFAULT_AUDIO_PREFERENCES, SAVE_SCHEMA_VERSION } from '../config/constants';
 import { resetProgress, saveProgress } from '../storage/progressStorage';
 import type {
+  AssetRegistry,
   AudioPreferences,
   Chapter,
   CharacterId,
@@ -15,6 +16,7 @@ export type AsyncStatus = 'idle' | 'loading' | 'saving' | 'ready' | 'error';
 export interface GameRuntimeState {
   currentScreen: GameScreen;
   config: GameConfig | null;
+  assetRegistry: AssetRegistry | null;
   chapters: Chapter[];
   activeChapter: Chapter | null;
   currentChapterId: string | null;
@@ -34,6 +36,7 @@ export interface GameRuntimeState {
   setScreen: (screen: GameScreen) => void;
   initializeStory: (
     config: GameConfig,
+    assetRegistry: AssetRegistry,
     chapters: Chapter[],
     progress: GameProgress,
     hadValidSave: boolean
@@ -71,6 +74,7 @@ function persistState(state: GameRuntimeState): void {
 export const useGameStore = create<GameRuntimeState>((set, get) => ({
   currentScreen: 'title',
   config: null,
+  assetRegistry: null,
   chapters: [],
   activeChapter: null,
   currentChapterId: null,
@@ -89,7 +93,7 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
 
   setScreen: (screen) => set({ currentScreen: screen }),
 
-  initializeStory: (config, chapters, progress, hadValidSave) => {
+  initializeStory: (config, assetRegistry, chapters, progress, hadValidSave) => {
     const chapter = chapters.find((c) => c.id === progress.currentChapterId) ?? chapters[0] ?? null;
     const sceneIdx = Math.max(
       0,
@@ -104,6 +108,7 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
 
     set({
       config,
+      assetRegistry,
       chapters,
       activeChapter: chapter,
       currentChapterId: chapter?.id ?? null,

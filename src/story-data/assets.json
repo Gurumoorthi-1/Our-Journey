@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "backgrounds": {
+    "cafe": {
+      "id": "cafe",
+      "path": "/assets/backgrounds/cafe.svg",
+      "label": "Corner Cafe"
+    },
+    "garden": {
+      "id": "garden",
+      "path": "/assets/backgrounds/garden.svg",
+      "label": "Garden Walkway"
+    },
+    "sunset": {
+      "id": "sunset",
+      "path": "/assets/backgrounds/sunset.svg",
+      "label": "Golden Terrace"
+    }
+  },
+  "characters": {
+    "boy": {
+      "neutral": "/assets/characters/ren_neutral.svg",
+      "happy": "/assets/characters/ren_smile.svg",
+      "smiling": "/assets/characters/ren_smile.svg",
+      "sad": "/assets/characters/ren_thinking.svg",
+      "angry": "/assets/characters/ren_thinking.svg",
+      "surprised": "/assets/characters/ren_neutral.svg",
+      "shy": "/assets/characters/ren_smile.svg",
+      "thoughtful": "/assets/characters/ren_thinking.svg"
+    },
+    "girl": {
+      "neutral": "/assets/characters/hana_neutral.svg",
+      "happy": "/assets/characters/hana_happy.svg",
+      "smiling": "/assets/characters/hana_happy.svg",
+      "sad": "/assets/characters/hana_neutral.svg",
+      "angry": "/assets/characters/hana_surprised.svg",
+      "surprised": "/assets/characters/hana_surprised.svg",
+      "shy": "/assets/characters/hana_happy.svg",
+      "thoughtful": "/assets/characters/hana_neutral.svg"
+    }
+  },
+  "fallbacks": {
+    "background": "/assets/backgrounds/cafe.svg",
+    "character": {
+      "boy": "/assets/characters/ren_neutral.svg",
+      "girl": "/assets/characters/hana_neutral.svg"
+    }
+  }
+}

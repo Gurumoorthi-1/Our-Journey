@@ -4,7 +4,7 @@ import { TitleScreen } from './components/TitleScreen';
 import { VisualNovelStage } from './components/VisualNovelStage';
 import { useGameStore } from './state/gameStore';
 import { loadProgress, sanitizeProgress } from './storage/progressStorage';
-import { loadAllChapters, loadGameConfig } from './utils/storyLoader';
+import { loadAllChapters, loadAssetRegistry, loadGameConfig } from './utils/storyLoader';
 
 export function App() {
   const currentScreen = useGameStore((s) => s.currentScreen);
@@ -19,7 +19,8 @@ export function App() {
       setLoadStatus('loading');
       try {
         const loadedConfig = await loadGameConfig();
-        const [loadedChapters, rawProgress] = await Promise.all([
+        const [loadedRegistry, loadedChapters, rawProgress] = await Promise.all([
+          loadAssetRegistry(),
           loadAllChapters(loadedConfig),
           loadProgress(),
         ]);
@@ -36,7 +37,7 @@ export function App() {
           loadedConfig.initialChapterId
         );
 
-        initializeStory(loadedConfig, loadedChapters, progress, hadValidSave);
+        initializeStory(loadedConfig, loadedRegistry, loadedChapters, progress, hadValidSave);
         setLoadStatus('ready');
       } catch {
         if (active) setLoadStatus('error');

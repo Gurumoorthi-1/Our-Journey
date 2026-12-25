@@ -4,12 +4,13 @@ import { CameraController } from '../camera/cameraController';
 import { prefersReducedMotion } from '../config/constants';
 import { PixiStageManager } from '../engine/rendering/pixiStage';
 import { useGameStore } from '../state/gameStore';
-import { preloadSceneAssets } from '../utils/storyLoader';
+import { preloadSceneAssets, resolveCharacterPlacement } from '../utils/storyLoader';
 import { SpeechBubble } from './SpeechBubble';
 
 export function VisualNovelStage() {
   const chapters = useGameStore((s) => s.chapters);
   const config = useGameStore((s) => s.config);
+  const assetRegistry = useGameStore((s) => s.assetRegistry);
   const activeChapter = useGameStore((s) => s.activeChapter);
   const currentSceneIndex = useGameStore((s) => s.currentSceneIndex);
   const currentDialogueIndex = useGameStore((s) => s.currentDialogueIndex);
@@ -96,21 +97,36 @@ export function VisualNovelStage() {
     async function mountScene() {
       if (!scene || !config) return;
       loadedSceneIdRef.current = scene.id;
-      await stage.loadScene(scene, config);
+      await stage.loadScene(scene, config, assetRegistry);
       if (cancelled) return;
 
-      const firstDlg = scene.dialogues[0];
-      stage.updateSpeakerHighlight(firstDlg?.speakerId ?? null, true);
+      const resumeIdx = useGameStore.getState().currentDialogueIndex;
+      const currentDlg = scene.dialogues[resumeIdx] ?? scene.dialogues[0];
+      if (currentDlg?.speakerId === 'boy' || currentDlg?.speakerId === 'girl') {
+        const charPlacement = scene.characters.find((c) => c.characterId === currentDlg.speakerId);
+        const charDef = config.characters[currentDlg.speakerId];
+        const pose = currentDlg.pose ?? charPlacement?.pose ?? charDef.defaultPose;
+        const expression =
+          currentDlg.expression ?? charPlacement?.expression ?? charDef.defaultExpression;
+        await stage.updateCharacterExpression(
+          currentDlg.speakerId,
+          pose,
+          expression,
+          config,
+          assetRegistry
+        );
+      }
+      stage.updateSpeakerHighlight(currentDlg?.speakerId ?? null, true);
 
       const layers = stage.getLayers();
-      if (layers && camera && firstDlg?.cameraEffect) {
-        camera.applyEffect(layers.root, firstDlg.cameraEffect, stage.getViewportSize());
+      if (layers && camera && currentDlg?.cameraEffect) {
+        camera.applyEffect(layers.root, currentDlg.cameraEffect, stage.getViewportSize());
       }
 
-      preloadSceneAssets(scene, config);
+      preloadSceneAssets(scene, config, assetRegistry);
       const nextScene = activeChapter?.scenes[currentSceneIndex + 1];
       if (nextScene) {
-        preloadSceneAssets(nextScene, config);
+        preloadSceneAssets(nextScene, config, assetRegistry);
       }
     }
 
@@ -118,7 +134,7 @@ export function VisualNovelStage() {
     return () => {
       cancelled = true;
     };
-  }, [stageReady, scene, config, activeChapter, currentSceneIndex]);
+  }, [stageReady, scene, config, assetRegistry, activeChapter, currentSceneIndex]);
 
   // Apply dialogue updates: expression, speaker highlight, and camera preset
   useEffect(() => {
@@ -130,9 +146,11 @@ export function VisualNovelStage() {
 
     if (dialogue.speakerId === 'boy' || dialogue.speakerId === 'girl') {
       const charPlacement = scene.characters.find((c) => c.characterId === dialogue.speakerId);
-      const pose = dialogue.pose ?? charPlacement?.pose ?? 'standing';
-      const expression = dialogue.expression ?? charPlacement?.expression ?? 'neutral';
-      stage.updateCharacterExpression(dialogue.speakerId, pose, expression, config);
+      const charDef = config.characters[dialogue.speakerId];
+      const pose = dialogue.pose ?? charPlacement?.pose ?? charDef.defaultPose;
+      const expression =
+        dialogue.expression ?? charPlacement?.expression ?? charDef.defaultExpression;
+      stage.updateCharacterExpression(dialogue.speakerId, pose, expression, config, assetRegistry);
     }
 
     stage.updateSpeakerHighlight(dialogue.speakerId);
@@ -142,7 +160,7 @@ export function VisualNovelStage() {
       const effect = dialogue.cameraEffect ?? { preset: 'wide-shot' };
       camera.applyEffect(layers.root, effect, stage.getViewportSize());
     }
-  }, [stageReady, scene, dialogue, config]);
+  }, [stageReady, scene, dialogue, config, assetRegistry]);
 
   const speakerDef = useMemo(() => {
     if (!dialogue || !config) return null;
@@ -153,8 +171,8 @@ export function VisualNovelStage() {
   const speakerXPercent = useMemo(() => {
     if (!dialogue || !scene || dialogue.speakerId === 'narrator') return null;
     const placement = scene.characters.find((c) => c.characterId === dialogue.speakerId);
-    return placement ? placement.position.xPercent : 50;
-  }, [dialogue, scene]);
+    return placement ? resolveCharacterPlacement(placement, config).xPercent : 50;
+  }, [dialogue, scene, config]);
 
   const isTypingComplete = useMemo(() => {
     if (!dialogue) return true;
@@ -191,7 +209,7 @@ export function VisualNovelStage() {
     try {
       await stage.fadeOut(durationMs);
       loadedSceneIdRef.current = nextScene.id;
-      await stage.loadScene(nextScene, config);
+      await stage.loadScene(nextScene, config, assetRegistry);
 
       const firstDlg = nextScene.dialogues[0];
       stage.updateSpeakerHighlight(firstDlg?.speakerId ?? null, true);
@@ -217,6 +235,7 @@ export function VisualNovelStage() {
     isLastScene,
     currentSceneIndex,
     config,
+    assetRegistry,
     completeCurrentChapter,
     setIsTransitioning,
     setSceneIndex,

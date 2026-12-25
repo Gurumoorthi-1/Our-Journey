@@ -1,10 +1,23 @@
-import type { Chapter, GameConfig, Scene } from '../types/game';
+import type {
+  AssetRegistry,
+  Chapter,
+  CharacterId,
+  CharacterPosition,
+  GameConfig,
+  Scene,
+  SceneCharacterPlacement,
+} from '../types/game';
 
 const chapterModules = import.meta.glob<Chapter>('../story-data/chapters/*.json');
 
 export async function loadGameConfig(): Promise<GameConfig> {
   const mod = await import('../story-data/config.json');
   return mod.default as GameConfig;
+}
+
+export async function loadAssetRegistry(): Promise<AssetRegistry> {
+  const mod = await import('../story-data/assets.json');
+  return mod.default as AssetRegistry;
 }
 
 export async function loadChapterByPath(relativePath: string): Promise<Chapter | null> {
@@ -26,47 +39,115 @@ const preloadedAssets = new Set<string>();
 function preloadImageUrl(url: string): void {
   if (!url || preloadedAssets.has(url)) return;
   preloadedAssets.add(url);
+  const lower = url.toLowerCase();
   if (
-    url.endsWith('.webp') ||
-    url.endsWith('.png') ||
-    url.endsWith('.jpg') ||
-    url.endsWith('.jpeg') ||
-    url.endsWith('.svg')
+    lower.endsWith('.webp') ||
+    lower.endsWith('.png') ||
+    lower.endsWith('.jpg') ||
+    lower.endsWith('.jpeg') ||
+    lower.endsWith('.svg')
   ) {
     const img = new Image();
     img.src = url;
   }
 }
 
+export function resolveBackgroundPath(scene: Scene, registry?: AssetRegistry | null): string {
+  if (scene.backgroundId && registry?.backgrounds[scene.backgroundId]?.path) {
+    return registry.backgrounds[scene.backgroundId].path;
+  }
+  if (scene.backgroundAssetPath) {
+    return scene.backgroundAssetPath;
+  }
+  return registry?.fallbacks?.background ?? '';
+}
+
+export function resolveCharacterPlacement(
+  placement: SceneCharacterPlacement,
+  config: GameConfig | null
+): Required<CharacterPosition> {
+  const charDef = config?.characters[placement.characterId];
+  const defPos = charDef?.defaultPosition;
+
+  return {
+    preset: placement.position?.preset ?? defPos?.preset ?? 'center',
+    xPercent: placement.position?.xPercent ?? defPos?.xPercent ?? 50,
+    yPercent: placement.position?.yPercent ?? defPos?.yPercent ?? 100,
+    scale: placement.scale ?? placement.position?.scale ?? charDef?.scale ?? defPos?.scale ?? 1,
+    flipX: placement.flipX ?? placement.position?.flipX ?? charDef?.flipX ?? defPos?.flipX ?? false,
+  };
+}
+
 export function resolveCharacterSpritePath(
   config: GameConfig | null,
-  characterId: 'boy' | 'girl',
+  characterId: Exclude<CharacterId, 'narrator'>,
   pose: string,
-  expression: string
+  expression: string,
+  registry?: AssetRegistry | null
 ): string | null {
   const charDef = config?.characters[characterId];
-  if (!charDef) return null;
-  const key = `${pose}:${expression}`;
+  const registryMap = registry?.characters[characterId];
+
+  const resolveFromKey = (key: string): string | null => {
+    const mapped = charDef?.sprites[key];
+    if (mapped) {
+      if (mapped.startsWith('/') || mapped.startsWith('http')) {
+        return mapped;
+      }
+      if (registryMap?.[mapped]) {
+        return registryMap[mapped];
+      }
+    }
+    if (registryMap?.[key]) {
+      return registryMap[key];
+    }
+    return null;
+  };
+
+  const defaultExpr = charDef?.defaultExpression ?? 'neutral';
+  const defaultPose = charDef?.defaultPose ?? 'standing';
+
   return (
-    charDef.sprites[key] ??
-    charDef.sprites[`${charDef.defaultPose}:${expression}`] ??
-    charDef.sprites[`${pose}:${charDef.defaultExpression}`] ??
-    charDef.sprites[`${charDef.defaultPose}:${charDef.defaultExpression}`] ??
-    Object.values(charDef.sprites)[0] ??
+    resolveFromKey(expression) ??
+    resolveFromKey(`${pose}:${expression}`) ??
+    resolveFromKey(`${defaultPose}:${expression}`) ??
+    resolveFromKey(defaultExpr) ??
+    resolveFromKey(`${defaultPose}:${defaultExpr}`) ??
+    resolveFromKey('neutral') ??
+    registry?.fallbacks?.character?.[characterId] ??
     null
   );
 }
 
-export function preloadSceneAssets(scene: Scene, config?: GameConfig | null): void {
-  preloadImageUrl(scene.backgroundAssetPath);
+export function resolveCharacterFallbackPath(
+  characterId: Exclude<CharacterId, 'narrator'>,
+  registry?: AssetRegistry | null
+): string | null {
+  return (
+    registry?.fallbacks?.character?.[characterId] ??
+    registry?.characters[characterId]?.neutral ??
+    null
+  );
+}
+
+export function preloadSceneAssets(
+  scene: Scene,
+  config?: GameConfig | null,
+  registry?: AssetRegistry | null
+): void {
+  const bgPath = resolveBackgroundPath(scene, registry);
+  if (bgPath) preloadImageUrl(bgPath);
 
   if (config) {
     for (const placement of scene.characters) {
+      if (placement.visible === false) continue;
+      const charDef = config.characters[placement.characterId];
       const baseSprite = resolveCharacterSpritePath(
         config,
         placement.characterId,
-        placement.pose,
-        placement.expression
+        placement.pose ?? charDef.defaultPose,
+        placement.expression ?? charDef.defaultExpression,
+        registry
       );
       if (baseSprite) preloadImageUrl(baseSprite);
     }
@@ -75,7 +156,7 @@ export function preloadSceneAssets(scene: Scene, config?: GameConfig | null): vo
       if (dlg.speakerId === 'boy' || dlg.speakerId === 'girl') {
         const pose = dlg.pose ?? config.characters[dlg.speakerId].defaultPose;
         const expr = dlg.expression ?? config.characters[dlg.speakerId].defaultExpression;
-        const sprite = resolveCharacterSpritePath(config, dlg.speakerId, pose, expr);
+        const sprite = resolveCharacterSpritePath(config, dlg.speakerId, pose, expr, registry);
         if (sprite) preloadImageUrl(sprite);
       }
     }

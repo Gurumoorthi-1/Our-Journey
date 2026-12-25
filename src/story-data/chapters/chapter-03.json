@@ -7,17 +7,19 @@
     {
       "id": "ch03-scene-01",
       "title": "Morning Cafe",
-      "backgroundAssetPath": "/assets/backgrounds/cafe.svg",
+      "backgroundId": "cafe",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "position": { "preset": "left", "xPercent": 28 },
+          "visible": true,
           "pose": "standing",
           "expression": "neutral"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "position": { "preset": "right", "xPercent": 72 },
+          "visible": true,
           "pose": "standing",
           "expression": "neutral"
         }
@@ -74,17 +76,19 @@
     {
       "id": "ch03-scene-02",
       "title": "Distant Horizon",
-      "backgroundAssetPath": "/assets/backgrounds/sunset.svg",
+      "backgroundId": "sunset",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28, "scale": 1 },
+          "position": { "preset": "left", "xPercent": 28 },
+          "visible": true,
           "pose": "standing",
           "expression": "smiling"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72, "scale": 1 },
+          "position": { "preset": "right", "xPercent": 72 },
+          "visible": true,
           "pose": "standing",
           "expression": "happy"
         }

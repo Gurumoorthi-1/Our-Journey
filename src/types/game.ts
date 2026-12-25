@@ -3,7 +3,7 @@ export type CharacterId = 'boy' | 'girl' | 'narrator';
 export type CharacterPose = 'standing' | 'sitting' | 'leaning' | 'custom';
 
 export type CharacterExpression =
-  'neutral' | 'happy' | 'smiling' | 'surprised' | 'thoughtful' | 'sad' | 'custom';
+  'neutral' | 'happy' | 'sad' | 'angry' | 'surprised' | 'shy' | 'smiling' | 'thoughtful' | 'custom';
 
 export interface CharacterPosition {
   preset?: 'left' | 'center' | 'right';
@@ -16,11 +16,30 @@ export interface CharacterPosition {
 export interface Character {
   id: CharacterId;
   displayName: string;
+  defaultPosition: CharacterPosition;
+  scale?: number;
+  flipX?: boolean;
   defaultPose: CharacterPose;
   defaultExpression: CharacterExpression;
   sprites: Record<string, string>;
   accentColor?: string;
   bubbleColor?: string;
+}
+
+export interface AssetEntry {
+  id: string;
+  path: string;
+  label?: string;
+}
+
+export interface AssetRegistry {
+  version: string;
+  backgrounds: Record<string, AssetEntry>;
+  characters: Record<Exclude<CharacterId, 'narrator'>, Record<string, string>>;
+  fallbacks?: {
+    background?: string;
+    character?: Partial<Record<Exclude<CharacterId, 'narrator'>, string>>;
+  };
 }
 
 export type CameraPreset =
@@ -63,15 +82,19 @@ export interface Dialogue {
 
 export interface SceneCharacterPlacement {
   characterId: Exclude<CharacterId, 'narrator'>;
-  position: CharacterPosition;
-  pose: CharacterPose;
-  expression: CharacterExpression;
+  position?: Partial<CharacterPosition>;
+  scale?: number;
+  flipX?: boolean;
+  visible?: boolean;
+  pose?: CharacterPose;
+  expression?: CharacterExpression;
 }
 
 export interface Scene {
   id: string;
   title: string;
-  backgroundAssetPath: string;
+  backgroundId?: string;
+  backgroundAssetPath?: string;
   characters: SceneCharacterPlacement[];
   audio?: AudioConfig;
   transition: SceneTransition;
@@ -91,6 +114,7 @@ export interface GameConfig {
   subtitle: string;
   version: string;
   initialChapterId: string;
+  assetsPath?: string;
   characters: Record<Exclude<CharacterId, 'narrator'>, Character>;
   chapterFiles: Array<{
     id: string;
