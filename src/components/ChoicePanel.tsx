@@ -1,0 +1,96 @@
+import { useEffect } from 'react';
+import { HeartHandshake, Smile, Sparkles } from 'lucide-react';
+import type { DialogueChoice, RelationshipTone } from '../types/game';
+
+interface ChoicePanelProps {
+  choices: DialogueChoice[];
+  onSelect: (choice: DialogueChoice) => void;
+  disabled?: boolean;
+}
+
+const TONE_META: Record<
+  RelationshipTone,
+  { badge: string; borderClass: string; badgeClass: string; icon: typeof Smile }
+> = {
+  playful: {
+    badge: 'Playful',
+    borderClass: 'border-amber-200/35 hover:border-amber-200/75 hover:bg-[#2a2029]/95',
+    badgeClass: 'bg-amber-300/15 text-amber-200 border-amber-200/30',
+    icon: Smile,
+  },
+  caring: {
+    badge: 'Caring',
+    borderClass: 'border-sky-200/35 hover:border-sky-200/75 hover:bg-[#1e2330]/95',
+    badgeClass: 'bg-sky-300/15 text-sky-200 border-sky-200/30',
+    icon: HeartHandshake,
+  },
+  romantic: {
+    badge: 'Romantic',
+    borderClass: 'border-rose-200/40 hover:border-rose-200/80 hover:bg-[#2b1a28]/95',
+    badgeClass: 'bg-rose-300/20 text-rose-200 border-rose-200/35',
+    icon: Sparkles,
+  },
+};
+
+export function ChoicePanel({ choices, onSelect, disabled = false }: ChoicePanelProps) {
+  useEffect(() => {
+    if (disabled) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        document.activeElement instanceof HTMLInputElement ||
+        document.activeElement instanceof HTMLTextAreaElement
+      ) {
+        return;
+      }
+      const idx = ['1', '2', '3', '4'].indexOf(e.key);
+      if (idx >= 0 && choices[idx]) {
+        e.preventDefault();
+        onSelect(choices[idx]);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [choices, onSelect, disabled]);
+
+  return (
+    <div
+      className="animate-bubble-enter pointer-events-auto mx-auto mb-3 flex w-full max-w-[min(92vw,36rem)] flex-col gap-2"
+      role="group"
+      aria-label="Dialogue choices"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {choices.map((choice, index) => {
+        const meta = TONE_META[choice.tone] ?? TONE_META.playful;
+        const Icon = meta.icon;
+
+        return (
+          <button
+            key={choice.id}
+            type="button"
+            disabled={disabled}
+            onClick={() => onSelect(choice)}
+            className={`group flex w-full cursor-pointer items-center gap-3 rounded-2xl border bg-[#191423]/88 px-4 py-3 text-left text-[#faf4f0] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 disabled:cursor-not-allowed disabled:opacity-50 ${meta.borderClass}`}
+          >
+            <span
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[11px] font-semibold text-rose-100/90"
+              aria-hidden="true"
+            >
+              {index + 1}
+            </span>
+
+            <span className="min-w-0 flex-1 text-xs leading-snug text-[#fdf6f2] sm:text-sm">
+              {choice.label}
+            </span>
+
+            <span
+              className={`hidden shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] sm:inline-flex ${meta.badgeClass}`}
+            >
+              <Icon size={11} aria-hidden="true" />
+              <span>{meta.badge}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

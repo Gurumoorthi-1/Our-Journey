@@ -5,6 +5,7 @@ import type {
   CharacterPosition,
   Dialogue,
   GameConfig,
+  MemoryEntry,
   Scene,
   SceneCharacterPlacement,
   SfxEvent,
@@ -20,6 +21,28 @@ export async function loadGameConfig(): Promise<GameConfig> {
 export async function loadAssetRegistry(): Promise<AssetRegistry> {
   const mod = await import('../story-data/assets.json');
   return mod.default as AssetRegistry;
+}
+
+export async function loadMemories(): Promise<MemoryEntry[]> {
+  try {
+    const mod = await import('../story-data/memories.json');
+    const data = mod.default as { memories?: MemoryEntry[] } | MemoryEntry[];
+    if (Array.isArray(data)) return data;
+    return Array.isArray(data?.memories) ? data.memories : [];
+  } catch {
+    return [];
+  }
+}
+
+export function resolveMemoryImagePath(
+  memory: MemoryEntry,
+  registry?: AssetRegistry | null
+): string {
+  if (memory.imagePath) return memory.imagePath;
+  if (memory.imageId && registry?.backgrounds[memory.imageId]?.path) {
+    return registry.backgrounds[memory.imageId].path;
+  }
+  return registry?.fallbacks?.background ?? '';
 }
 
 export async function loadChapterByPath(relativePath: string): Promise<Chapter | null> {
@@ -52,6 +75,12 @@ function preloadImageUrl(url: string): void {
     const img = new Image();
     img.src = url;
   }
+}
+
+export function isStageCharacterId(
+  id: string | null | undefined
+): id is Exclude<CharacterId, 'narrator'> {
+  return Boolean(id && id !== 'narrator');
 }
 
 export function resolveBackgroundPath(scene: Scene, registry?: AssetRegistry | null): string {
@@ -143,6 +172,44 @@ export function resolveSceneMusicPath(
   return null;
 }
 
+export function resolveSceneAmbientPath(
+  scene: Scene,
+  registry?: AssetRegistry | null
+): string | null {
+  if (scene.audio?.ambient) return scene.audio.ambient;
+  if (scene.audio?.ambientCategory && registry?.audio?.ambient?.[scene.audio.ambientCategory]) {
+    return registry.audio.ambient[scene.audio.ambientCategory];
+  }
+  return null;
+}
+
+export function resolveDialogueMusicPath(
+  dialogue: Dialogue,
+  variantMusicCategory?: string | null,
+  registry?: AssetRegistry | null
+): string | null {
+  if (variantMusicCategory && registry?.audio?.music) {
+    const map = registry.audio.music as Record<string, string | undefined>;
+    if (map[variantMusicCategory]) return map[variantMusicCategory] ?? null;
+  }
+  if (dialogue.music) return dialogue.music;
+  if (dialogue.musicCategory && registry?.audio?.music[dialogue.musicCategory]) {
+    return registry.audio.music[dialogue.musicCategory];
+  }
+  return null;
+}
+
+export function resolveDialogueAmbientPath(
+  dialogue: Dialogue,
+  registry?: AssetRegistry | null
+): string | null {
+  if (dialogue.ambient) return dialogue.ambient;
+  if (dialogue.ambientCategory && registry?.audio?.ambient?.[dialogue.ambientCategory]) {
+    return registry.audio.ambient[dialogue.ambientCategory];
+  }
+  return null;
+}
+
 export function resolveDialogueVoicePath(
   dialogue: Dialogue,
   registry?: AssetRegistry | null
@@ -151,7 +218,7 @@ export function resolveDialogueVoicePath(
   if (dialogue.voiceAudio.startsWith('/') || dialogue.voiceAudio.startsWith('http')) {
     return dialogue.voiceAudio;
   }
-  if (dialogue.speakerId === 'boy' || dialogue.speakerId === 'girl') {
+  if (dialogue.speakerId !== 'narrator') {
     return registry?.audio?.voices?.[dialogue.speakerId]?.[dialogue.voiceAudio] ?? null;
   }
   return null;
@@ -184,11 +251,29 @@ export function preloadSceneAssets(
     }
 
     for (const dlg of scene.dialogues) {
-      if (dlg.speakerId === 'boy' || dlg.speakerId === 'girl') {
-        const pose = dlg.pose ?? config.characters[dlg.speakerId].defaultPose;
-        const expr = dlg.expression ?? config.characters[dlg.speakerId].defaultExpression;
+      if (dlg.speakerId !== 'narrator') {
+        const charDef = config.characters[dlg.speakerId];
+        if (!charDef) continue;
+        const pose = dlg.pose ?? charDef.defaultPose;
+        const expr = dlg.expression ?? charDef.defaultExpression;
         const sprite = resolveCharacterSpritePath(config, dlg.speakerId, pose, expr, registry);
         if (sprite) preloadImageUrl(sprite);
+      }
+      if (dlg.characterExpressions) {
+        for (const [charId, expr] of Object.entries(dlg.characterExpressions)) {
+          if (!expr) continue;
+          const typedId = charId as Exclude<CharacterId, 'narrator'>;
+          const charDef = config.characters[typedId];
+          if (!charDef) continue;
+          const sprite = resolveCharacterSpritePath(
+            config,
+            typedId,
+            charDef.defaultPose,
+            expr,
+            registry
+          );
+          if (sprite) preloadImageUrl(sprite);
+        }
       }
     }
   }

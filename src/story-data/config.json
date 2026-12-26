@@ -1,13 +1,13 @@
 {
-  "title": "Our Little Universe",
-  "subtitle": "Two hearts, one quiet coffee shop, and a thousand little moments",
-  "version": "1.0.0",
+  "title": "OUR JOURNEY",
+  "subtitle": "1,200 fights, countless memories, and not a single second apart.",
+  "version": "2.0.0",
   "initialChapterId": "chapter-01",
   "assetsPath": "assets.json",
   "characters": {
     "boy": {
       "id": "boy",
-      "displayName": "Ren",
+      "displayName": "Guru",
       "defaultPosition": {
         "preset": "left",
         "xPercent": 28,
@@ -34,7 +34,7 @@
     },
     "girl": {
       "id": "girl",
-      "displayName": "Hana",
+      "displayName": "Gomathi",
       "defaultPosition": {
         "preset": "right",
         "xPercent": 72,
@@ -48,6 +48,87 @@
       "defaultExpression": "neutral",
       "accentColor": "#8c4a5e",
       "bubbleColor": "#fcf7f8",
+      "sprites": {
+        "neutral": "neutral",
+        "happy": "happy",
+        "sad": "sad",
+        "angry": "angry",
+        "surprised": "surprised",
+        "shy": "shy",
+        "smiling": "smiling",
+        "thoughtful": "thoughtful"
+      }
+    },
+    "priya": {
+      "id": "priya",
+      "displayName": "Priya",
+      "defaultPosition": {
+        "preset": "left",
+        "xPercent": 26,
+        "yPercent": 100,
+        "scale": 1,
+        "flipX": false
+      },
+      "scale": 1,
+      "flipX": false,
+      "defaultPose": "standing",
+      "defaultExpression": "neutral",
+      "accentColor": "#5f4b7a",
+      "bubbleColor": "#f7f3fc",
+      "sprites": {
+        "neutral": "neutral",
+        "happy": "happy",
+        "sad": "sad",
+        "angry": "angry",
+        "surprised": "surprised",
+        "shy": "shy",
+        "smiling": "smiling",
+        "thoughtful": "thoughtful"
+      }
+    },
+    "sreeja": {
+      "id": "sreeja",
+      "displayName": "Sreeja",
+      "defaultPosition": {
+        "preset": "center",
+        "xPercent": 50,
+        "yPercent": 100,
+        "scale": 0.92,
+        "flipX": false
+      },
+      "scale": 0.92,
+      "flipX": false,
+      "defaultPose": "standing",
+      "defaultExpression": "neutral",
+      "accentColor": "#456b56",
+      "bubbleColor": "#f2f8f4",
+      "sprites": {
+        "neutral": "neutral",
+        "happy": "happy",
+        "sad": "sad",
+        "angry": "angry",
+        "surprised": "surprised",
+        "shy": "shy",
+        "smiling": "smiling",
+        "thoughtful": "thoughtful"
+      }
+    },
+    "amma": {
+      "id": "amma",
+      "displayName": "Guru's Amma",
+      "defaultPosition": {
+        "preset": "right",
+        "xPercent": 72,
+        "yPercent": 100,
+        "scale": 1,
+        "flipX": false
+      },
+      "scale": 1,
+      "flipX": false,
+      "defaultPose": "standing",
+      "defaultExpression": "neutral",
+      "accentColor": "#823c3a",
+      "bubbleColor": "#fcf4f2",
       "sprites": {
         "neutral": "neutral",
         "happy": "happy",

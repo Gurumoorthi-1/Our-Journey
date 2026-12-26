@@ -1,32 +1,35 @@
 {
   "id": "chapter-01",
-  "title": "The First Hello",
-  "description": "Oru chinna café meeting, konjam awkwardness, neraya sirippu, and a comfortable start.",
+  "title": "First Impression & Classroom Spark",
+  "description": "9th standard — Oru new admission paiyan, oru jolly Kabaddi ponnu, snacks money pause, lip-pull prank, and Maths Sir's lunch box.",
   "order": 1,
   "scenes": [
     {
       "id": "ch01-scene-01",
-      "title": "Corner Café — First Meeting",
-      "backgroundId": "cafe",
+      "title": "School Campus & Ground — First Impressions",
+      "backgroundId": "garden",
+      "unlockMemoryId": "mem-snacks-spark",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28 },
+          "position": { "preset": "left", "xPercent": 26 },
           "visible": true,
           "pose": "standing",
           "expression": "thoughtful"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72 },
+          "position": { "preset": "right", "xPercent": 74 },
           "visible": true,
           "pose": "standing",
-          "expression": "neutral"
+          "expression": "happy"
         }
       ],
       "audio": {
-        "musicCategory": "playful",
-        "crossfadeMs": 600
+        "musicCategory": "school-breeze",
+        "ambientCategory": "campus-breeze",
+        "ambientVolume": 0.45,
+        "crossfadeMs": 700
       },
       "transition": {
         "type": "fade",
@@ -36,63 +39,174 @@
         {
           "id": "ch01-sc01-dlg01",
           "speakerId": "narrator",
-          "text": "Saturday afternoon. Corner café-la filter coffee aroma-oda light warm-a window vazhiya ulla varudhu. Ren already table-la wait pannittu irukaan.",
-          "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.1
-          }
+          "text": "9th standard. School ground-la oru pakkam Kabaddi practice whistle, innoru pakkam football kick sound. Namma kadhai inga dhaan start aagudhu.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
         },
         {
           "id": "ch01-sc01-dlg02",
-          "speakerId": "boy",
-          "text": "Appada... 15 minutes munnadiye vandhuttom pola. Ivlo neram menu card-aye thiruppi thiruppi padichittu irukken.",
-          "expression": "shy",
-          "pose": "standing",
-          "voiceAudio": "sample",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.9
-          }
+          "speakerId": "narrator",
+          "text": "Gomathi already antha school-la padikkira ponnu — jolly-ana character, ella boys kittayum free-a pesuva, konjam mouth-um sharp. Already avalukku oru old love irukku.",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
         },
         {
           "id": "ch01-sc01-dlg03",
           "speakerId": "girl",
-          "text": "Excuse me... Ren dhaane? Sorry, traffic konjam heavy-a irundhuchu. Romba neram wait pannitingala?",
-          "expression": "surprised",
+          "text": "Dei, pass pannu da! Kabaddi court-la namma dhaan mass, adha marakkadheenga — seri vaa, canteen poi edhavadhu saapduvom.",
+          "expression": "happy",
           "pose": "standing",
-          "voiceAudio": "sample",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.9
-          }
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
         },
         {
           "id": "ch01-sc01-dlg04",
-          "speakerId": "boy",
-          "text": "Hana! Illa illa, naanum ippo dhaan vandhen... actually 15 minutes aachu, aana paravailla, coffee innum order pannala.",
-          "expression": "shy",
-          "pose": "standing",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.85
-          }
+          "speakerId": "narrator",
+          "text": "Antha time-la dhaan Guru new admission-a varan — calm-ana paiyan, nalla football player. First rendu varusham avanga oruthara oruthar romba opposite-a paathaanga.",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
         },
         {
           "id": "ch01-sc01-dlg05",
+          "speakerId": "boy",
+          "text": "Mmm... intha ponnu ellar kittayum ivlo saththama pesura, sila vaarthai vera... konjam 'bad girl' type pola. Naan thalliye irukkuradhu dhaan better.",
+          "expression": "thoughtful",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch01-sc01-dlg06",
           "speakerId": "girl",
-          "text": "Haha, honest-a sollitinga! Adhuve oru good start dhaan. Sari, neenga menu-va pathu research mudichitingala illa innum first page-la irukkingala?",
+          "text": "Aana antha pudhu football paiyan... enna setting-a silent-a nikkuraan. Paakka romba nalla paiyan maari irukkaan!",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch01-sc01-dlg07",
+          "speakerId": "narrator",
+          "speakerLabel": "Guru's Friend",
+          "text": "Hey Gomathi, konjam snacks vaanga change irukka? Lunch-ku aprm return pandren!",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc01-dlg08",
+          "speakerId": "girl",
+          "text": "Indhaa da, vachikko. Return panna marandha aprm scene poduven, pathukko!",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.9
-          }
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.8 }
+        },
+        {
+          "id": "ch01-sc01-dlg09",
+          "speakerId": "boy",
+          "text": "Avan aval kitta money vaangittu varaan... seri oru thanks-avadhu sollalama? Illa venaam, shy-a irukku.",
+          "expression": "shy",
+          "pose": "standing",
+          "musicVolume": 0.78,
+          "musicFadeMs": 900,
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch01-sc01-dlg10",
+          "speakerId": "narrator",
+          "text": "Antha naal rendu perum pesalam-nu nenachaanga. Aana oru vaarthai kooda varala — just oru chinna eye-contact mattum dhaan.",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.2 }
         }
       ]
     },
     {
       "id": "ch01-scene-02",
-      "title": "Coffee Table — Breaking the Ice",
+      "title": "9th Classroom — First Questions",
+      "backgroundId": "cafe",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 28 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "neutral"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 72 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "smiling"
+        }
+      ],
+      "audio": {
+        "musicCategory": "classroom-banter",
+        "crossfadeMs": 650
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "dialogues": [
+        {
+          "id": "ch01-sc02-dlg01",
+          "speakerId": "narrator",
+          "text": "Konjam naal kalichu, afternoon period mudinja break time. Classroom bench pakkathula dhaan avanga first proper conversation start aagudhu.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch01-sc02-dlg02",
+          "speakerId": "girl",
+          "text": "Hey, new admission! Indha third sum-ku answer enna vandhuchu? Board-la irundhu ezhudhurathukku munnadiye sir erase pannittaaru.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc02-dlg03",
+          "speakerId": "boy",
+          "text": "Uh... x equals 4 pola. Wait, step-by-step paathu soldren.",
+          "expression": "surprised",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc02-dlg04",
+          "speakerId": "girl",
+          "text": "Oho, smart boy! Naan nenachen football-a mattum dhaan kick pannuva, books-um paappa pola.",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc02-dlg05",
+          "speakerId": "boy",
+          "text": "Konjam padippen. Enakku kooda unna pathi doubt irundhuchu — ground-la mattum dhaan iruppa-nu.",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc02-dlg06",
+          "speakerId": "girl",
+          "text": "Ayyo, thappa judge pannittiye da! Naan ellame balance pannuven — class-la question kettalum answer venum, ground-la match-um venum!",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch01-sc02-dlg07",
+          "speakerId": "boy",
+          "text": "Oh, seri... aprm next question irundha kelunga, thappama solla try pandren.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc02-dlg08",
+          "speakerId": "girl",
+          "text": "Haha, 'thappama' soldren-nu promise pannadha! Thappa sonna en kitta oru punishment irukku, pathukko.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        }
+      ]
+    },
+    {
+      "id": "ch01-scene-03",
+      "title": "9th Classroom — The Lip-Pull Moment",
       "backgroundId": "cafe",
       "characters": [
         {
@@ -100,7 +214,7 @@
           "position": { "preset": "left", "xPercent": 30 },
           "visible": true,
           "pose": "standing",
-          "expression": "smiling"
+          "expression": "neutral"
         },
         {
           "characterId": "girl",
@@ -111,7 +225,7 @@
         }
       ],
       "audio": {
-        "musicCategory": "playful",
+        "musicCategory": "classroom-banter",
         "crossfadeMs": 600
       },
       "transition": {
@@ -120,57 +234,268 @@
       },
       "dialogues": [
         {
-          "id": "ch01-sc02-dlg01",
+          "id": "ch01-sc03-dlg01",
           "speakerId": "narrator",
-          "text": "Rendu peru munnaadiyum hot cappuccino cups vandhu irangudhu. Konja nerathula antha awkward silence mellama karaiya aarambikkudhu.",
-          "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.1
-          }
+          "text": "Gomathi-ku oru quirky palakkam irundhuchu — ava kekkura question-ku yaaravathu thappa answer panna, avanga kaiya kadichiruva... illa lip-a pidichu iluthuruva!",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
         },
         {
-          "id": "ch01-sc02-dlg02",
-          "speakerId": "boy",
-          "text": "Actually, naan pudhusa yaarkittayum ivlo seekiram pesa maatten. Aana unga kitta pesa konjam easy-a feel aagudhu.",
-          "expression": "smiling",
-          "pose": "standing",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.9
-          }
-        },
-        {
-          "id": "ch01-sc02-dlg03",
+          "id": "ch01-sc03-dlg02",
           "speakerId": "girl",
-          "text": "Adhu enna magic-nu enakkum theriyala, aana en friends solluvanga naan pesuna bore adikkaadhu-nu. Neengalum romba sweet-a irukkinga, silent-a ellam ketkuringa.",
-          "expression": "smiling",
-          "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.9
-          }
-        },
-        {
-          "id": "ch01-sc02-dlg04",
-          "speakerId": "boy",
-          "text": "Next time innum nalla place-a naan select pandren... adhu seri, next time irukku-la?",
-          "expression": "shy",
-          "pose": "standing",
-          "cameraEffect": {
-            "preset": "slow-zoom",
-            "durationSeconds": 1.3
-          }
-        },
-        {
-          "id": "ch01-sc02-dlg05",
-          "speakerId": "girl",
-          "text": "Kandippa irukku, Mr. Punctual! Aana adutha thadava neenga 15 minutes munnadiye vandhu menu memorize panna koodadhu, okay-va?",
+          "text": "Dei football hero, rapid fire! Intha formula-la minus varuma illa plus varuma? 3 seconds!",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.1
-          }
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc03-dlg03",
+          "speakerId": "boy",
+          "text": "Uh... plus dhaan! Confirmed-a plus!",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.8 }
+        },
+        {
+          "id": "ch01-sc03-dlg04",
+          "speakerId": "girl",
+          "text": "Wrong answer, loosu! Minus dhaan varum!",
+          "expression": "angry",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.75 }
+        },
+        {
+          "id": "ch01-sc03-dlg05",
+          "speakerId": "narrator",
+          "text": "Yosikka kooda time kodukkama, Gomathi takkunu Guru-oda lip-a pidichu iluthura!",
+          "soundEffect": "romantic",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch01-sc03-dlg06",
+          "speakerId": "boy",
+          "text": "Ayyo! Enna pandra nee?! Lip-a vera ilukkura... oru wrong answer-ku ivlo periya punishment-a?!",
+          "expression": "surprised",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.8 }
+        },
+        {
+          "id": "ch01-sc03-dlg07",
+          "speakerId": "girl",
+          "text": "Unakku theriyadha? Kaiya kadikkala-nu sandhoshapadu! Ini thappa sonna double punishment dhaan.",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 },
+          "choices": [
+            {
+              "id": "ch01-ch-lip-playful",
+              "label": "Playful: \"Next wrong answer-ku kaiya kadippiya? Challenge accepted!\"",
+              "tone": "playful",
+              "nextDialogueId": "ch01-sc03-p1",
+              "effects": { "playful": 2, "unlockMemoryId": "mem-lip-pull" }
+            },
+            {
+              "id": "ch01-ch-lip-caring",
+              "label": "Caring: \"Sari, correct answer solla enakku kooda teach pandriya?\"",
+              "tone": "caring",
+              "nextDialogueId": "ch01-sc03-c1",
+              "effects": { "caring": 2, "unlockMemoryId": "mem-lip-pull" }
+            },
+            {
+              "id": "ch01-ch-lip-romantic",
+              "label": "Shy: \"Ivlo close-a vandha naan answer-a marandhuruven...\"",
+              "tone": "romantic",
+              "nextDialogueId": "ch01-sc03-r1",
+              "effects": { "romantic": 2, "unlockMemoryId": "mem-lip-pull" }
+            }
+          ]
+        },
+        {
+          "id": "ch01-sc03-p1",
+          "speakerId": "boy",
+          "text": "Appo next wrong answer-ku kaiya kadippiya? Seri paappom, un question-ku naan challenge accepted!",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.8 }
+        },
+        {
+          "id": "ch01-sc03-p2",
+          "speakerId": "girl",
+          "text": "Oh-ho, hero romba bold aayittiye! Match-la paathukalam — football mattum illa, maths-layum naan out panna veppen!",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 },
+          "nextDialogueId": "ch01-sc03-dlg08"
+        },
+        {
+          "id": "ch01-sc03-c1",
+          "speakerId": "boy",
+          "text": "Sari, punishment accept pandren... aana next time correct answer solla enakku konjam teach pandriya?",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc03-c2",
+          "speakerId": "girl",
+          "text": "Aww, ivlo sincere-a ketta naan epdi no solluven? Seri, break time-la notes share pannikalam!",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 },
+          "nextDialogueId": "ch01-sc03-dlg08"
+        },
+        {
+          "id": "ch01-sc03-r1",
+          "speakerId": "boy",
+          "text": "Ivlo close-a vandhu lip-a ilutha... enakku therinja answer kooda marandhurum pola...",
+          "expression": "shy",
+          "pose": "standing",
+          "soundEffect": "romantic",
+          "romanticHighlight": true,
+          "musicCategory": "first-spark",
+          "musicFadeMs": 750,
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.95 }
+        },
+        {
+          "id": "ch01-sc03-r2",
+          "speakerId": "girl",
+          "text": "H-hey... enna sudden-a ipdi pesura? Nalla paiyan maari irundhuttu ippo blush panna vekkuriye!",
+          "expression": "shy",
+          "pose": "standing",
+          "romanticHighlight": true,
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 },
+          "nextDialogueId": "ch01-sc03-dlg08"
+        },
+        {
+          "id": "ch01-sc03-dlg08",
+          "speakerId": "boy",
+          "text": "Seri seri... ipdi sudden-a ilutha naan epdi correct-a answer pandradhu...",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 },
+          "variants": [
+            {
+              "tone": "playful",
+              "text": "Seri, next round rapid fire-ku ready-a iru... indha thadava naan jeippen!",
+              "expression": "smiling"
+            },
+            {
+              "tone": "caring",
+              "text": "Actually, un kooda padicha formula ellam easy-a puriyum pola. Thanks, Gomathi.",
+              "expression": "smiling"
+            },
+            {
+              "tone": "romantic",
+              "text": "Aana unmaiya sollanum-na... indha classroom ippo munna vida romba special-a feel aagudhu.",
+              "expression": "shy",
+              "romanticHighlight": true,
+              "musicCategory": "first-spark",
+              "musicFadeMs": 850
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch01-scene-04",
+      "title": "School Courtyard — Maths Sir's Food",
+      "backgroundId": "garden",
+      "unlockMemoryId": "mem-lunch-feed",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 30 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "thoughtful"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 70 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "happy"
+        }
+      ],
+      "audio": {
+        "musicCategory": "first-spark",
+        "ambientCategory": "campus-breeze",
+        "ambientVolume": 0.38,
+        "musicVolume": 0.9,
+        "crossfadeMs": 800
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch01-sc04-dlg01",
+          "speakerId": "narrator",
+          "text": "Oru naal lunch bell adichadhum, Maths Sir veetla irundhu kondu vandha soodaana saapadu box-a Gomathi kitta koduthuttu poraaru.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
+        },
+        {
+          "id": "ch01-sc04-dlg02",
+          "speakerId": "narrator",
+          "speakerLabel": "Maths Sir",
+          "text": "Gomathi, un friends ellarukkum share panni saapdu ma. Nalla saapdu.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch01-sc04-dlg03",
+          "speakerId": "girl",
+          "text": "Thank you Sir! Vanga da ellarum, super-a irukku — dei Guru, nee en angaye nikkura? Inga vaa!",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc04-dlg04",
+          "speakerId": "boy",
+          "text": "Illa paravailla, neenga friends kooda saapdunga...",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc04-dlg05",
+          "speakerId": "girl",
+          "text": "Over-a scene podadha, vaaya thora! Oru vaai saapdu, sema taste-a irukku.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch01-sc04-dlg06",
+          "speakerId": "narrator",
+          "text": "Friends sirichitte irukka, Gomathi thannoda kaiyaala Guru-ku ooti vidra. Appo oru hesitation-oda Guru-vum avalukku thiruppi ooti vidraan.",
+          "soundEffect": "romantic",
+          "romanticHighlight": true,
+          "musicVolume": 1.0,
+          "musicFadeMs": 750,
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.3 }
+        },
+        {
+          "id": "ch01-sc04-dlg07",
+          "speakerId": "boy",
+          "text": "Mmm... unakku konjam kaaram jaasthiya irundha sollu, water bottle edukkuren.",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch01-sc04-dlg08",
+          "speakerId": "girl",
+          "text": "Paravailla da, un kitta ippo dhaan proper-a sirikkura face paakkuren. Keep it up!",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch01-sc04-dlg09",
+          "speakerId": "narrator",
+          "text": "Antha oru naal-la irundhu, 'bad girl'-nu Guru vachirundha thappana abiprayam full-a maariduchu. First impression-a oru vaai saapadu azhaga maathiduchu.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.2 }
         }
       ]
     }

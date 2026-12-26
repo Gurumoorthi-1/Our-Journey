@@ -1,11 +1,22 @@
 import { useEffect } from 'react';
 import { audioEngine } from './audio/audioEngine';
 import { ChapterSelectScreen } from './components/ChapterSelectScreen';
+import { MemoryGalleryScreen } from './components/MemoryGalleryScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { VisualNovelStage } from './components/VisualNovelStage';
 import { useGameStore } from './state/gameStore';
-import { loadAudioPreferences, loadProgress, sanitizeProgress } from './storage/progressStorage';
-import { loadAllChapters, loadAssetRegistry, loadGameConfig } from './utils/storyLoader';
+import {
+  archiveLegacyProgress,
+  loadAudioPreferences,
+  loadProgress,
+  sanitizeProgress,
+} from './storage/progressStorage';
+import {
+  loadAllChapters,
+  loadAssetRegistry,
+  loadGameConfig,
+  loadMemories,
+} from './utils/storyLoader';
 
 export function App() {
   const currentScreen = useGameStore((s) => s.currentScreen);
@@ -23,12 +34,14 @@ export function App() {
       setLoadStatus('loading');
       try {
         const loadedConfig = await loadGameConfig();
-        const [loadedRegistry, loadedChapters, rawProgress, savedAudioPrefs] = await Promise.all([
-          loadAssetRegistry(),
-          loadAllChapters(loadedConfig),
-          loadProgress(),
-          loadAudioPreferences(),
-        ]);
+        const [loadedRegistry, loadedChapters, loadedMemories, rawProgress, savedAudioPrefs] =
+          await Promise.all([
+            loadAssetRegistry(),
+            loadAllChapters(loadedConfig),
+            loadMemories(),
+            loadProgress(),
+            loadAudioPreferences(),
+          ]);
 
         if (!active) return;
         if (loadedChapters.length === 0) {
@@ -36,14 +49,26 @@ export function App() {
           return;
         }
 
-        const { progress, hadValidSave } = sanitizeProgress(
+        const { progress, hadValidSave, isLegacySave } = sanitizeProgress(
           rawProgress,
           loadedChapters,
-          loadedConfig.initialChapterId
+          loadedConfig.initialChapterId,
+          loadedMemories
         );
+        if (isLegacySave && rawProgress) {
+          await archiveLegacyProgress(rawProgress);
+          if (!active) return;
+        }
         progress.audioPreferences = savedAudioPrefs;
 
-        initializeStory(loadedConfig, loadedRegistry, loadedChapters, progress, hadValidSave);
+        initializeStory(
+          loadedConfig,
+          loadedRegistry,
+          loadedChapters,
+          loadedMemories,
+          progress,
+          hadValidSave
+        );
         setLoadStatus('ready');
       } catch {
         if (active) setLoadStatus('error');
@@ -73,7 +98,11 @@ export function App() {
   // Play menu-theme only on menu screens (Title & Chapter Selection); crossfades to scene BGM in-game
   useEffect(() => {
     if (loadStatus !== 'ready' || !audioUnlocked) return;
-    if (currentScreen === 'title' || currentScreen === 'chapter-selection') {
+    if (
+      currentScreen === 'title' ||
+      currentScreen === 'chapter-selection' ||
+      currentScreen === 'memories'
+    ) {
       const menuMusic = assetRegistry?.audio?.music.menu;
       if (menuMusic) {
         audioEngine.playMusic(menuMusic, 600);
@@ -107,6 +136,10 @@ export function App() {
 
   if (currentScreen === 'chapter-selection') {
     return <ChapterSelectScreen />;
+  }
+
+  if (currentScreen === 'memories') {
+    return <MemoryGalleryScreen />;
   }
 
   return <VisualNovelStage />;

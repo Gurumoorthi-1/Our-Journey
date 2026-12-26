@@ -1,12 +1,12 @@
 {
   "id": "chapter-04",
-  "title": "Through the Storm",
-  "description": "A small misunderstanding tests their bond, leading to honest tears and gentle reconciliation.",
+  "title": "Distance, Jealousy & Midnight \"Yes\"",
+  "description": "College 1st & 2nd year — STC Pollachi, SSM Dindigul, a WhatsApp status test, possessive jealousy, a 12 AM call, and telling Amma.",
   "order": 4,
   "scenes": [
     {
       "id": "ch04-scene-01",
-      "title": "Quiet Café — The Misunderstanding",
+      "title": "STC Pollachi & SSM Dindigul — Closer Than Ever",
       "backgroundId": "cafe",
       "characters": [
         {
@@ -14,18 +14,18 @@
           "position": { "preset": "left", "xPercent": 26 },
           "visible": true,
           "pose": "standing",
-          "expression": "sad"
+          "expression": "smiling"
         },
         {
           "characterId": "girl",
           "position": { "preset": "right", "xPercent": 74 },
           "visible": true,
           "pose": "standing",
-          "expression": "angry"
+          "expression": "smiling"
         }
       ],
       "audio": {
-        "musicCategory": "emotional",
+        "musicCategory": "college-warmth",
         "crossfadeMs": 700
       },
       "transition": {
@@ -36,70 +36,275 @@
         {
           "id": "ch04-sc01-dlg01",
           "speakerId": "narrator",
-          "text": "Rendu naal proper-a pesaadhadhala oru chinna distance. Innaikku café-la sandhikkum podhu rendu peroda mukathulayum oru tension theriyudhu.",
-          "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.1
-          }
+          "text": "12th mudichu college life start aagudhu. Gomathi Pollachi STC-la B.Com Business Analytics (2025 batch); Guru Dindigul SSM-la B.E. Computer Science (2026 batch).",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
         },
         {
           "id": "ch04-sc01-dlg02",
           "speakerId": "girl",
-          "text": "Ren, unakku work busy-nu puriyudhu. Aana oru chinna message kooda panna mudiyadha alavukku naan important illama poittena?",
-          "expression": "angry",
+          "text": "Dei Dindigul engineer, assignment mudinjadha? Pollachi-la lab record ezhudhi kai odanjiruchu!",
+          "expression": "happy",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.9
-          }
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
         },
         {
           "id": "ch04-sc01-dlg03",
           "speakerId": "boy",
-          "text": "Hana, please... apdi illa. En project deadline collapse aayiduchu, naan romba stress-la irundhen. Unna hurt pannanum-nu naan nenaikave illa.",
-          "expression": "sad",
+          "text": "Mudinjathu ma, aana saapttiya first? Bus-la varum podhu call cut panni thoongidadha, reached-nu msg podu.",
+          "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.9
-          }
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
         },
         {
           "id": "ch04-sc01-dlg04",
+          "speakerId": "narrator",
+          "text": "1st year-um 2nd year-um vera vera college-la irundhaalum, phone-la besties-a innum close aanaanga. Ava avana crush-a paakuraa; aana avan avala uyira love panraan.",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.2 }
+        },
+        {
+          "id": "ch04-sc01-dlg05",
           "speakerId": "girl",
-          "text": "Stress irundha en kitta sollanum Ren, thaniya silent-a maranju pogakoodadhu. Naan romba bayandhutten theriyuma?",
-          "expression": "sad",
+          "text": "(Ivan pesura care... normal friend ivlo care panna maattaan. En mela ivanukku unmaiyave love irukka?)",
+          "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.95
-          }
+          "musicVolume": 0.96,
+          "musicFadeMs": 800,
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 }
+        },
+        {
+          "id": "ch04-sc01-dlg06",
+          "speakerId": "girl",
+          "text": "Hmm... confirm panna oru chinna test vachaa enna? Seri paappom, Mr. 'Just Bestie' epdi react panraan-nu!",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.9 }
         }
       ]
     },
     {
       "id": "ch04-scene-02",
-      "title": "Garden Path — Reconciliation",
-      "backgroundId": "garden",
+      "title": "WhatsApp Status Test — \"Aama\"",
+      "backgroundId": "cafe",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 32 },
+          "position": { "preset": "left", "xPercent": 28 },
           "visible": true,
           "pose": "standing",
-          "expression": "sad"
+          "expression": "surprised"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 68 },
+          "position": { "preset": "right", "xPercent": 72 },
           "visible": true,
           "pose": "standing",
-          "expression": "thoughtful"
+          "expression": "happy"
         }
       ],
       "audio": {
-        "musicCategory": "emotional",
-        "crossfadeMs": 700
+        "musicCategory": "playful-jealousy",
+        "crossfadeMs": 550
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "dialogues": [
+        {
+          "id": "ch04-sc02-dlg01",
+          "speakerId": "narrator",
+          "text": "Oru naal evening, Gomathi Guru-oda friend photo-va WhatsApp status-la vachu, antha paiyanoda details-um Instagram ID-yum kettirundhaa!",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch04-sc02-dlg02",
+          "speakerId": "narrator",
+          "text": "Pathu seconds kooda aagala — Guru-la irundhu direct call vandhuduchu!",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.75 }
+        },
+        {
+          "id": "ch04-sc02-dlg03",
+          "speakerId": "boy",
+          "text": "Enna status idhu Gomathi?! Avan ID edhukku unakku? Ippo mattum love-la interest vanthurucha?",
+          "expression": "angry",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.8 }
+        },
+        {
+          "id": "ch04-sc02-dlg04",
+          "speakerId": "girl",
+          "text": "Whoa, chill da! Eno ivlo kovam varudhu unakku?",
+          "expression": "surprised",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch04-sc02-dlg05",
+          "speakerId": "boy",
+          "text": "Appo 'No, I'm not interested'-nu sonna... ippo mattum details kekkura! Sollu, unmaiyave interest vanthurucha?",
+          "expression": "angry",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch04-sc02-dlg06",
+          "speakerId": "girl",
+          "text": "Aama.",
+          "expression": "shy",
+          "pose": "standing",
+          "soundEffect": "romantic",
+          "musicVolume": 0.22,
+          "musicFadeMs": 220,
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch04-sc02-dlg07",
+          "speakerId": "boy",
+          "text": "...Aama-va?! Enna solra nee... wait, sirikkuriye! Nee summa test pannaala?",
+          "expression": "surprised",
+          "pose": "standing",
+          "musicVolume": 0.85,
+          "musicFadeMs": 450,
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 },
+          "choices": [
+            {
+              "id": "ch04-ch-status-playful",
+              "label": "Playful: \"Appo en friend-a block pannidava? First un ID enakku kodu!\"",
+              "tone": "playful",
+              "nextDialogueId": "ch04-sc02-p1",
+              "effects": { "playful": 2, "unlockMemoryId": "mem-whatsapp-aama" }
+            },
+            {
+              "id": "ch04-ch-status-caring",
+              "label": "Caring: \"Mathavanga details edhukku... nee en kitta open-a sonna podhum.\"",
+              "tone": "caring",
+              "nextDialogueId": "ch04-sc02-c1",
+              "effects": { "caring": 2, "unlockMemoryId": "mem-whatsapp-aama" }
+            },
+            {
+              "id": "ch04-ch-status-romantic",
+              "label": "Shy: \"Avan ID venaam... en phone-la already un peru dhaan number one.\"",
+              "tone": "romantic",
+              "nextDialogueId": "ch04-sc02-r1",
+              "effects": { "romantic": 2, "unlockMemoryId": "mem-whatsapp-aama" }
+            }
+          ]
+        },
+        {
+          "id": "ch04-sc02-p1",
+          "speakerId": "boy",
+          "text": "Dei, appo en friend-a block pannidava? Details venum-na first un ID enakku transfer pannu!",
+          "expression": "angry",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch04-sc02-p2",
+          "speakerId": "girl",
+          "text": "Haha, sema possessive da nee! Un reaction paakka dhaan vachhen — mission successful!",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 },
+          "nextDialogueId": "ch04-sc02-dlg08"
+        },
+        {
+          "id": "ch04-sc02-c1",
+          "speakerId": "boy",
+          "text": "Un kitta yaarum varradha vida... nee enakku importance irukku-na, enkitta manasu vittu sonna podhum Gomathi.",
+          "expression": "thoughtful",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch04-sc02-c2",
+          "speakerId": "girl",
+          "text": "Ayyo... sorry da, unna hurt panna illa. Un voice-la irundha antha care enaku confirm aagiduchu.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 },
+          "nextDialogueId": "ch04-sc02-dlg08"
+        },
+        {
+          "id": "ch04-sc02-r1",
+          "speakerId": "boy",
+          "text": "Avan ID edhukku unakku... en phone-la, en mind-la, eppovume un peru dhaan number one.",
+          "expression": "shy",
+          "pose": "standing",
+          "soundEffect": "romantic",
+          "romanticHighlight": true,
+          "musicCategory": "midnight-promise",
+          "musicFadeMs": 750,
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch04-sc02-r2",
+          "speakerId": "girl",
+          "text": "Stop... ipdi straight-a sonna naan epdi phone pidikkarathu? (...okay, I'm officially gone.)",
+          "expression": "shy",
+          "pose": "standing",
+          "romanticHighlight": true,
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 },
+          "nextDialogueId": "ch04-sc02-dlg08"
+        },
+        {
+          "id": "ch04-sc02-dlg08",
+          "speakerId": "girl",
+          "text": "(Antha possessiveness-um, antha oru 'Aama'-la avan face maaruna vithamum... enakku romba pidichirundhuchu. Ippo enakkum avan mela love vandhuduchu.)",
+          "expression": "smiling",
+          "pose": "standing",
+          "musicCategory": "first-spark",
+          "musicVolume": 0.95,
+          "musicFadeMs": 800,
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 },
+          "variants": [
+            {
+              "tone": "playful",
+              "text": "(Haha, ivlo cute-a jealous aaguraan! Antha 'Aama' joke-a start pannuchu... aana ippo enakkum avan mela real love vandhuduchu.)",
+              "expression": "happy"
+            },
+            {
+              "tone": "caring",
+              "text": "(Ivlo honesty-um care-um vera yaarkitta irukkum? Antha call-ku aprm en manasu full-a avan pakkam saanjiduchu.)",
+              "expression": "smiling"
+            },
+            {
+              "tone": "romantic",
+              "text": "(Avan number one-nu sonna antha oru line-la... naan full-a vizhundhutten. Ini marachukka mudiyadhu.)",
+              "expression": "shy",
+              "romanticHighlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04-scene-03",
+      "title": "Midnight Call — \"Will You Marry Me?\"",
+      "backgroundId": "sunset",
+      "romanticHighlight": true,
+      "unlockMemoryId": "mem-midnight-yes",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 30 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "thoughtful"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 70 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "shy"
+        }
+      ],
+      "audio": {
+        "musicCategory": "midnight-promise",
+        "ambientCategory": "night-breeze",
+        "ambientVolume": 0.5,
+        "musicVolume": 0.88,
+        "crossfadeMs": 850
       },
       "transition": {
         "type": "fade",
@@ -107,47 +312,142 @@
       },
       "dialogues": [
         {
-          "id": "ch04-sc02-dlg01",
+          "id": "ch04-sc03-dlg01",
           "speakerId": "narrator",
-          "text": "Café-la irundhu veliya vandhu garden path-la nadakkuraanga. Cool breeze-la konjam manasu aarudhu.",
-          "cameraEffect": {
-            "preset": "pan",
-            "panX": 12,
-            "durationSeconds": 1.3
-          }
+          "text": "Konjam naal antha feelings-a manasukulla hide panni vachirundhaa. College 2nd year end — oru naal night 12 manikku mela phone ring aagudhu.",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.3 }
         },
         {
-          "id": "ch04-sc02-dlg02",
+          "id": "ch04-sc03-dlg02",
           "speakerId": "boy",
-          "text": "Nee sonnadhu 100% correct Hana. Enakku problem vandha naan unna burden panna koodadhu-nu thaniya handle panna paathen. Adhu thappu dhaan. I'm really sorry.",
-          "expression": "sad",
+          "text": "Hello? Gomathi... 12:15 aachu! Ennachu, thoongalaya?",
+          "expression": "surprised",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.95
-          }
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
         },
         {
-          "id": "ch04-sc02-dlg03",
+          "id": "ch04-sc03-dlg03",
           "speakerId": "girl",
-          "text": "Naanum konjam over-a react pannitten pola... un stress puriyama pesitten. Aana ini enna aanalum namma share pannikalam, okay?",
-          "expression": "smiling",
+          "text": "Guru... thoongala. Ennaala innum hide panna mudiyala da.",
+          "expression": "shy",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.95
-          }
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 }
         },
         {
-          "id": "ch04-sc02-dlg04",
+          "id": "ch04-sc03-dlg04",
           "speakerId": "boy",
-          "text": "Promise. Ini no disappearing acts, no silent walls. Eppovum un kooda dhaan iruppen.",
+          "text": "Enna vishayam? Serious-a irukka? Sollu, naan ketkuren.",
+          "expression": "thoughtful",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch04-sc03-dlg05",
+          "speakerId": "girl",
+          "text": "Will you marry me?",
+          "expression": "shy",
+          "pose": "standing",
+          "soundEffect": "romantic",
+          "romanticHighlight": true,
+          "musicVolume": 1.0,
+          "musicFadeMs": 750,
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.4 }
+        },
+        {
+          "id": "ch04-sc03-dlg06",
+          "speakerId": "boy",
+          "text": "...WAIT. Naan kanavu kaangurena? Thiruppi sollu, enna ketta ippo?!",
+          "expression": "surprised",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.95 }
+        },
+        {
+          "id": "ch04-sc03-dlg07",
+          "speakerId": "girl",
+          "text": "Podaa loosu, un kitta dhaan kettirukken! Antha 'not interested'-laam pazhaiyathu. Will you marry me, Guru?",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch04-sc03-dlg08",
+          "speakerId": "boy",
+          "text": "Sema shock... aana en life-la idha vida periya happiness edhuvume illa. Yes, Gomathi. A thousand times yes!",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.1
-          }
+          "soundEffect": "romantic",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.3 }
+        }
+      ]
+    },
+    {
+      "id": "ch04-scene-04",
+      "title": "Next Morning — Telling Amma",
+      "backgroundId": "garden",
+      "characters": [
+        {
+          "characterId": "boy",
+          "position": { "preset": "left", "xPercent": 28 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "smiling"
+        },
+        {
+          "characterId": "amma",
+          "position": { "preset": "right", "xPercent": 72 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "smiling"
+        }
+      ],
+      "audio": {
+        "musicCategory": "amma-blessing",
+        "ambientCategory": "campus-breeze",
+        "ambientVolume": 0.38,
+        "crossfadeMs": 750
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch04-sc04-dlg01",
+          "speakerId": "narrator",
+          "text": "Next day morning-eh! Guru vera yaarkittayum wait pannama, straight-a avan amma kitta poi nikkuraan.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch04-sc04-dlg02",
+          "speakerId": "boy",
+          "text": "Amma... un kitta oru vishayam sollanum. Naan ipdi oru ponna love panren — school-la irundhe enaku therinja Gomathi.",
+          "expression": "shy",
+          "characterExpressions": { "amma": "surprised" },
+          "pose": "standing",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.1 }
+        },
+        {
+          "id": "ch04-sc04-dlg03",
+          "speakerId": "amma",
+          "text": "Ippo dhaan solluraya da? Serious-a irukkiya? First unga rendu peru studies-a mudichu nalla settle aagunga, paappom.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch04-sc04-dlg04",
+          "speakerId": "boy",
+          "text": "Kandippa ma! Un kitta solli dhaan start pannanum-nu nenachen.",
+          "expression": "happy",
+          "pose": "standing",
+          "soundEffect": "romantic",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch04-sc04-dlg05",
+          "speakerId": "narrator",
+          "text": "Antha kaalai-la irundhu — hide panna feelings illa, doubts illa — Guru & Gomathi-oda love official-a start aachu.",
+          "cameraEffect": { "preset": "fade", "durationSeconds": 1.1 }
         }
       ]
     }

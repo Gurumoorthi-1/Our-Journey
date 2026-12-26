@@ -1,19 +1,44 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  HeartHandshake,
+  Images,
+  RotateCcw,
+  Smile,
+  Sparkles,
+} from 'lucide-react';
 import { audioEngine, playUiSfx } from '../audio/audioEngine';
 import { CameraController } from '../camera/cameraController';
 import { prefersReducedMotion } from '../config/constants';
 import { PixiStageManager } from '../engine/rendering/pixiStage';
 import { useGameStore } from '../state/gameStore';
+import type { DialogueChoice, RelationshipTone } from '../types/game';
+import {
+  getDominantTone,
+  getTotalRelationshipScore,
+  resolveDialogueVariant,
+  resolveNextDialogueStep,
+} from '../utils/storyEngine';
 import {
   preloadSceneAssets,
   resolveCharacterPlacement,
+  resolveDialogueAmbientPath,
+  resolveDialogueMusicPath,
   resolveDialogueVoicePath,
+  resolveSceneAmbientPath,
   resolveSceneMusicPath,
   resolveSfxPath,
 } from '../utils/storyLoader';
 import { AudioSettingsControl } from './AudioSettingsControl';
+import { ChoicePanel } from './ChoicePanel';
 import { SpeechBubble } from './SpeechBubble';
+
+const TONE_LABELS: Record<RelationshipTone, { label: string; colorClass: string }> = {
+  playful: { label: 'Playful', colorClass: 'border-amber-200/35 bg-amber-300/15 text-amber-200' },
+  caring: { label: 'Caring', colorClass: 'border-sky-200/35 bg-sky-300/15 text-sky-200' },
+  romantic: { label: 'Romantic', colorClass: 'border-rose-200/40 bg-rose-300/20 text-rose-200' },
+};
 
 export function VisualNovelStage() {
   const chapters = useGameStore((s) => s.chapters);
@@ -25,11 +50,21 @@ export function VisualNovelStage() {
   const isTransitioning = useGameStore((s) => s.isTransitioning);
   const isChapterComplete = useGameStore((s) => s.isChapterComplete);
   const audioUnlocked = useGameStore((s) => s.audioUnlocked);
+  const relationshipStats = useGameStore((s) => s.relationshipStats);
+  const activeEndingId = useGameStore((s) => s.activeEndingId);
+  const unlockedEndingIds = useGameStore((s) => s.unlockedEndingIds);
+  const lastRelationshipFeedback = useGameStore((s) => s.lastRelationshipFeedback);
+  const lastMemoryToast = useGameStore((s) => s.lastMemoryToast);
 
   const unlockAudio = useGameStore((s) => s.unlockAudio);
 
   const setDialogueIndex = useGameStore((s) => s.setDialogueIndex);
   const setSceneIndex = useGameStore((s) => s.setSceneIndex);
+  const selectChoice = useGameStore((s) => s.selectChoice);
+  const activateEnding = useGameStore((s) => s.activateEnding);
+  const unlockMemory = useGameStore((s) => s.unlockMemory);
+  const clearMemoryToast = useGameStore((s) => s.clearMemoryToast);
+  const clearRelationshipFeedback = useGameStore((s) => s.clearRelationshipFeedback);
   const setIsTransitioning = useGameStore((s) => s.setIsTransitioning);
   const completeCurrentChapter = useGameStore((s) => s.completeCurrentChapter);
   const restartCurrentChapter = useGameStore((s) => s.restartCurrentChapter);
@@ -40,11 +75,34 @@ export function VisualNovelStage() {
   const stageRef = useRef<PixiStageManager | null>(null);
   const cameraRef = useRef<CameraController | null>(null);
   const loadedSceneIdRef = useRef<string | null>(null);
+  const activeAudioSceneIdRef = useRef<string | null>(null);
+  const activeEndingRouteIdRef = useRef<string | null>(null);
   const advanceLockRef = useRef(false);
   const [stageReady, setStageReady] = useState(false);
 
   const scene = activeChapter?.scenes[currentSceneIndex] ?? null;
   const dialogue = scene?.dialogues[currentDialogueIndex] ?? null;
+
+  const resolvedVariant = useMemo(
+    () =>
+      dialogue
+        ? resolveDialogueVariant(dialogue, relationshipStats)
+        : { text: '', expression: undefined, romanticHighlight: false },
+    [dialogue, relationshipStats]
+  );
+
+  const activeEndingRoute = useMemo(() => {
+    if (!activeEndingId || !scene?.endingRoutes?.length) return null;
+    return scene.endingRoutes.find((r) => r.endingId === activeEndingId) ?? null;
+  }, [activeEndingId, scene]);
+
+  const chapterEndingRoutes = useMemo(
+    () => activeChapter?.scenes.flatMap((sc) => sc.endingRoutes ?? []) ?? [],
+    [activeChapter]
+  );
+
+  const totalRelationshipScore = getTotalRelationshipScore(relationshipStats);
+  const dominantTone = getDominantTone(relationshipStats);
 
   const lineKey = `${activeChapter?.id ?? ''}:${scene?.id ?? ''}:${currentDialogueIndex}`;
   const [typingState, setTypingState] = useState({ key: '', count: 0 });
@@ -91,9 +149,12 @@ export function VisualNovelStage() {
       camera.dispose();
       stage.destroy();
       audioEngine.stopVoice();
+      audioEngine.stopAmbient(550);
       stageRef.current = null;
       cameraRef.current = null;
       loadedSceneIdRef.current = null;
+      activeAudioSceneIdRef.current = null;
+      activeEndingRouteIdRef.current = null;
     };
   }, []);
 
@@ -114,19 +175,37 @@ export function VisualNovelStage() {
 
       const resumeIdx = useGameStore.getState().currentDialogueIndex;
       const currentDlg = scene.dialogues[resumeIdx] ?? scene.dialogues[0];
-      if (currentDlg?.speakerId === 'boy' || currentDlg?.speakerId === 'girl') {
+      const currentStats = useGameStore.getState().relationshipStats;
+      if (currentDlg?.characterExpressions) {
+        for (const [charId, expr] of Object.entries(currentDlg.characterExpressions)) {
+          if (!expr) continue;
+          const typedId = charId as Exclude<typeof currentDlg.speakerId, 'narrator'>;
+          const charPlacement = scene.characters.find((c) => c.characterId === typedId);
+          const charDef = config.characters[typedId];
+          if (!charDef) continue;
+          const pose = charPlacement?.pose ?? charDef.defaultPose;
+          await stage.updateCharacterExpression(typedId, pose, expr, config, assetRegistry);
+        }
+      }
+      if (currentDlg && currentDlg.speakerId !== 'narrator') {
         const charPlacement = scene.characters.find((c) => c.characterId === currentDlg.speakerId);
         const charDef = config.characters[currentDlg.speakerId];
-        const pose = currentDlg.pose ?? charPlacement?.pose ?? charDef.defaultPose;
-        const expression =
-          currentDlg.expression ?? charPlacement?.expression ?? charDef.defaultExpression;
-        await stage.updateCharacterExpression(
-          currentDlg.speakerId,
-          pose,
-          expression,
-          config,
-          assetRegistry
-        );
+        if (charDef) {
+          const variant = resolveDialogueVariant(currentDlg, currentStats);
+          const pose = currentDlg.pose ?? charPlacement?.pose ?? charDef.defaultPose;
+          const expression =
+            variant.expression ??
+            currentDlg.expression ??
+            charPlacement?.expression ??
+            charDef.defaultExpression;
+          await stage.updateCharacterExpression(
+            currentDlg.speakerId,
+            pose,
+            expression,
+            config,
+            assetRegistry
+          );
+        }
       }
       stage.updateSpeakerHighlight(currentDlg?.speakerId ?? null, true);
 
@@ -136,9 +215,27 @@ export function VisualNovelStage() {
       }
 
       preloadSceneAssets(scene, config, assetRegistry);
+      // Warm current scene's mid-scene music cues + next scene's audio for gapless transitions
+      audioEngine.preloadTrack(resolveSceneMusicPath(scene, assetRegistry));
+      audioEngine.preloadTrack(resolveSceneAmbientPath(scene, assetRegistry));
+      for (const dlg of scene.dialogues) {
+        if (dlg.musicCategory && assetRegistry?.audio?.music[dlg.musicCategory]) {
+          audioEngine.preloadTrack(assetRegistry.audio.music[dlg.musicCategory]);
+        }
+        if (dlg.ambientCategory && assetRegistry?.audio?.ambient?.[dlg.ambientCategory]) {
+          audioEngine.preloadTrack(assetRegistry.audio.ambient[dlg.ambientCategory]);
+        }
+      }
+      for (const route of scene.endingRoutes ?? []) {
+        if (route.musicCategory && assetRegistry?.audio?.music[route.musicCategory]) {
+          audioEngine.preloadTrack(assetRegistry.audio.music[route.musicCategory]);
+        }
+      }
       const nextScene = activeChapter?.scenes[currentSceneIndex + 1];
       if (nextScene) {
         preloadSceneAssets(nextScene, config, assetRegistry);
+        audioEngine.preloadTrack(resolveSceneMusicPath(nextScene, assetRegistry));
+        audioEngine.preloadTrack(resolveSceneAmbientPath(nextScene, assetRegistry));
       }
     }
 
@@ -148,18 +245,106 @@ export function VisualNovelStage() {
     };
   }, [stageReady, scene, config, assetRegistry, activeChapter, currentSceneIndex]);
 
-  // Play scene background music (crossfades only when track changes)
+  // Unlock scene and dialogue memories automatically when visited
+  useEffect(() => {
+    if (scene?.unlockMemoryId) {
+      unlockMemory(scene.unlockMemoryId);
+    }
+  }, [scene?.id, scene?.unlockMemoryId, unlockMemory]);
+
+  useEffect(() => {
+    if (dialogue?.unlockMemoryId) {
+      unlockMemory(dialogue.unlockMemoryId);
+    }
+  }, [dialogue?.id, dialogue?.unlockMemoryId, unlockMemory]);
+
+  // Auto-dismiss transient relationship & memory unlock toasts
+  useEffect(() => {
+    if (!lastRelationshipFeedback) return;
+    const timer = window.setTimeout(() => clearRelationshipFeedback(), 2300);
+    return () => window.clearTimeout(timer);
+  }, [lastRelationshipFeedback, clearRelationshipFeedback]);
+
+  useEffect(() => {
+    if (!lastMemoryToast) return;
+    const timer = window.setTimeout(() => clearMemoryToast(), 3200);
+    return () => window.clearTimeout(timer);
+  }, [lastMemoryToast, clearMemoryToast]);
+
+  // Dynamic scene, dialogue, variant, ambient & ending background music choreography
   useEffect(() => {
     if (!audioUnlocked || !scene) return;
-    const musicPath = resolveSceneMusicPath(scene, assetRegistry);
-    if (musicPath) {
-      audioEngine.playMusic(
-        musicPath,
-        scene.audio?.crossfadeMs ?? 650,
-        scene.audio?.musicVolume ?? 1
-      );
+
+    const isNewScene = activeAudioSceneIdRef.current !== scene.id;
+    const endingId = activeEndingRoute?.endingId ?? null;
+    const isEndingChanged = activeEndingRouteIdRef.current !== endingId;
+
+    const endingMusic =
+      activeEndingRoute?.musicCategory &&
+      assetRegistry?.audio?.music[activeEndingRoute.musicCategory]
+        ? assetRegistry.audio.music[activeEndingRoute.musicCategory]
+        : null;
+    const sceneMusic = resolveSceneMusicPath(scene, assetRegistry);
+    const dialogueMusic = dialogue
+      ? resolveDialogueMusicPath(dialogue, resolvedVariant.musicCategory, assetRegistry)
+      : null;
+
+    const fadeMs =
+      resolvedVariant.musicFadeMs ?? dialogue?.musicFadeMs ?? scene.audio?.crossfadeMs ?? 650;
+    const targetVolume =
+      resolvedVariant.musicVolume ?? dialogue?.musicVolume ?? scene.audio?.musicVolume ?? 1;
+
+    if (isNewScene) {
+      activeAudioSceneIdRef.current = scene.id;
+      activeEndingRouteIdRef.current = endingId;
+
+      if (dialogue?.stopMusic) {
+        audioEngine.stopMusic(fadeMs);
+      } else {
+        const musicPath = dialogueMusic ?? endingMusic ?? sceneMusic;
+        if (musicPath) {
+          audioEngine.playMusic(musicPath, fadeMs, targetVolume);
+        }
+      }
+
+      const dialogueAmbient = dialogue ? resolveDialogueAmbientPath(dialogue, assetRegistry) : null;
+      const sceneAmbient = resolveSceneAmbientPath(scene, assetRegistry);
+      const ambientPath = dialogueAmbient ?? sceneAmbient;
+      if (ambientPath) {
+        audioEngine.playAmbient(
+          ambientPath,
+          Math.max(850, fadeMs),
+          dialogue?.ambientVolume ?? scene.audio?.ambientVolume ?? 1
+        );
+      } else {
+        audioEngine.stopAmbient(750);
+      }
+      return;
     }
-  }, [audioUnlocked, scene, assetRegistry]);
+
+    if (dialogue?.stopMusic) {
+      audioEngine.stopMusic(fadeMs);
+    } else if (dialogueMusic) {
+      audioEngine.playMusic(dialogueMusic, fadeMs, targetVolume);
+    } else if (isEndingChanged && endingMusic) {
+      audioEngine.playMusic(endingMusic, fadeMs, targetVolume);
+    } else if (resolvedVariant.musicVolume !== undefined || dialogue?.musicVolume !== undefined) {
+      audioEngine.setMusicVolumeMultiplier(targetVolume, fadeMs);
+    }
+
+    activeEndingRouteIdRef.current = endingId;
+
+    if (dialogue) {
+      const dialogueAmbient = resolveDialogueAmbientPath(dialogue, assetRegistry);
+      if (dialogueAmbient) {
+        audioEngine.playAmbient(
+          dialogueAmbient,
+          Math.max(850, fadeMs),
+          dialogue.ambientVolume ?? scene.audio?.ambientVolume ?? 1
+        );
+      }
+    }
+  }, [audioUnlocked, scene, dialogue, resolvedVariant, assetRegistry, activeEndingRoute]);
 
   // Play optional dialogue voice & dialogue sound effect; stop previous voice on change
   useEffect(() => {
@@ -199,13 +384,35 @@ export function VisualNovelStage() {
     const stage = stageRef.current;
     const camera = cameraRef.current;
 
-    if (dialogue.speakerId === 'boy' || dialogue.speakerId === 'girl') {
+    if (dialogue.characterExpressions) {
+      for (const [charId, expr] of Object.entries(dialogue.characterExpressions)) {
+        if (!expr) continue;
+        const typedId = charId as Exclude<typeof dialogue.speakerId, 'narrator'>;
+        const charPlacement = scene.characters.find((c) => c.characterId === typedId);
+        const charDef = config.characters[typedId];
+        if (!charDef) continue;
+        const pose = charPlacement?.pose ?? charDef.defaultPose;
+        stage.updateCharacterExpression(typedId, pose, expr, config, assetRegistry);
+      }
+    }
+    if (dialogue.speakerId !== 'narrator') {
       const charPlacement = scene.characters.find((c) => c.characterId === dialogue.speakerId);
       const charDef = config.characters[dialogue.speakerId];
-      const pose = dialogue.pose ?? charPlacement?.pose ?? charDef.defaultPose;
-      const expression =
-        dialogue.expression ?? charPlacement?.expression ?? charDef.defaultExpression;
-      stage.updateCharacterExpression(dialogue.speakerId, pose, expression, config, assetRegistry);
+      if (charDef) {
+        const pose = dialogue.pose ?? charPlacement?.pose ?? charDef.defaultPose;
+        const expression =
+          resolvedVariant.expression ??
+          dialogue.expression ??
+          charPlacement?.expression ??
+          charDef.defaultExpression;
+        stage.updateCharacterExpression(
+          dialogue.speakerId,
+          pose,
+          expression,
+          config,
+          assetRegistry
+        );
+      }
     }
 
     stage.updateSpeakerHighlight(dialogue.speakerId);
@@ -215,7 +422,7 @@ export function VisualNovelStage() {
       const effect = dialogue.cameraEffect ?? { preset: 'wide-shot' };
       camera.applyEffect(layers.root, effect, stage.getViewportSize());
     }
-  }, [stageReady, scene, dialogue, config, assetRegistry]);
+  }, [stageReady, scene, dialogue, resolvedVariant, config, assetRegistry]);
 
   const speakerDef = useMemo(() => {
     if (!dialogue || !config) return null;
@@ -232,10 +439,18 @@ export function VisualNovelStage() {
   const isTypingComplete = useMemo(() => {
     if (!dialogue) return true;
     if (prefersReducedMotion()) return true;
-    return revealedCount >= dialogue.text.length;
-  }, [dialogue, revealedCount]);
+    return revealedCount >= resolvedVariant.text.length;
+  }, [dialogue, resolvedVariant.text.length, revealedCount]);
 
-  const isLastDialogue = scene ? currentDialogueIndex >= scene.dialogues.length - 1 : false;
+  const hasPendingChoices = Boolean(dialogue?.choices?.length) && isTypingComplete;
+  const isEndOfCurrentScene = Boolean(
+    dialogue?.isSceneEnd ||
+    (scene &&
+      !dialogue?.choices?.length &&
+      !dialogue?.nextDialogueId &&
+      !dialogue?.selectEnding &&
+      currentDialogueIndex >= scene.dialogues.length - 1)
+  );
   const isLastScene = activeChapter ? currentSceneIndex >= activeChapter.scenes.length - 1 : true;
 
   const nextChapter = useMemo(() => {
@@ -299,6 +514,17 @@ export function VisualNovelStage() {
     setSceneIndex,
   ]);
 
+  const handleChoiceSelect = useCallback(
+    (choice: DialogueChoice) => {
+      unlockAudio();
+      if (isTransitioning || isChapterComplete) return;
+      const sfxEvent = choice.tone === 'romantic' ? 'romantic' : 'dialogue';
+      playUiSfx(resolveSfxPath(sfxEvent, assetRegistry), sfxEvent === 'romantic' ? 'sfx' : 'ui');
+      selectChoice(choice);
+    },
+    [unlockAudio, isTransitioning, isChapterComplete, assetRegistry, selectChoice]
+  );
+
   const handleNext = useCallback(() => {
     unlockAudio();
     if (!dialogue || !scene || isTransitioning || isChapterComplete) return;
@@ -309,15 +535,30 @@ export function VisualNovelStage() {
       advanceLockRef.current = false;
     }, 160);
 
-    playUiSfx(resolveSfxPath('dialogue', assetRegistry), 'ui');
-
     if (!isTypingComplete) {
-      setRevealedCount(dialogue.text.length);
+      playUiSfx(resolveSfxPath('dialogue', assetRegistry), 'ui');
+      setRevealedCount(resolvedVariant.text.length);
       return;
     }
 
-    if (!isLastDialogue) {
-      setDialogueIndex(currentDialogueIndex + 1);
+    // Require player to pick a branching choice before advancing
+    if (dialogue.choices?.length) {
+      return;
+    }
+
+    playUiSfx(resolveSfxPath('dialogue', assetRegistry), 'ui');
+
+    const step = resolveNextDialogueStep(scene, currentDialogueIndex, relationshipStats);
+    if (step.type === 'ending') {
+      if (step.route.romanticHighlight) {
+        playUiSfx(resolveSfxPath('romantic', assetRegistry), 'sfx');
+      }
+      activateEnding(step.route, step.index);
+      return;
+    }
+
+    if (step.type === 'dialogue') {
+      setDialogueIndex(step.index);
       return;
     }
 
@@ -328,11 +569,13 @@ export function VisualNovelStage() {
     isTransitioning,
     isChapterComplete,
     isTypingComplete,
-    isLastDialogue,
+    resolvedVariant.text.length,
     currentDialogueIndex,
+    relationshipStats,
     assetRegistry,
     unlockAudio,
     setDialogueIndex,
+    activateEnding,
     setRevealedCount,
     transitionToNextScene,
   ]);
@@ -357,17 +600,21 @@ export function VisualNovelStage() {
 
   const nextButtonLabel = !isTypingComplete
     ? 'Reveal'
-    : isLastDialogue
-      ? isLastScene
-        ? 'Finish'
-        : 'Next Scene'
-      : 'Next';
+    : dialogue?.selectEnding
+      ? 'Continue'
+      : isEndOfCurrentScene
+        ? isLastScene
+          ? 'Finish'
+          : 'Next Scene'
+        : 'Next';
 
   const activeVoicePath = dialogue ? resolveDialogueVoicePath(dialogue, assetRegistry) : null;
-  const isRomanticHighlight =
-    dialogue?.soundEffect === 'romantic' ||
-    scene?.id === 'ch03-scene-02' ||
-    scene?.id === 'ch05-scene-02';
+  const isRomanticHighlight = Boolean(
+    resolvedVariant.romanticHighlight ||
+    activeEndingRoute?.romanticHighlight ||
+    (scene?.romanticHighlight && !activeEndingRoute) ||
+    dialogue?.soundEffect === 'romantic'
+  );
   const showChapterIntro =
     Boolean(activeChapter) &&
     currentSceneIndex === 0 &&
@@ -380,7 +627,7 @@ export function VisualNovelStage() {
       onClick={() => {
         if (!isTypingComplete && dialogue && !isTransitioning && !isChapterComplete) {
           unlockAudio();
-          setRevealedCount(dialogue.text.length);
+          setRevealedCount(resolvedVariant.text.length);
         }
       }}
     >
@@ -419,6 +666,17 @@ export function VisualNovelStage() {
             className="pointer-events-auto flex items-center gap-2"
             onClick={(e) => e.stopPropagation()}
           >
+            {totalRelationshipScore > 0 && (
+              <div
+                className={`hidden items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md md:inline-flex ${TONE_LABELS[dominantTone].colorClass}`}
+                aria-label={`Bond lean: ${TONE_LABELS[dominantTone].label}`}
+              >
+                {dominantTone === 'playful' && <Smile size={12} aria-hidden="true" />}
+                {dominantTone === 'caring' && <HeartHandshake size={12} aria-hidden="true" />}
+                {dominantTone === 'romantic' && <Sparkles size={12} aria-hidden="true" />}
+                <span>{TONE_LABELS[dominantTone].label}</span>
+              </div>
+            )}
             <AudioSettingsControl
               hasVoiceForLine={Boolean(activeVoicePath)}
               onReplayVoice={() => audioEngine.replayLastVoice()}
@@ -439,6 +697,38 @@ export function VisualNovelStage() {
         </header>
       )}
 
+      {/* Subtle transient feedback pills for relationship shift & memory unlocks */}
+      {(lastRelationshipFeedback || lastMemoryToast) && !isChapterComplete && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-16 z-30 flex flex-col items-center gap-2 px-4 sm:top-20"
+          aria-live="polite"
+        >
+          {lastRelationshipFeedback && (
+            <div
+              key={lastRelationshipFeedback.nonce}
+              className={`animate-bubble-enter inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-lg backdrop-blur-md ${
+                TONE_LABELS[lastRelationshipFeedback.tone].colorClass
+              }`}
+            >
+              <Sparkles size={12} aria-hidden="true" />
+              <span>
+                {TONE_LABELS[lastRelationshipFeedback.tone].label} +{lastRelationshipFeedback.delta}
+              </span>
+            </div>
+          )}
+
+          {lastMemoryToast && (
+            <div
+              key={lastMemoryToast.nonce}
+              className="animate-bubble-enter inline-flex items-center gap-2 rounded-full border border-rose-200/35 bg-[#1b1426]/90 px-4 py-1.5 text-xs text-rose-50 shadow-xl backdrop-blur-md"
+            >
+              <Images size={13} className="text-rose-300" aria-hidden="true" />
+              <span>Memory Unlocked: {lastMemoryToast.memory.title}</span>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Subtle Chapter Opening Card on Chapter Start */}
       {showChapterIntro && activeChapter && (
         <div
@@ -454,16 +744,24 @@ export function VisualNovelStage() {
         </div>
       )}
 
-      {/* Accessible Dialogue Overlay */}
+      {/* Accessible Dialogue Overlay & Optional Branching Choices */}
       {dialogue && !isChapterComplete && (
         <section
           className="pointer-events-none absolute inset-x-0 bottom-20 z-30 px-4 sm:bottom-24 sm:px-8"
           aria-label="Story dialogue"
         >
+          {hasPendingChoices && dialogue.choices && (
+            <ChoicePanel
+              choices={dialogue.choices}
+              onSelect={handleChoiceSelect}
+              disabled={isTransitioning}
+            />
+          )}
           <SpeechBubble
             dialogueId={dialogue.id}
-            text={dialogue.text}
+            text={resolvedVariant.text}
             speakerId={dialogue.speakerId}
+            speakerLabel={dialogue.speakerLabel}
             speaker={speakerDef}
             speakerXPercent={speakerXPercent}
             typingSpeedMs={dialogue.typingSpeedMs}
@@ -473,8 +771,8 @@ export function VisualNovelStage() {
         </section>
       )}
 
-      {/* Romantic Next Button — Bottom-Right Corner */}
-      {!isChapterComplete && dialogue && (
+      {/* Romantic Next Button — Bottom-Right Corner (hidden while awaiting choice selection) */}
+      {!isChapterComplete && dialogue && !hasPendingChoices && (
         <div
           className="absolute bottom-5 right-5 z-40 sm:bottom-7 sm:right-8"
           onClick={(e) => e.stopPropagation()}
@@ -509,30 +807,91 @@ export function VisualNovelStage() {
           aria-modal="true"
           aria-label="Chapter complete"
         >
-          <div className="w-full max-w-md rounded-3xl border border-rose-200/25 bg-[#171320]/90 p-8 text-center shadow-2xl">
+          <div className="w-full max-w-lg rounded-3xl border border-rose-200/25 bg-[#171320]/92 p-7 text-center shadow-2xl sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-300/90">
-              {nextChapter ? 'Chapter Complete' : 'Our Little Universe — Fin'}
+              {nextChapter
+                ? 'Chapter Complete'
+                : activeEndingRoute
+                  ? `${activeEndingRoute.badge} · ${config?.title ?? 'OUR JOURNEY'}`
+                  : `${config?.title ?? 'OUR JOURNEY'} — Fin`}
             </p>
             <h2
               className="mt-2 text-2xl font-medium text-[#f9f3ef]"
               style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
             >
-              {activeChapter?.title ?? 'Chapter Complete'}
+              {activeEndingRoute && !nextChapter
+                ? activeEndingRoute.title
+                : (activeChapter?.title ?? 'Chapter Complete')}
             </h2>
-            <p className="mt-2 text-sm text-zinc-300/85">
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300/85">
               {nextChapter
                 ? `Chapter ${nextChapter.order} is now unlocked.`
-                : 'All available chapters completed. Thank you for sharing this story.'}
+                : activeEndingRoute
+                  ? activeEndingRoute.summary
+                  : 'All available chapters completed. Thank you for sharing this story.'}
             </p>
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+
+            {/* Relationship tone breakdown */}
+            {totalRelationshipScore > 0 && (
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                {(['playful', 'caring', 'romantic'] as RelationshipTone[]).map((tone) => (
+                  <span
+                    key={tone}
+                    className={`rounded-full border px-3 py-1 text-[11px] font-medium ${TONE_LABELS[tone].colorClass}`}
+                  >
+                    {TONE_LABELS[tone].label}: {relationshipStats[tone]}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* Endings collection progress on finale */}
+            {!nextChapter && chapterEndingRoutes.length > 0 && (
+              <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rose-200/80">
+                  Endings Unlocked:{' '}
+                  {chapterEndingRoutes.filter((r) => unlockedEndingIds.includes(r.endingId)).length}{' '}
+                  / {chapterEndingRoutes.length}
+                </p>
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
+                  {chapterEndingRoutes.map((route) => {
+                    const unlocked = unlockedEndingIds.includes(route.endingId);
+                    return (
+                      <span
+                        key={route.endingId}
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium ${
+                          unlocked
+                            ? 'bg-emerald-500/20 text-emerald-200'
+                            : 'bg-white/[0.06] text-zinc-400'
+                        }`}
+                      >
+                        {unlocked ? route.badge : 'Locked Ending'}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center">
               {nextChapter && (
                 <button
                   type="button"
-                  onClick={() => startChapter(nextChapter.id)}
+                  onClick={() => startChapter(nextChapter.id, { resetBranchState: false })}
                   className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/40 bg-rose-200/90 px-5 py-2.5 text-sm font-semibold text-[#3a222d] shadow-lg transition-all duration-200 hover:scale-[1.03] hover:bg-rose-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
                 >
                   <span>Next Chapter</span>
                   <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              )}
+              {!nextChapter && (
+                <button
+                  type="button"
+                  onClick={() => setScreen('memories')}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-200/40 bg-rose-200/90 px-5 py-2.5 text-sm font-semibold text-[#3a222d] shadow-lg transition-all duration-200 hover:scale-[1.03] hover:bg-rose-100 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+                >
+                  <Images size={15} aria-hidden="true" />
+                  <span>Memories</span>
                 </button>
               )}
               <button

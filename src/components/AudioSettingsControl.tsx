@@ -106,6 +106,22 @@ export function AudioSettingsControl({
 
             <label className="block">
               <div className="mb-1 flex justify-between text-zinc-300">
+                <span>Ambient</span>
+                <span>{Math.round(audioPreferences.ambientVolume * 100)}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={audioPreferences.ambientVolume}
+                onChange={(e) => setAudioPreferences({ ambientVolume: Number(e.target.value) })}
+                className="w-full accent-rose-300"
+              />
+            </label>
+
+            <label className="block">
+              <div className="mb-1 flex justify-between text-zinc-300">
                 <span>Voice</span>
                 <span>{Math.round(audioPreferences.voiceVolume * 100)}%</span>
               </div>

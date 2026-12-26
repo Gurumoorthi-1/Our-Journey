@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { BookOpen, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { BookOpen, Images, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { playUiSfx } from '../audio/audioEngine';
 import { useGameStore } from '../state/gameStore';
 import { resolveSfxPath } from '../utils/storyLoader';
 import { AudioSettingsControl } from './AudioSettingsControl';
+import { MenuAmbientParticles } from './MenuAmbientParticles';
 
 export function TitleScreen() {
   const config = useGameStore((s) => s.config);
@@ -13,6 +14,8 @@ export function TitleScreen() {
   const currentSceneId = useGameStore((s) => s.currentSceneId);
   const hasSavedProgress = useGameStore((s) => s.hasSavedProgress);
   const completedChapterIds = useGameStore((s) => s.completedChapterIds);
+  const memories = useGameStore((s) => s.memories);
+  const unlockedMemoryIds = useGameStore((s) => s.unlockedMemoryIds);
 
   const unlockAudio = useGameStore((s) => s.unlockAudio);
   const continueStory = useGameStore((s) => s.continueStory);
@@ -73,6 +76,8 @@ export function TitleScreen() {
         <AudioSettingsControl />
       </div>
 
+      <MenuAmbientParticles />
+
       {/* Left-aligned Menu Column */}
       <section className="relative z-10 mx-auto flex w-full max-w-6xl px-6 sm:px-10 md:px-14">
         <div className="w-full max-w-md text-center md:text-left">
@@ -82,13 +87,13 @@ export function TitleScreen() {
           </div>
 
           <h1
-            className="mt-4 text-4xl font-normal tracking-tight text-[#fff5ee] drop-shadow-[0_4px_20px_rgba(255,190,165,0.28)] sm:text-5xl"
+            className="mt-4 text-4xl font-normal leading-[1.15] tracking-tight text-[#fff5ee] drop-shadow-[0_4px_20px_rgba(255,190,165,0.28)] sm:text-5xl"
             style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
           >
-            {config?.title ?? 'Our Little Universe'}
+            {config?.title ?? 'OUR JOURNEY'}
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-rose-100/80">
-            {config?.subtitle ?? 'Two hearts, one quiet coffee shop, and a thousand little moments'}
+            {config?.subtitle ?? '1,200 fights, countless memories, and not a single second apart.'}
           </p>
 
           {hasSavedProgress && savedChapter && (
@@ -137,6 +142,23 @@ export function TitleScreen() {
               <span>Chapter Selection</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => {
+                triggerButtonSfx();
+                setScreen('memories');
+              }}
+              className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-rose-100/20 bg-black/30 px-7 py-2.5 text-sm font-medium tracking-wider text-rose-50 uppercase backdrop-blur-md transition-all duration-200 hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+            >
+              <Images size={16} aria-hidden="true" />
+              <span>Memories</span>
+              {memories.length > 0 && (
+                <span className="rounded-full bg-rose-200/20 px-2 py-0.5 text-[10px] font-semibold tracking-normal text-rose-100">
+                  {unlockedMemoryIds.length}/{memories.length}
+                </span>
+              )}
+            </button>
+
             {canRestart && (
               <button
                 type="button"
@@ -168,8 +190,8 @@ export function TitleScreen() {
               Restart All Progress?
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-zinc-300/85">
-              This will clear your saved dialogue position, completed chapters, and unlocked
-              chapters back to Chapter 1.
+              This will clear your saved dialogue position, choices, relationship scores, unlocked
+              memories, endings, and chapters back to Chapter 1.
             </p>
             <div className="mt-5 flex items-center justify-center gap-3">
               <button

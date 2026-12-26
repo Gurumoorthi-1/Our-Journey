@@ -33,6 +33,7 @@ interface CharacterNode {
   placement: SceneCharacterPlacement;
   resolvedPosition: Required<CharacterPosition>;
   currentSpritePath: string | null;
+  currentExpression: string;
 }
 
 /**
@@ -394,7 +395,16 @@ export class PixiStageManager {
         if (!texture) {
           sprite.width = 220;
           sprite.height = 420;
-          sprite.tint = placement.characterId === 'boy' ? 0x4b6b8a : 0x9b5a6f;
+          sprite.tint =
+            placement.characterId === 'boy'
+              ? 0x4b6b8a
+              : placement.characterId === 'priya'
+                ? 0x7c6a99
+                : placement.characterId === 'sreeja'
+                  ? 0x6c8c78
+                  : placement.characterId === 'amma'
+                    ? 0x8f4f4b
+                    : 0x9b5a6f;
         }
 
         container.addChild(sprite);
@@ -407,6 +417,7 @@ export class PixiStageManager {
           placement,
           resolvedPosition: resolveCharacterPlacement(placement, config),
           currentSpritePath: spritePath,
+          currentExpression: expression,
         };
         this.characterNodes.set(placement.characterId, node);
       })
@@ -439,7 +450,12 @@ export class PixiStageManager {
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
-            delay: node.id === 'girl' ? 0.6 : 0,
+            delay:
+              node.resolvedPosition.preset === 'right'
+                ? 0.6
+                : node.resolvedPosition.preset === 'center'
+                  ? 0.3
+                  : 0,
           })
         );
       }
@@ -454,8 +470,12 @@ export class PixiStageManager {
       const { resolvedPosition, sprite, container } = node;
       let xPct = resolvedPosition.xPercent;
       if (isNarrow) {
-        // Keep left/right characters comfortably inside narrow mobile viewports
-        xPct = node.id === 'boy' ? Math.max(24, xPct) : Math.min(76, xPct);
+        // Keep left/right characters comfortably inside narrow mobile viewports while preserving center
+        if (resolvedPosition.preset === 'left') {
+          xPct = Math.max(22, xPct);
+        } else if (resolvedPosition.preset === 'right') {
+          xPct = Math.min(78, xPct);
+        }
       }
 
       const targetHeight = Math.max(260, Math.min(height * 0.78, isNarrow ? height * 0.68 : 660));
@@ -482,8 +502,16 @@ export class PixiStageManager {
     const node = this.characterNodes.get(characterId);
     if (!node) return;
 
+    const expressionChanged = node.currentExpression !== expression;
+    node.currentExpression = expression;
+
     let spritePath = resolveCharacterSpritePath(config, characterId, pose, expression, registry);
-    if (!spritePath || spritePath === node.currentSpritePath) return;
+    if (!spritePath || spritePath === node.currentSpritePath) {
+      if (expressionChanged) {
+        this.triggerExpressionMotion(characterId, expression);
+      }
+      return;
+    }
 
     let texture = await this.loadTextureSafe(spritePath);
     if (!texture) {
@@ -520,31 +548,79 @@ export class PixiStageManager {
     const node = this.characterNodes.get(characterId);
     if (!node || prefersReducedMotion()) return;
 
-    gsap.killTweensOf(node.sprite, 'x');
+    gsap.killTweensOf(node.sprite, 'x,rotation');
     node.sprite.x = 0;
+    node.sprite.rotation = 0;
+
+    gsap.killTweensOf(node.container, 'y');
+    const { height } = this.getViewportSize();
+    const baseY = (height * node.resolvedPosition.yPercent) / 100;
+    node.container.y = baseY;
+
+    const dir = node.resolvedPosition.preset === 'left' ? -1 : 1;
 
     if (expression === 'shy') {
       this.trackTween(
         gsap.to(node.sprite, {
-          x: characterId === 'boy' ? -5 : 5,
-          duration: 0.22,
+          x: 6 * dir,
+          rotation: 0.025 * dir,
+          duration: 0.24,
           yoyo: true,
           repeat: 1,
           ease: 'sine.inOut',
         })
       );
     } else if (expression === 'surprised') {
-      gsap.killTweensOf(node.container, 'y');
-      const { height } = this.getViewportSize();
-      const baseY = (height * node.resolvedPosition.yPercent) / 100;
-      node.container.y = baseY;
       this.trackTween(
         gsap.to(node.container, {
-          y: baseY - 10,
+          y: baseY - 12,
           duration: 0.14,
           yoyo: true,
           repeat: 1,
           ease: 'power2.out',
+        })
+      );
+    } else if (expression === 'angry') {
+      this.trackTween(
+        gsap.to(node.sprite, {
+          x: 4,
+          duration: 0.055,
+          yoyo: true,
+          repeat: 3,
+          ease: 'sine.inOut',
+          onComplete: () => {
+            node.sprite.x = 0;
+          },
+        })
+      );
+    } else if (expression === 'sad') {
+      this.trackTween(
+        gsap.to(node.container, {
+          y: baseY + 6,
+          duration: 0.35,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.inOut',
+        })
+      );
+    } else if (expression === 'thoughtful') {
+      this.trackTween(
+        gsap.to(node.sprite, {
+          rotation: 0.02 * dir,
+          duration: 0.32,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.inOut',
+        })
+      );
+    } else if (expression === 'happy' || expression === 'smiling') {
+      this.trackTween(
+        gsap.to(node.container, {
+          y: baseY - 5,
+          duration: 0.18,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.out',
         })
       );
     }
@@ -575,7 +651,7 @@ export class PixiStageManager {
   updateSpeakerHighlight(speakerId: CharacterId | null, immediate = false): void {
     this.activeSpeaker = speakerId;
     const duration = immediate || prefersReducedMotion() ? 0 : 0.35;
-    const hasCharacterSpeaker = speakerId === 'boy' || speakerId === 'girl';
+    const hasCharacterSpeaker = speakerId !== null && speakerId !== 'narrator';
 
     for (const node of this.characterNodes.values()) {
       const isSpeaking = speakerId === node.id;
@@ -617,8 +693,7 @@ export class PixiStageManager {
 
     if (this.speakerGlow) {
       gsap.killTweensOf(this.speakerGlow, 'alpha');
-      const activeNode =
-        speakerId === 'boy' || speakerId === 'girl' ? this.characterNodes.get(speakerId) : null;
+      const activeNode = hasCharacterSpeaker ? this.characterNodes.get(speakerId) : null;
       if (activeNode) {
         const { height } = this.getViewportSize();
         this.speakerGlow.position.set(

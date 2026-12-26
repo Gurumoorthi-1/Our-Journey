@@ -24,33 +24,81 @@
   },
   "characters": {
     "boy": {
-      "neutral": "/assets/characters/ren_neutral.svg",
-      "happy": "/assets/characters/ren_smile.svg",
-      "smiling": "/assets/characters/ren_smile.svg",
-      "sad": "/assets/characters/ren_thinking.svg",
-      "angry": "/assets/characters/ren_thinking.svg",
-      "surprised": "/assets/characters/ren_neutral.svg",
-      "shy": "/assets/characters/ren_smile.svg",
-      "thoughtful": "/assets/characters/ren_thinking.svg"
+      "neutral": "/assets/characters/boy/guru_thoughtful.png",
+      "happy": "/assets/characters/boy/guru_default.png",
+      "smiling": "/assets/characters/boy/guru_default.png",
+      "sad": "/assets/characters/boy/guru_sad.png",
+      "angry": "/assets/characters/boy/guru_angry.png",
+      "surprised": "/assets/characters/boy/guru_surprised.png",
+      "shy": "/assets/characters/boy/guru_shy.png",
+      "thoughtful": "/assets/characters/boy/guru_thoughtful.png"
     },
     "girl": {
-      "neutral": "/assets/characters/hana_neutral.svg",
-      "happy": "/assets/characters/hana_happy.svg",
-      "smiling": "/assets/characters/hana_happy.svg",
-      "sad": "/assets/characters/hana_neutral.svg",
-      "angry": "/assets/characters/hana_surprised.svg",
-      "surprised": "/assets/characters/hana_surprised.svg",
-      "shy": "/assets/characters/hana_happy.svg",
-      "thoughtful": "/assets/characters/hana_neutral.svg"
+      "neutral": "/assets/characters/girl/gomathi_neutral.png",
+      "happy": "/assets/characters/girl/gomathi_default.png",
+      "smiling": "/assets/characters/girl/gomathi_default.png",
+      "sad": "/assets/characters/girl/gomathi_sad.png",
+      "angry": "/assets/characters/girl/gomathi_angry.png",
+      "surprised": "/assets/characters/girl/gomathi_surprised.png",
+      "shy": "/assets/characters/girl/gomathi_shy.png",
+      "thoughtful": "/assets/characters/girl/gomathi_thoughtful.png"
+    },
+    "priya": {
+      "neutral": "/assets/characters/priya/priya_default.png",
+      "happy": "/assets/characters/priya/priya_default.png",
+      "smiling": "/assets/characters/priya/priya_default.png",
+      "sad": "/assets/characters/priya/priya_thoughtful.png",
+      "angry": "/assets/characters/priya/priya_angry.png",
+      "surprised": "/assets/characters/priya/priya_default.png",
+      "shy": "/assets/characters/priya/priya_shy.png",
+      "thoughtful": "/assets/characters/priya/priya_thoughtful.png"
+    },
+    "sreeja": {
+      "neutral": "/assets/characters/sreeja/sreeja_default.png",
+      "happy": "/assets/characters/sreeja/sreeja_default.png",
+      "smiling": "/assets/characters/sreeja/sreeja_default.png",
+      "sad": "/assets/characters/sreeja/sreeja_thoughtful.png",
+      "angry": "/assets/characters/sreeja/sreeja_thoughtful.png",
+      "surprised": "/assets/characters/sreeja/sreeja_default.png",
+      "shy": "/assets/characters/sreeja/sreeja_shy.png",
+      "thoughtful": "/assets/characters/sreeja/sreeja_thoughtful.png"
+    },
+    "amma": {
+      "neutral": "/assets/characters/amma/amma_default.png",
+      "happy": "/assets/characters/amma/amma_default.png",
+      "smiling": "/assets/characters/amma/amma_default.png",
+      "sad": "/assets/characters/amma/amma_default.png",
+      "angry": "/assets/characters/amma/amma_default.png",
+      "surprised": "/assets/characters/amma/amma_surprised.png",
+      "shy": "/assets/characters/amma/amma_default.png",
+      "thoughtful": "/assets/characters/amma/amma_default.png"
     }
   },
   "audio": {
     "music": {
       "menu": "/assets/music/menu-theme.mp3",
-      "romantic": "/assets/music/romantic-theme.wav",
-      "playful": "/assets/audio/calm-theme.wav",
-      "emotional": "/assets/music/emotional-theme.wav",
-      "cinematic": "/assets/music/cinematic-theme.wav"
+      "romantic": "/assets/music/midnight-promise.wav",
+      "playful": "/assets/music/classroom-banter.wav",
+      "emotional": "/assets/music/lockdown-rain.wav",
+      "cinematic": "/assets/music/forever-finale.wav",
+      "school-breeze": "/assets/music/school-breeze.wav",
+      "classroom-banter": "/assets/music/classroom-banter.wav",
+      "first-spark": "/assets/music/first-spark.wav",
+      "corridor-tension": "/assets/music/corridor-tension.wav",
+      "lockdown-rain": "/assets/music/lockdown-rain.wav",
+      "quiet-longing": "/assets/music/quiet-longing.wav",
+      "unspoken-ache": "/assets/music/unspoken-ache.wav",
+      "reunion-spark": "/assets/music/reunion-spark.wav",
+      "college-warmth": "/assets/music/college-warmth.wav",
+      "playful-jealousy": "/assets/music/playful-jealousy.wav",
+      "midnight-promise": "/assets/music/midnight-promise.wav",
+      "amma-blessing": "/assets/music/amma-blessing.wav",
+      "forever-finale": "/assets/music/forever-finale.wav"
+    },
+    "ambient": {
+      "campus-breeze": "/assets/audio/ambient/campus-breeze.wav",
+      "gentle-rain": "/assets/audio/ambient/gentle-rain.wav",
+      "night-breeze": "/assets/audio/ambient/night-breeze.wav"
     },
     "sfx": {
       "dialogue": "/assets/sound-effects/dialogue-click.wav",
@@ -71,8 +119,11 @@
   "fallbacks": {
     "background": "/assets/backgrounds/cafe.svg",
     "character": {
-      "boy": "/assets/characters/ren_neutral.svg",
-      "girl": "/assets/characters/hana_neutral.svg"
+      "boy": "/assets/characters/boy/guru_default.png",
+      "girl": "/assets/characters/girl/gomathi_default.png",
+      "priya": "/assets/characters/priya/priya_default.png",
+      "sreeja": "/assets/characters/sreeja/sreeja_default.png",
+      "amma": "/assets/characters/amma/amma_default.png"
     }
   }
 }

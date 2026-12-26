@@ -1,16 +1,16 @@
 {
   "id": "chapter-02",
-  "title": "Becoming Us",
-  "description": "Walking paths, evening teasing, and two friends realizing how much they enjoy each other's company.",
+  "title": "Jealousy, Diary Note & Lockdown",
+  "description": "Late 9th & 10th standard — Priya's jealousy, Kavipriya fight, raised eyebrows, hidden crushes, English Miss's warning, Corona all-pass, and letting go.",
   "order": 2,
   "scenes": [
     {
       "id": "ch02-scene-01",
-      "title": "Garden Walkway — Playful Teasing",
+      "title": "School Corridor — Priya's Jealousy",
       "backgroundId": "garden",
       "characters": [
         {
-          "characterId": "boy",
+          "characterId": "priya",
           "position": { "preset": "left", "xPercent": 28 },
           "visible": true,
           "pose": "standing",
@@ -21,12 +21,15 @@
           "position": { "preset": "right", "xPercent": 72 },
           "visible": true,
           "pose": "standing",
-          "expression": "happy"
+          "expression": "neutral"
         }
       ],
       "audio": {
-        "musicCategory": "playful",
-        "crossfadeMs": 600
+        "musicCategory": "corridor-tension",
+        "ambientCategory": "campus-breeze",
+        "ambientVolume": 0.25,
+        "musicVolume": 0.8,
+        "crossfadeMs": 700
       },
       "transition": {
         "type": "fade",
@@ -36,82 +39,90 @@
         {
           "id": "ch02-sc01-dlg01",
           "speakerId": "narrator",
-          "text": "Adutha rendu vaarathula coffee meetings evening walks-a maariduchu. Botanical garden stone path-la rendu perum nadandhu poittu irukkanga.",
-          "cameraEffect": {
-            "preset": "pan",
-            "panX": -14,
-            "durationSeconds": 1.4
-          }
+          "text": "Konjam naal kalichu, corridor side-la Gomathi-oda friend Priya oru secret solla vandhaa.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
         },
         {
           "id": "ch02-sc01-dlg02",
-          "speakerId": "girl",
-          "text": "Dei Ren, unga phone-la ippo kooda work notification dhaan varudha? Evening walk-la kooda serious face vachittu nadakkuriye!",
-          "expression": "happy",
+          "speakerId": "priya",
+          "text": "Gomathi, yaarkittayum solladha... enakku Guru mela oru feel irukku di.",
+          "expression": "shy",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.9
-          }
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.0 }
         },
         {
           "id": "ch02-sc01-dlg03",
-          "speakerId": "boy",
-          "text": "Ayyo illa Hana, phone silent-la dhaan irukku. Nee ipdi nonstop-a kindal pannittu irundha naan epdi serious-a irukka mudiyum?",
-          "expression": "smiling",
+          "speakerId": "girl",
+          "text": "Oh, appadiya? Sari dhaan di, aana naan already en old love-la irukken. Idhellaam naan perusa eduthukka maatten.",
+          "expression": "neutral",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.9
-          }
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.9 }
         },
         {
           "id": "ch02-sc01-dlg04",
-          "speakerId": "girl",
-          "text": "Adhaan en job! Nee sirikkum podhu dhaan un face-la oru relief theriyudhu. Indha week romba tiring-a irundhucha?",
-          "expression": "smiling",
-          "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.9
-          }
+          "speakerId": "narrator",
+          "text": "Aana Priya manasula oru poraamai start aagiduchu. Gomathi ellar kittayum — especially boys kitta — free-a pesuratha paathu avalukku pidikkala.",
+          "characterExpressions": { "priya": "thoughtful" },
+          "cameraEffect": { "preset": "pan", "panX": -14, "durationSeconds": 1.2 }
         },
         {
           "id": "ch02-sc01-dlg05",
-          "speakerId": "boy",
-          "text": "Konjam hectic dhaan. Aana un kitta vandhu oru half hour pesuna ellame light-a feel aagudhu.",
-          "expression": "shy",
+          "speakerId": "narrator",
+          "text": "Priya matha ponnunga kitta poi Gomathi-a pathi thappa pesa aarambichaa. Adhu Gomathi kaadhukku vandha udane, avalukku romba kovam vandhuduchu.",
+          "characterExpressions": { "priya": "angry" },
+          "musicVolume": 0.98,
+          "musicFadeMs": 650,
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch02-sc01-dlg06",
+          "speakerId": "girl",
+          "text": "En kitta nalla friend maari pesittu, pinnadi mathavanga kitta enna pathi thappa soldriya? Enough Priya. Ini un kooda pesa enakku interest illa.",
+          "expression": "angry",
+          "characterExpressions": { "priya": "angry" },
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.9
-          }
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 0.95 }
+        },
+        {
+          "id": "ch02-sc01-dlg07",
+          "speakerId": "narrator",
+          "text": "Antha naal-la irundhu Gomathi, Priya kitta pesuratha completely stop pannittaa.",
+          "musicVolume": 0.68,
+          "musicFadeMs": 950,
+          "cameraEffect": { "preset": "fade", "durationSeconds": 0.9 }
         }
       ]
     },
     {
       "id": "ch02-scene-02",
-      "title": "Evening Terrace — Quiet Bonding",
-      "backgroundId": "sunset",
+      "title": "10th Classroom — Eyebrows & Hidden Crushes",
+      "backgroundId": "cafe",
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 29 },
+          "position": { "preset": "left", "xPercent": 22 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "neutral"
+        },
+        {
+          "characterId": "sreeja",
+          "position": { "preset": "center", "xPercent": 50, "scale": 0.88 },
           "visible": true,
           "pose": "standing",
           "expression": "thoughtful"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 71 },
+          "position": { "preset": "right", "xPercent": 78 },
           "visible": true,
           "pose": "standing",
-          "expression": "neutral"
+          "expression": "thoughtful"
         }
       ],
       "audio": {
-        "musicCategory": "romantic",
-        "crossfadeMs": 700
+        "musicCategory": "classroom-banter",
+        "crossfadeMs": 650
       },
       "transition": {
         "type": "fade",
@@ -121,44 +132,313 @@
         {
           "id": "ch02-sc02-dlg01",
           "speakerId": "narrator",
-          "text": "Vaanam orange-um lavender-um kalantha colour-la maarudhu. Terrace railing pakkathula rendu perum ninnu kaathu vaanguraanga.",
-          "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.2
-          }
+          "text": "10th standard start aagudhu. Gomathi-ku ava close friend Kavipriya kooda oru periya sanda vandhuduchu. Konjam lonely-a irundha antha nerathula, ava thirumbavum Guru pakkam paakuraa.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
         },
         {
           "id": "ch02-sc02-dlg02",
           "speakerId": "girl",
-          "text": "Unakku theriyuma Ren? Munna ellam naan en thoughts-a yaarkittayum share panna yosippen. Aana un kitta oru hesitation-e illa.",
+          "text": "Oi Guru! Enga paakura? *eyebrows up and down* Innaikku ennada romba silent-a irukka?",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 },
+          "choices": [
+            {
+              "id": "ch02-ch-eyebrow-playful",
+              "label": "Playful: \"Antha eyebrow signal decode panna charge aagum di!\"",
+              "tone": "playful",
+              "nextDialogueId": "ch02-sc02-p1",
+              "effects": { "playful": 2, "unlockMemoryId": "mem-eyebrow-spark" }
+            },
+            {
+              "id": "ch02-ch-eyebrow-caring",
+              "label": "Caring: \"Konjam tired-a theriyudhu, ellam okay-va?\"",
+              "tone": "caring",
+              "nextDialogueId": "ch02-sc02-c1",
+              "effects": { "caring": 2, "unlockMemoryId": "mem-eyebrow-spark" }
+            },
+            {
+              "id": "ch02-ch-eyebrow-romantic",
+              "label": "Shy: \"Nee silent class-la vandhaale mood full-a bright aagidudhu.\"",
+              "tone": "romantic",
+              "nextDialogueId": "ch02-sc02-r1",
+              "effects": { "romantic": 2, "unlockMemoryId": "mem-eyebrow-spark" }
+            }
+          ]
+        },
+        {
+          "id": "ch02-sc02-p1",
+          "speakerId": "boy",
+          "text": "Haha, antha eyebrow signal decode panna thaniya charge aagum di! Enna, secrets code-a?",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.8 }
+        },
+        {
+          "id": "ch02-sc02-p2",
+          "speakerId": "girl",
+          "text": "Ayyo podaa, unakku ellam joke dhaan! Free-a irundha dhaan un kitta pesalam-nu vandhen.",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 },
+          "nextDialogueId": "ch02-sc02-dlg03"
+        },
+        {
+          "id": "ch02-sc02-c1",
+          "speakerId": "boy",
+          "text": "Sirikkura... aana kannula konjam tiredness theriyudhu. Class-la edhachum disturbance-a?",
           "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "girl-close-up",
-            "durationSeconds": 0.95
-          }
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch02-sc02-c2",
+          "speakerId": "girl",
+          "text": "Nee mattum epdi ivlo correct-a kandupidikkira... konjam mind off-a dhaan irundhuchu.",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 },
+          "nextDialogueId": "ch02-sc02-dlg03"
+        },
+        {
+          "id": "ch02-sc02-r1",
+          "speakerId": "boy",
+          "text": "Silent-a illa... nee eyebrow thookki sirikkum podhu intha boring 10th class-um bright aagidudhu.",
+          "expression": "shy",
+          "pose": "standing",
+          "soundEffect": "romantic",
+          "romanticHighlight": true,
+          "musicCategory": "first-spark",
+          "musicFadeMs": 700,
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch02-sc02-r2",
+          "speakerId": "girl",
+          "text": "Dei... sudden-a ipdi smooth-a pesa eppo kathukkitta? Enakku sirippu control panna mudiyala!",
+          "expression": "shy",
+          "pose": "standing",
+          "romanticHighlight": true,
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 },
+          "nextDialogueId": "ch02-sc02-dlg03"
         },
         {
           "id": "ch02-sc02-dlg03",
           "speakerId": "boy",
-          "text": "Enakkum adhe dhaan Hana. Eppovume enna judge pannaama ketkura oru aal irundha nalla irukkum-nu nenaippen. Adhu nee dhaan.",
+          "text": "Adhu seri... innaikku class-la Kavipriya kooda pesalaya?",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "boy-close-up",
-            "durationSeconds": 0.95
-          }
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 },
+          "variants": [
+            {
+              "tone": "caring",
+              "text": "Naan guess pannuren — Kavipriya kooda edhachum sandaiya? Solla thonuna sollu, naan ketkuren.",
+              "expression": "thoughtful"
+            }
+          ]
         },
         {
           "id": "ch02-sc02-dlg04",
           "speakerId": "girl",
-          "text": "Sari romba sentimental aagadha, kannu kalangida podhu! Vaa, keela poi ice cream saapduvom.",
-          "expression": "happy",
+          "text": "Podaa, ava kooda chinna sanda. Un kitta pesa dhaan vandhen — enna, unakku bore adikkudha?",
+          "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": {
-            "preset": "wide-shot",
-            "durationSeconds": 1.1
-          }
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch02-sc02-dlg05",
+          "speakerId": "boy",
+          "text": "Illave illa! Nee vandhaale classroom full-a sound-um sirippum dhaan.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+        },
+        {
+          "id": "ch02-sc02-dlg06",
+          "speakerId": "girl",
+          "text": "(Enakku enna aagudhu-nu theriyala... ivan sirikkum podhu manasukulla oru chinna happy feeling varudhu.)",
+          "expression": "shy",
+          "pose": "standing",
+          "musicCategory": "first-spark",
+          "musicVolume": 0.88,
+          "musicFadeMs": 800,
+          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 }
+        },
+        {
+          "id": "ch02-sc02-dlg07",
+          "speakerId": "narrator",
+          "text": "Aana Gomathi-ku oru vishayam theriyadhu — antha 10th standard-la Guru manasula Sreeja-ngura vera oru ponnu mela crush irundhuchu.",
+          "characterExpressions": { "sreeja": "shy" },
+          "musicCategory": "quiet-longing",
+          "musicFadeMs": 850,
+          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.1 }
+        },
+        {
+          "id": "ch02-sc02-dlg08",
+          "speakerId": "boy",
+          "text": "(Sreeja innaikku bench change pannirukkaa pola... seri, namma notes paappom.)",
+          "expression": "thoughtful",
+          "characterExpressions": { "sreeja": "thoughtful" },
+          "pose": "standing",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "ch02-scene-03",
+      "title": "10th Classroom — Diary Note & Warning",
+      "backgroundId": "cafe",
+      "characters": [
+        {
+          "characterId": "priya",
+          "position": { "preset": "left", "xPercent": 26 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "thoughtful"
+        },
+        {
+          "characterId": "girl",
+          "position": { "preset": "right", "xPercent": 72 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "thoughtful"
+        }
+      ],
+      "audio": {
+        "musicCategory": "quiet-longing",
+        "musicVolume": 0.88,
+        "crossfadeMs": 700
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 550
+      },
+      "dialogues": [
+        {
+          "id": "ch02-sc03-dlg01",
+          "speakerId": "narrator",
+          "text": "Thannoda feelings-a yaarkittayum solla mudiyama, Gomathi oru diary note-la eluthi vachirundhaa. Adhu ava private secret.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch02-sc03-dlg02",
+          "speakerId": "girl",
+          "text": "'Guru kooda pesum podhu dhaan romba light-a irukku...' Seri, idha yaarum paakka koodadhu, bag-kulla vachiralam.",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch02-sc03-dlg03",
+          "speakerId": "narrator",
+          "text": "Aana antha note Priya kannula pattuduchu. Yosikkama Priya adha eduthu straight-a English Miss kitta koduthuttaa!",
+          "characterExpressions": { "priya": "angry" },
+          "musicCategory": "corridor-tension",
+          "musicVolume": 1.0,
+          "musicFadeMs": 450,
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.9 }
+        },
+        {
+          "id": "ch02-sc03-dlg04",
+          "speakerId": "narrator",
+          "speakerLabel": "English Miss",
+          "text": "Gomathi, inga vaa ma. 10th public exam time idhu. Ipdi ellam think pannama studies-la focus pannu, purinjadha?",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch02-sc03-dlg05",
+          "speakerId": "girl",
+          "text": "S-sorry Miss... ini ipdi nadakkaadhu. Studies-la focus pandren.",
+          "expression": "sad",
+          "pose": "standing",
+          "musicCategory": "unspoken-ache",
+          "musicVolume": 0.8,
+          "musicFadeMs": 900,
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.95 }
+        },
+        {
+          "id": "ch02-sc03-dlg06",
+          "speakerId": "girl",
+          "text": "(Priya ipdi pannuva-nu naan nenaikave illa... seri, ini Guru kitta konjam kammiya pesalam.)",
+          "expression": "sad",
+          "pose": "standing",
+          "cameraEffect": { "preset": "fade", "durationSeconds": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "ch02-scene-04",
+      "title": "Palani Home — Lockdown & Letting Go",
+      "backgroundId": "sunset",
+      "characters": [
+        {
+          "characterId": "girl",
+          "position": { "preset": "center", "xPercent": 50 },
+          "visible": true,
+          "pose": "standing",
+          "expression": "sad"
+        }
+      ],
+      "audio": {
+        "musicCategory": "lockdown-rain",
+        "ambientCategory": "gentle-rain",
+        "ambientVolume": 0.65,
+        "musicVolume": 0.88,
+        "crossfadeMs": 850
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "dialogues": [
+        {
+          "id": "ch02-sc04-dlg01",
+          "speakerId": "narrator",
+          "text": "10th mudiyum pothu ulagam full-a pause aagiduchu — Corona lockdown! Public exams cancel aagi ellarukkum all-pass potuttaanga.",
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.2 }
+        },
+        {
+          "id": "ch02-sc04-dlg02",
+          "speakerId": "girl",
+          "text": "School-a proper-a goodbye kooda solla mudiyala... last day bell kooda kekkama 10th mudinjiruchu.",
+          "expression": "thoughtful",
+          "pose": "standing",
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.1 }
+        },
+        {
+          "id": "ch02-sc04-dlg03",
+          "speakerId": "narrator",
+          "text": "Adhe 10th end-la dhaan Gomathi life-la innoru shock vandhuchu — ava old love vera oru ponna love panraan-nu therinjathu.",
+          "musicVolume": 0.45,
+          "musicFadeMs": 500,
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+        },
+        {
+          "id": "ch02-sc04-dlg04",
+          "speakerId": "girl",
+          "text": "Ivlo naal naan wait pannathu ellam waste-a... avanukku vera oru ponnu mela love irukka? Seri, ini naan yaarukkagavum alugala.",
+          "expression": "sad",
+          "pose": "standing",
+          "musicVolume": 0.94,
+          "musicFadeMs": 850,
+          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.1 }
+        },
+        {
+          "id": "ch02-sc04-dlg05",
+          "speakerId": "girl",
+          "text": "Breakup valikkudhu dhaan... aana unmaiya sollitaanga. Manasa mathikiren — pudhu chapter-ku ready aagiren.",
+          "expression": "thoughtful",
+          "pose": "standing",
+          "cameraEffect": { "preset": "fade", "durationSeconds": 1.2 }
+        },
+        {
+          "id": "ch02-sc04-dlg06",
+          "speakerId": "narrator",
+          "text": "Lockdown jannal-ku veliya iruttu paravudhu. Aana Gomathi-ku theriyadhu — vera vera school-la padichalum, Guru kooda ava kadhai innum mudiyala.",
+          "musicCategory": "quiet-longing",
+          "musicVolume": 0.86,
+          "musicFadeMs": 1100,
+          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
         }
       ]
     }

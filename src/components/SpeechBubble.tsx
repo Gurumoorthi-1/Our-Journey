@@ -6,6 +6,7 @@ interface SpeechBubbleProps {
   dialogueId: string;
   text: string;
   speakerId: CharacterId;
+  speakerLabel?: string;
   speaker: Character | null;
   speakerXPercent: number | null;
   typingSpeedMs?: number;
@@ -17,6 +18,7 @@ export function SpeechBubble({
   dialogueId,
   text,
   speakerId,
+  speakerLabel,
   speaker,
   speakerXPercent,
   typingSpeedMs = 24,
@@ -44,6 +46,7 @@ export function SpeechBubble({
   }, [effectiveRevealed, text, isComplete, typingSpeedMs, reducedMotion, setRevealedCount]);
 
   const isNarrator = speakerId === 'narrator' || !speaker;
+  const hasSupportingSpeaker = isNarrator && Boolean(speakerLabel);
   const bubbleBg = speaker?.bubbleColor ?? '#fcf8f5';
   const nameColor = speaker?.accentColor ?? '#6d4c5b';
 
@@ -72,7 +75,13 @@ export function SpeechBubble({
       key={dialogueId}
       className={`animate-bubble-enter relative w-full max-w-[min(92vw,36rem)] ${alignClass}`}
       role="region"
-      aria-label={speaker ? `${speaker.displayName} dialogue` : 'Narration'}
+      aria-label={
+        hasSupportingSpeaker
+          ? `${speakerLabel} dialogue`
+          : speaker
+            ? `${speaker.displayName} dialogue`
+            : 'Narration'
+      }
     >
       {/* Cloud-puff tail pointing upward toward the active speaker */}
       {!isNarrator && (
@@ -111,9 +120,22 @@ export function SpeechBubble({
           </div>
         )}
 
+        {hasSupportingSpeaker && (
+          <div className="mb-1.5 flex items-center justify-center gap-2">
+            <span className="inline-block h-2 w-2 rounded-full bg-rose-300/85" aria-hidden="true" />
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-rose-200 sm:text-sm">
+              {speakerLabel}
+            </span>
+          </div>
+        )}
+
         <p
           className={`break-words text-[15px] leading-relaxed sm:text-[17px] ${
-            isNarrator ? 'italic tracking-wide text-[#f6efe9]' : 'font-normal text-[#2e242b]'
+            hasSupportingSpeaker
+              ? 'font-normal text-[#faf3ee]'
+              : isNarrator
+                ? 'italic tracking-wide text-[#f6efe9]'
+                : 'font-normal text-[#2e242b]'
           }`}
           style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
           aria-live="polite"

@@ -1,4 +1,5 @@
-export type CharacterId = 'boy' | 'girl' | 'narrator';
+export type StageCharacterId = 'boy' | 'girl' | 'priya' | 'sreeja' | 'amma';
+export type CharacterId = StageCharacterId | 'narrator';
 
 export type CharacterPose = 'standing' | 'sitting' | 'leaning' | 'custom';
 
@@ -32,12 +33,33 @@ export interface AssetEntry {
   label?: string;
 }
 
-export type MusicCategory = 'menu' | 'romantic' | 'playful' | 'emotional' | 'cinematic';
+export type MusicCategory =
+  | 'menu'
+  | 'romantic'
+  | 'playful'
+  | 'emotional'
+  | 'cinematic'
+  | 'school-breeze'
+  | 'classroom-banter'
+  | 'first-spark'
+  | 'corridor-tension'
+  | 'lockdown-rain'
+  | 'quiet-longing'
+  | 'unspoken-ache'
+  | 'reunion-spark'
+  | 'college-warmth'
+  | 'playful-jealousy'
+  | 'midnight-promise'
+  | 'amma-blessing'
+  | 'forever-finale';
+
+export type AmbientCategory = 'campus-breeze' | 'gentle-rain' | 'night-breeze';
 
 export type SfxEvent = 'dialogue' | 'button' | 'transition' | 'unlock' | 'romantic';
 
 export interface AudioRegistry {
   music: Record<MusicCategory, string>;
+  ambient?: Record<AmbientCategory, string>;
   sfx: Record<SfxEvent, string>;
   voices?: Partial<Record<Exclude<CharacterId, 'narrator'>, Record<string, string>>>;
 }
@@ -70,6 +92,7 @@ export interface AudioConfig {
   musicCategory?: MusicCategory;
   musicVolume?: number;
   ambient?: string;
+  ambientCategory?: AmbientCategory;
   ambientVolume?: number;
   crossfadeMs?: number;
 }
@@ -79,17 +102,96 @@ export interface SceneTransition {
   durationMs: number;
 }
 
+export type RelationshipTone = 'playful' | 'caring' | 'romantic';
+
+export interface RelationshipStats {
+  playful: number;
+  caring: number;
+  romantic: number;
+}
+
+export interface DialogueChoiceEffect {
+  playful?: number;
+  caring?: number;
+  romantic?: number;
+  unlockMemoryId?: string;
+}
+
+export interface DialogueChoice {
+  id: string;
+  label: string;
+  tone: RelationshipTone;
+  nextDialogueId: string;
+  effects?: DialogueChoiceEffect;
+}
+
+export interface DialogueVariant {
+  tone?: RelationshipTone;
+  minScore?: Partial<RelationshipStats> & { total?: number };
+  text: string;
+  expression?: CharacterExpression;
+  romanticHighlight?: boolean;
+  musicCategory?: MusicCategory;
+  musicVolume?: number;
+  musicFadeMs?: number;
+}
+
+export interface EndingRoute {
+  endingId: string;
+  tone: RelationshipTone;
+  startDialogueId: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  summary: string;
+  musicCategory?: MusicCategory;
+  romanticHighlight?: boolean;
+  unlockMemoryId?: string;
+}
+
+export type MemoryMood = 'playful' | 'caring' | 'romantic' | 'milestone';
+
+export interface MemoryEntry {
+  id: string;
+  title: string;
+  chapterId: string;
+  sceneId: string;
+  imageId?: string;
+  imagePath?: string;
+  caption: string;
+  unlockHint: string;
+  mood: MemoryMood;
+  endingId?: string;
+}
+
 export interface Dialogue {
   id: string;
   speakerId: CharacterId;
+  speakerLabel?: string;
   text: string;
   expression?: CharacterExpression;
+  characterExpressions?: Partial<Record<StageCharacterId, CharacterExpression>>;
   pose?: CharacterPose;
   voiceAudio?: string;
   soundEffect?: string;
+  music?: string;
+  musicCategory?: MusicCategory;
+  musicVolume?: number;
+  musicFadeMs?: number;
+  stopMusic?: boolean;
+  ambient?: string;
+  ambientCategory?: AmbientCategory;
+  ambientVolume?: number;
   cameraEffect?: CameraEffect;
+  romanticHighlight?: boolean;
   typingSpeedMs?: number;
   pauseDurationMs?: number;
+  choices?: DialogueChoice[];
+  nextDialogueId?: string;
+  isSceneEnd?: boolean;
+  selectEnding?: boolean;
+  variants?: DialogueVariant[];
+  unlockMemoryId?: string;
 }
 
 export interface SceneCharacterPlacement {
@@ -110,6 +212,9 @@ export interface Scene {
   characters: SceneCharacterPlacement[];
   audio?: AudioConfig;
   transition: SceneTransition;
+  romanticHighlight?: boolean;
+  unlockMemoryId?: string;
+  endingRoutes?: EndingRoute[];
   dialogues: Dialogue[];
 }
 
@@ -146,11 +251,18 @@ export interface AudioPreferences {
 
 export interface GameProgress {
   schemaVersion: number;
+  storyId?: string;
   currentChapterId: string;
   currentSceneId: string;
+  currentDialogueId?: string;
   currentDialogueIndex: number;
   unlockedChapterIds: string[];
   completedChapterIds: string[];
+  selectedChoices?: Record<string, string>;
+  relationshipStats?: RelationshipStats;
+  unlockedMemoryIds?: string[];
+  unlockedEndingIds?: string[];
+  activeEndingId?: string | null;
   audioPreferences: AudioPreferences;
   updatedAt: number;
 }
