@@ -50,6 +50,71 @@
       "id": "ch02-staffroom-doorway",
       "path": "/assets/backgrounds/chapter-02/ch02-staffroom-doorway.jpg",
       "label": "Staff Room Doorway — Overcast Corridor"
+    },
+    "ch02-lockdown-study-room": {
+      "id": "ch02-lockdown-study-room",
+      "path": "/assets/backgrounds/chapter-02/ch02-lockdown-study-room.jpg",
+      "label": "Palani Home — Lockdown & Letting Go"
+    },
+    "ch03-busstop-morning": {
+      "id": "ch03-busstop-morning",
+      "path": "/assets/backgrounds/chapter-03/ch03-busstop-morning.jpg",
+      "label": "Morning Bus Stop — Separate Schools"
+    },
+    "ch03-school-gate-golden": {
+      "id": "ch03-school-gate-golden",
+      "path": "/assets/backgrounds/chapter-03/ch03-school-gate-golden.jpg",
+      "label": "School Gate — Seven Months & a Number"
+    },
+    "ch03-evening-terrace": {
+      "id": "ch03-evening-terrace",
+      "path": "/assets/backgrounds/chapter-03/ch03-evening-terrace.jpg",
+      "label": "Evening Terrace — Blue-Hour Dusk"
+    },
+    "ch04-college-split-day": {
+      "id": "ch04-college-split-day",
+      "path": "/assets/backgrounds/chapter-04/ch04-college-split-day.jpg",
+      "label": "STC Pollachi & SSM Dindigul — Split Campus"
+    },
+    "ch04-midnight-split-call": {
+      "id": "ch04-midnight-split-call",
+      "path": "/assets/backgrounds/chapter-04/ch04-midnight-split-call.jpg",
+      "label": "Midnight Call — Starry Balcony & Bedroom"
+    },
+    "ch04-hostel-home-split-evening": {
+      "id": "ch04-hostel-home-split-evening",
+      "path": "/assets/backgrounds/chapter-04/ch04-hostel-home-split-evening.jpg",
+      "label": "WhatsApp Status Test — Hostel & Palani Home"
+    },
+    "ch04-amma-morning-home": {
+      "id": "ch04-amma-morning-home",
+      "path": "/assets/backgrounds/chapter-04/ch04-amma-morning-home.jpg",
+      "label": "Next Morning — Telling Amma"
+    },
+    "ch05-chennai-palani-split": {
+      "id": "ch05-chennai-palani-split",
+      "path": "/assets/backgrounds/chapter-05/ch05-chennai-palani-split.jpg",
+      "label": "Chennai & Palani — Split Horizon"
+    },
+    "ch05-under-same-sky": {
+      "id": "ch05-under-same-sky",
+      "path": "/assets/backgrounds/chapter-05/ch05-under-same-sky.jpg",
+      "label": "Under the Same Sky — 1,200 Fights & Forever"
+    },
+    "ending-playful-sunset": {
+      "id": "ending-playful-sunset",
+      "path": "/assets/backgrounds/endings/ending-playful-sunset.jpg",
+      "label": "Playful Ending — Golden-Afternoon Overlook"
+    },
+    "ending-emotional-horizon": {
+      "id": "ending-emotional-horizon",
+      "path": "/assets/backgrounds/endings/ending-emotional-horizon.jpg",
+      "label": "Emotional Ending — Misty Dawn Horizon"
+    },
+    "ending-romantic-forever": {
+      "id": "ending-romantic-forever",
+      "path": "/assets/backgrounds/endings/ending-romantic-forever.jpg",
+      "label": "Romantic Ending — Golden-Rose Forever"
     }
   },
   "characters": {

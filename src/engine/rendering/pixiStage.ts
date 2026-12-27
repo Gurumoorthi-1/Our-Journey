@@ -56,6 +56,7 @@ export class PixiStageManager {
   private backgroundFallback: Graphics | null = null;
   private currentBackgroundPath: string | null = null;
   private currentMood: BackgroundMood = 'default';
+  private lastAtmosphereMusicMood: MusicCategory | undefined = undefined;
   private moodOverlay: Graphics | null = null;
   private vignetteOverlay: Graphics | null = null;
   private fadeOverlay: Graphics | null = null;
@@ -231,6 +232,9 @@ export class PixiStageManager {
     this.redrawOverlays();
     this.layoutBackground();
     this.layoutCharacters();
+    if (this.currentMood === 'rainy-melancholy') {
+      this.setAtmosphere(this.lastAtmosphereMusicMood, this.currentMood);
+    }
     const { width, height } = this.getViewportSize();
     this.onViewportResize?.(width, height);
   }
@@ -363,6 +367,7 @@ export class PixiStageManager {
     await this.setBackground(bgPath, registry?.fallbacks?.background, 0);
     const mood = override?.backgroundMood ?? scene.backgroundMood ?? 'default';
     this.currentMood = mood;
+    this.lastAtmosphereMusicMood = scene.audio?.musicCategory;
     this.drawMoodOverlay(mood);
     if (this.moodOverlay) {
       this.moodOverlay.alpha = this.getMoodStyle(mood).alpha;
@@ -381,7 +386,11 @@ export class PixiStageManager {
 
   private setAtmosphere(musicMood?: MusicCategory, bgMood?: BackgroundMood): void {
     if (!this.atmosphereLayer) return;
+    if (musicMood !== undefined) {
+      this.lastAtmosphereMusicMood = musicMood;
+    }
     this.killAmbientTweens();
+    this.atmosphereLayer.mask = null;
     this.atmosphereLayer.removeChildren().forEach((c) => c.destroy());
 
     if (prefersReducedMotion()) return;
@@ -410,7 +419,56 @@ export class PixiStageManager {
     const { width, height } = this.getViewportSize();
 
     if (isRain) {
-      // Gentle slanted rain streaks against the window dusk
+      const isIndoorWindowScene = Boolean(
+        this.currentBackgroundPath?.includes('ch02-lockdown-study-room')
+      );
+      if (isIndoorWindowScene) {
+        // Clip rain strictly to the exterior window panes on the right so it never rains inside the room
+        let winX = width * 0.59;
+        let winY = height * 0.06;
+        let winW = width * 0.4;
+        let winH = height * 0.52;
+        if (this.backgroundSprite?.texture) {
+          const dispW = this.backgroundSprite.texture.width * this.backgroundSprite.scale.x;
+          const dispH = this.backgroundSprite.texture.height * this.backgroundSprite.scale.y;
+          const bgLeft = this.backgroundSprite.x - dispW / 2;
+          const bgTop = this.backgroundSprite.y - dispH / 2;
+          winX = bgLeft + dispW * 0.59;
+          winY = bgTop + dispH * 0.06;
+          winW = dispW * 0.39;
+          winH = dispH * 0.5;
+        }
+
+        const windowMask = new Graphics();
+        windowMask.rect(winX, winY, winW, winH).fill({ color: 0xffffff, alpha: 1 });
+        this.atmosphereLayer.addChild(windowMask);
+        this.atmosphereLayer.mask = windowMask;
+
+        const dropCount = 24;
+        for (let i = 0; i < dropCount; i++) {
+          const drop = new Graphics();
+          const len = 14 + (i % 4) * 7;
+          drop.moveTo(0, 0).lineTo(-3, len).stroke({ color: 0xc2d8f2, width: 1.15, alpha: 0.42 });
+          const startX = winX + ((i + 0.35) / dropCount) * winW;
+          const startY = winY - 24 - ((i * 37) % Math.max(80, winH * 0.6));
+          drop.position.set(startX, startY);
+          this.atmosphereLayer.addChild(drop);
+
+          this.ambientTweens.push(
+            gsap.to(drop, {
+              y: winY + winH + 24,
+              x: startX - 18,
+              duration: 0.95 + (i % 5) * 0.16,
+              repeat: -1,
+              ease: 'none',
+              delay: (i % 7) * 0.14,
+            })
+          );
+        }
+        return;
+      }
+
+      // Outdoor rain streaks
       const dropCount = 26;
       for (let i = 0; i < dropCount; i++) {
         const drop = new Graphics();

@@ -29,8 +29,8 @@
         "musicCategory": "corridor-tension",
         "ambientCategory": "campus-breeze",
         "ambientVolume": 0.25,
-        "musicVolume": 0.8,
-        "crossfadeMs": 700
+        "musicVolume": 0.95,
+        "crossfadeMs": 550
       },
       "transition": {
         "type": "fade",
@@ -89,8 +89,8 @@
           "id": "ch02-sc01-dlg07",
           "speakerId": "narrator",
           "text": "Antha naal-la irundhu Gomathi, Priya kitta pesuratha completely stop pannittaa.",
-          "musicVolume": 0.68,
-          "musicFadeMs": 950,
+          "musicVolume": 0.88,
+          "musicFadeMs": 600,
           "cameraEffect": { "preset": "fade", "durationSeconds": 0.9 }
         }
       ]
@@ -312,8 +312,8 @@
       ],
       "audio": {
         "musicCategory": "quiet-longing",
-        "musicVolume": 0.88,
-        "crossfadeMs": 700
+        "musicVolume": 0.95,
+        "crossfadeMs": 550
       },
       "transition": {
         "type": "fade",
@@ -361,8 +361,8 @@
           "expression": "sad",
           "pose": "standing",
           "musicCategory": "unspoken-ache",
-          "musicVolume": 0.8,
-          "musicFadeMs": 900,
+          "musicVolume": 0.94,
+          "musicFadeMs": 600,
           "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.95 }
         },
         {
@@ -378,7 +378,7 @@
     {
       "id": "ch02-scene-04",
       "title": "Palani Home — Lockdown & Letting Go",
-      "backgroundId": "sunset",
+      "backgroundId": "ch02-lockdown-study-room",
       "backgroundMood": "rainy-melancholy",
       "characters": [
         {
@@ -392,9 +392,9 @@
       "audio": {
         "musicCategory": "lockdown-rain",
         "ambientCategory": "gentle-rain",
-        "ambientVolume": 0.65,
-        "musicVolume": 0.88,
-        "crossfadeMs": 850
+        "ambientVolume": 0.55,
+        "musicVolume": 0.96,
+        "crossfadeMs": 600
       },
       "transition": {
         "type": "fade",
@@ -419,8 +419,8 @@
           "id": "ch02-sc04-dlg03",
           "speakerId": "narrator",
           "text": "Adhe 10th end-la dhaan Gomathi life-la innoru shock vandhuchu — ava old love vera oru ponna love panraan-nu therinjathu.",
-          "musicVolume": 0.45,
-          "musicFadeMs": 500,
+          "musicVolume": 0.84,
+          "musicFadeMs": 450,
           "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
         },
         {
@@ -429,8 +429,8 @@
           "text": "Ivlo naal naan wait pannathu ellam waste-a... avanukku vera oru ponnu mela love irukka? Seri, ini naan yaarukkagavum alugala.",
           "expression": "sad",
           "pose": "standing",
-          "musicVolume": 0.94,
-          "musicFadeMs": 850,
+          "musicVolume": 0.96,
+          "musicFadeMs": 600,
           "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.1 }
         },
         {
@@ -447,8 +447,8 @@
           "text": "Lockdown jannal-ku veliya iruttu paravudhu. Aana Gomathi-ku theriyadhu — vera vera school-la padichalum, Guru kooda ava kadhai innum mudiyala.",
           "backgroundMood": "twilight-hope",
           "musicCategory": "quiet-longing",
-          "musicVolume": 0.86,
-          "musicFadeMs": 1100,
+          "musicVolume": 0.95,
+          "musicFadeMs": 700,
           "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
         }
       ]

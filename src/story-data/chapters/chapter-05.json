@@ -7,7 +7,7 @@
     {
       "id": "ch05-scene-01",
       "title": "Chennai & Palani — Degrees Done, Distance On",
-      "backgroundId": "cafe",
+      "backgroundId": "ch05-chennai-palani-split",
       "characters": [
         {
           "characterId": "boy",
@@ -83,7 +83,7 @@
     {
       "id": "ch05-scene-02",
       "title": "Evening Call — Nayani & Nayanithan",
-      "backgroundId": "sunset",
+      "backgroundId": "ch05-chennai-palani-split",
       "backgroundMood": "twilight-hope",
       "characters": [
         {
@@ -273,7 +273,7 @@
     {
       "id": "ch05-scene-03",
       "title": "Under the Same Sky — 1,200 Fights & Forever",
-      "backgroundId": "sunset",
+      "backgroundId": "ch05-under-same-sky",
       "backgroundMood": "lavender-dream",
       "romanticHighlight": true,
       "characters": [
@@ -312,7 +312,7 @@
           "badge": "Playful Ending",
           "summary": "Your playful choices shaped a story full of teasing, rapid-fire comebacks, and five-minute fights that always end in laughter.",
           "musicCategory": "reunion-spark",
-          "backgroundId": "ch01-school-ground",
+          "backgroundId": "ending-playful-sunset",
           "backgroundMood": "warm-golden",
           "romanticHighlight": false,
           "unlockMemoryId": "mem-ending-playful"
@@ -326,7 +326,7 @@
           "badge": "Emotional Ending",
           "summary": "Your caring choices deepened their trust through silence, school changes, distance, and 1,200 fights that never broke them.",
           "musicCategory": "unspoken-ache",
-          "backgroundId": "sunset",
+          "backgroundId": "ending-emotional-horizon",
           "backgroundMood": "twilight-hope",
           "romanticHighlight": false,
           "unlockMemoryId": "mem-ending-emotional"
@@ -340,7 +340,7 @@
           "badge": "Romantic Ending",
           "summary": "Your romantic choices bloomed into a cinematic forever — midnight confessions, family blessings, and dreams named Nayani & Nayanithan.",
           "musicCategory": "forever-finale",
-          "backgroundId": "sunset",
+          "backgroundId": "ending-romantic-forever",
           "backgroundMood": "starlit-romantic",
           "romanticHighlight": true,
           "unlockMemoryId": "mem-ending-romantic"

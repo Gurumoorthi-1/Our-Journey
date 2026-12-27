@@ -7,7 +7,7 @@
     {
       "id": "ch03-scene-01",
       "title": "Morning Bus Stop — Separate Schools",
-      "backgroundId": "garden",
+      "backgroundId": "ch03-busstop-morning",
       "backgroundMood": "blue-hour",
       "characters": [
         {
@@ -77,7 +77,7 @@
     {
       "id": "ch03-scene-02",
       "title": "School Gate — Seven Months & a Number",
-      "backgroundId": "sunset",
+      "backgroundId": "ch03-school-gate-golden",
       "backgroundMood": "warm-golden",
       "unlockMemoryId": "mem-phone-number",
       "characters": [
@@ -161,7 +161,7 @@
     {
       "id": "ch03-scene-03",
       "title": "Evening Texts — \"No, I'm Not Interested\"",
-      "backgroundId": "sunset",
+      "backgroundId": "ch03-evening-terrace",
       "backgroundMood": "blue-hour",
       "characters": [
         {

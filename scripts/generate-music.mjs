@@ -761,10 +761,10 @@ const TRACKS = [
   // 4. CH02 SC01 & SC03 warning — Corridor Tension (jealousy, whispers, betrayal)
   {
     file: 'corridor-tension.wav',
-    bpm: 76,
+    bpm: 88,
     bars: 12,
-    targetRms: 0.125,
-    reverb: { wet: 0.38, decay: 0.82, damp: 0.45 },
+    targetRms: 0.132,
+    reverb: { wet: 0.34, decay: 0.78, damp: 0.45 },
     build(buf, beat, rng) {
       const prog = [
         { bass: 'D2', ch: ['D3', 'F3', 'A3', 'E4'] },
@@ -776,29 +776,27 @@ const TRACKS = [
         const chord = prog[b % 4];
         const t = b * 4 * beat;
         const ch = chord.ch.map(midiOf);
-        // Low uneasy bowed cello pulse
-        playStringVoice(buf, t, midiOf(chord.bass) + 12, 3.8 * beat, 0.29, {
+        // Focused bowed cello pulse with faster attack
+        playStringVoice(buf, t, midiOf(chord.bass) + 12, 3.8 * beat, 0.28, {
           pan: -0.22,
-          attackSec: 0.55,
-          releaseSec: 0.7,
-          cutoff: 620,
+          attackSec: 0.28,
+          releaseSec: 0.55,
+          cutoff: 680,
           vibratoDepth: 0.0045,
         });
         playStringVoice(buf, t, midiOf(chord.bass) + 19, 3.6 * beat, 0.16, {
           pan: 0.28,
-          attackSec: 0.8,
-          releaseSec: 0.75,
-          cutoff: 720,
+          attackSec: 0.38,
+          releaseSec: 0.6,
+          cutoff: 760,
         });
-        // Sparse hesitant minor piano drops
-        playFeltPiano(buf, t, ch[1] + 12, beat * 2.2, 0.29, { brightness: 0.78, sustain: 1.5, rng });
-        playFeltPiano(buf, t + beat * 1.5, ch[2] + 12, beat * 1.5, 0.24, { brightness: 0.72, sustain: 1.3, rng });
-        if (b % 2 === 1) {
-          playFeltPiano(buf, t + beat * 2.75, ch[3] + 12, beat * 1.3, 0.27, { brightness: 0.82, sustain: 1.4, rng });
-        }
-        // Subtle uneasy heartbeat low pulse in middle section
+        // Rhythmic minor piano pulse
+        playFeltPiano(buf, t, ch[1] + 12, beat * 1.6, 0.31, { brightness: 0.84, sustain: 1.3, rng });
+        playFeltPiano(buf, t + beat * 1.0, ch[2] + 12, beat * 1.4, 0.26, { brightness: 0.78, sustain: 1.2, rng });
+        playFeltPiano(buf, t + beat * 2.0, ch[1] + 12, beat * 1.3, 0.27, { brightness: 0.8, sustain: 1.2, rng });
+        playFeltPiano(buf, t + beat * 3.0, ch[3] + 12, beat * 1.2, 0.28, { brightness: 0.85, sustain: 1.2, rng });
         if (b >= 4 && b < 10) {
-          playWarmBass(buf, t + beat * 2, midiOf(chord.bass), beat * 0.7, 0.28);
+          playWarmBass(buf, t + beat * 2, midiOf(chord.bass), beat * 0.7, 0.29);
         }
       }
       const motif = [
@@ -810,13 +808,13 @@ const TRACKS = [
     },
   },
 
-  // 5. CH02 SC04 — Lockdown & Letting Go (melancholic solo piano + distant low strings)
+  // 5. CH02 SC04 — Lockdown & Letting Go (melancholic flowing piano + warm strings)
   {
     file: 'lockdown-rain.wav',
-    bpm: 64,
+    bpm: 76,
     bars: 10,
-    targetRms: 0.118,
-    reverb: { wet: 0.44, decay: 0.84, damp: 0.4 },
+    targetRms: 0.128,
+    reverb: { wet: 0.4, decay: 0.82, damp: 0.4 },
     build(buf, beat, rng) {
       const prog = [
         { bass: 'A2', ch: ['A3', 'C4', 'E4', 'B4'] },
@@ -830,16 +828,14 @@ const TRACKS = [
         const t = b * 4 * beat;
         const ch = chord.ch.map(midiOf);
         playStringChord(buf, t, [midiOf(chord.bass) + 12, ch[0], ch[1]], 3.95 * beat, 0.2, {
-          attackSec: 0.9,
-          releaseSec: 1.1,
-          cutoff: 760,
+          attackSec: 0.35,
+          releaseSec: 0.85,
+          cutoff: 820,
         });
-        playFeltPiano(buf, t, ch[0], beat * 3.5, 0.31, { brightness: 0.65, sustain: 2.4, rng });
-        playFeltPiano(buf, t + beat * 1.0, ch[1], beat * 2.5, 0.26, { brightness: 0.65, sustain: 2.1, rng });
-        playFeltPiano(buf, t + beat * 2.25, ch[2], beat * 2.0, 0.27, { brightness: 0.7, sustain: 2.2, rng });
-        if (b % 2 === 1) {
-          playFeltPiano(buf, t + beat * 3.25, ch[3], beat * 1.6, 0.22, { brightness: 0.62, sustain: 2.0, rng });
-        }
+        playFeltPiano(buf, t, ch[0], beat * 2.5, 0.32, { brightness: 0.72, sustain: 2.0, rng });
+        playFeltPiano(buf, t + beat * 1.0, ch[1], beat * 2.0, 0.28, { brightness: 0.72, sustain: 1.8, rng });
+        playFeltPiano(buf, t + beat * 2.0, ch[2], beat * 1.8, 0.29, { brightness: 0.76, sustain: 1.8, rng });
+        playFeltPiano(buf, t + beat * 3.0, ch[3], beat * 1.5, 0.25, { brightness: 0.7, sustain: 1.7, rng });
       }
       const mel = [
         [1, 'E5', 2.2], [3.5, 'D5', 1.4], [5, 'C5', 2.5], [8, 'B4', 1.5], [10, 'C5', 2.4],
@@ -853,9 +849,9 @@ const TRACKS = [
   // 6. CH03 SC01 — Quiet Longing (distance, separate schools, wistful hope)
   {
     file: 'quiet-longing.wav',
-    bpm: 72,
+    bpm: 82,
     bars: 12,
-    targetRms: 0.125,
+    targetRms: 0.13,
     reverb: { wet: 0.4, decay: 0.81, damp: 0.36 },
     build(buf, beat, rng) {
       const prog = [
@@ -899,10 +895,10 @@ const TRACKS = [
   // 7. CH03 SC03 (after "No, I'm not interested") — Unspoken Ache (deep quiet hurt)
   {
     file: 'unspoken-ache.wav',
-    bpm: 62,
+    bpm: 74,
     bars: 10,
-    targetRms: 0.112,
-    reverb: { wet: 0.46, decay: 0.85, damp: 0.38 },
+    targetRms: 0.122,
+    reverb: { wet: 0.42, decay: 0.82, damp: 0.38 },
     build(buf, beat, rng) {
       const prog = [
         { bass: 'B1', ch: ['B2', 'D3', 'F#3', 'A3'] },
@@ -915,16 +911,17 @@ const TRACKS = [
         const chord = prog[b % 5];
         const t = b * 4 * beat;
         const ch = chord.ch.map(midiOf);
-        // Deep intimate cello sustain
+        // Intimate cello sustain with responsive attack
         playStringVoice(buf, t, midiOf(chord.bass) + 12, 3.9 * beat, 0.27, {
           pan: -0.18,
-          attackSec: 0.95,
-          releaseSec: 1.15,
-          cutoff: 580,
+          attackSec: 0.38,
+          releaseSec: 0.9,
+          cutoff: 640,
           vibratoDepth: 0.0042,
         });
-        playFeltPiano(buf, t, ch[0] + 12, beat * 3.6, 0.27, { brightness: 0.58, sustain: 2.7, rng });
-        playFeltPiano(buf, t + beat * 1.8, ch[2] + 12, beat * 2.5, 0.25, { brightness: 0.62, sustain: 2.4, rng });
+        playFeltPiano(buf, t, ch[0] + 12, beat * 2.8, 0.29, { brightness: 0.65, sustain: 2.2, rng });
+        playFeltPiano(buf, t + beat * 1.5, ch[2] + 12, beat * 2.2, 0.27, { brightness: 0.68, sustain: 2.0, rng });
+        playFeltPiano(buf, t + beat * 2.75, ch[1] + 12, beat * 1.6, 0.24, { brightness: 0.65, sustain: 1.9, rng });
         if (b >= 5) {
           playAiryPad(buf, t, ch[3] + 12, 3.5 * beat, 0.11, { pan: 0.28 });
         }

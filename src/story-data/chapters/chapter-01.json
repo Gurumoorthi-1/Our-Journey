@@ -100,8 +100,8 @@
           "text": "Avan aval kitta money vaangittu varaan... seri oru thanks-avadhu sollalama? Illa venaam, shy-a irukku.",
           "expression": "shy",
           "pose": "standing",
-          "musicVolume": 0.78,
-          "musicFadeMs": 900,
+          "musicVolume": 0.95,
+          "musicFadeMs": 550,
           "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
         },
         {
@@ -426,8 +426,8 @@
         "musicCategory": "first-spark",
         "ambientCategory": "campus-breeze",
         "ambientVolume": 0.38,
-        "musicVolume": 0.9,
-        "crossfadeMs": 800
+        "musicVolume": 0.98,
+        "crossfadeMs": 550
       },
       "transition": {
         "type": "fade",

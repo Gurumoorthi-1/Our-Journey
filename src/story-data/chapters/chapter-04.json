@@ -7,7 +7,7 @@
     {
       "id": "ch04-scene-01",
       "title": "STC Pollachi & SSM Dindigul — Closer Than Ever",
-      "backgroundId": "cafe",
+      "backgroundId": "ch04-college-split-day",
       "characters": [
         {
           "characterId": "boy",
@@ -84,7 +84,7 @@
     {
       "id": "ch04-scene-02",
       "title": "WhatsApp Status Test — \"Aama\"",
-      "backgroundId": "cafe",
+      "backgroundId": "ch04-hostel-home-split-evening",
       "backgroundMood": "warm-golden",
       "characters": [
         {
@@ -282,7 +282,7 @@
     {
       "id": "ch04-scene-03",
       "title": "Midnight Call — \"Will You Marry Me?\"",
-      "backgroundId": "sunset",
+      "backgroundId": "ch04-midnight-split-call",
       "backgroundMood": "starlit-romantic",
       "romanticHighlight": true,
       "unlockMemoryId": "mem-midnight-yes",
@@ -386,7 +386,7 @@
     {
       "id": "ch04-scene-04",
       "title": "Next Morning — Telling Amma",
-      "backgroundId": "garden",
+      "backgroundId": "ch04-amma-morning-home",
       "backgroundMood": "warm-golden",
       "characters": [
         {
