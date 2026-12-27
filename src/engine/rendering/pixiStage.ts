@@ -146,6 +146,28 @@ export class PixiStageManager {
     return this.layers;
   }
 
+  /**
+   * Returns current stage-space focus coordinates for each visible character
+   * (x = horizontal center, y = upper-chest/face anchor) for character-aware camera framing.
+   */
+  getCharacterFocusMap(): Partial<
+    Record<Exclude<CharacterId, 'narrator'>, { x: number; y: number; height: number }>
+  > {
+    const map: Partial<
+      Record<Exclude<CharacterId, 'narrator'>, { x: number; y: number; height: number }>
+    > = {};
+    for (const [id, node] of this.characterNodes.entries()) {
+      const spriteHeight = Math.max(1, node.sprite.texture.height * Math.abs(node.sprite.scale.y));
+      // Character anchor is bottom-center (0.5, 1); face/eyes sit around 74% up from feet
+      map[id] = {
+        x: node.container.x,
+        y: node.container.y - spriteHeight * 0.72,
+        height: spriteHeight,
+      };
+    }
+    return map;
+  }
+
   private initOverlays(): void {
     if (!this.layers) return;
 
@@ -424,19 +446,19 @@ export class PixiStageManager {
       );
       if (isIndoorWindowScene) {
         // Clip rain strictly to the exterior window panes on the right so it never rains inside the room
-        let winX = width * 0.59;
-        let winY = height * 0.06;
-        let winW = width * 0.4;
-        let winH = height * 0.52;
+        let winX = width * 0.62;
+        let winY = height * 0.14;
+        let winW = width * 0.34;
+        let winH = height * 0.4;
         if (this.backgroundSprite?.texture) {
           const dispW = this.backgroundSprite.texture.width * this.backgroundSprite.scale.x;
           const dispH = this.backgroundSprite.texture.height * this.backgroundSprite.scale.y;
           const bgLeft = this.backgroundSprite.x - dispW / 2;
           const bgTop = this.backgroundSprite.y - dispH / 2;
-          winX = bgLeft + dispW * 0.59;
-          winY = bgTop + dispH * 0.06;
-          winW = dispW * 0.39;
-          winH = dispH * 0.5;
+          winX = bgLeft + dispW * 0.62;
+          winY = bgTop + dispH * 0.14;
+          winW = dispW * 0.34;
+          winH = dispH * 0.4;
         }
 
         const windowMask = new Graphics();
@@ -616,8 +638,8 @@ export class PixiStageManager {
     const { width, height } = this.getViewportSize();
     const texW = Math.max(1, sprite.texture.width);
     const texH = Math.max(1, sprite.texture.height);
-    // Slight 1.06x overscan prevents edge gaps during camera pan/zoom
-    const scale = Math.max(width / texW, height / texH) * 1.06;
+    // Slight 1.10x overscan prevents edge gaps during camera pan/zoom
+    const scale = Math.max(width / texW, height / texH) * 1.1;
     sprite.scale.set(scale);
     sprite.position.set(width / 2, height / 2);
   }

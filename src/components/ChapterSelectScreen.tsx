@@ -61,7 +61,7 @@ export function ChapterSelectScreen() {
           src={menuBgPath}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 h-full w-full object-cover object-right opacity-45 blur-[3px] select-none"
+          className="pointer-events-none fixed inset-0 h-full w-full object-cover object-right opacity-55 select-none md:opacity-45 md:blur-[3px]"
         />
       )}
       <div className="pointer-events-none fixed inset-0 bg-[#1c131d]/75" aria-hidden="true" />

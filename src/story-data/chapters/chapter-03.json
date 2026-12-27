@@ -12,14 +12,20 @@
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 22 },
+          "position": {
+            "preset": "left",
+            "xPercent": 22
+          },
           "visible": true,
           "pose": "standing",
           "expression": "thoughtful"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 78 },
+          "position": {
+            "preset": "right",
+            "xPercent": 78
+          },
           "visible": true,
           "pose": "standing",
           "expression": "neutral"
@@ -40,15 +46,21 @@
           "id": "ch03-sc01-dlg01",
           "speakerId": "narrator",
           "text": "11th standard-la rendu peroda paths pirinjiduchu. Guru Palani Government Boys School-la join pannaan; Gomathi Udumalpet SVG Girls School-la join pannaa.",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.1
+          }
         },
         {
           "id": "ch03-sc01-dlg02",
           "speakerId": "girl",
-          "text": "Palani pakkathu oor-la irundhu daily Udumalpet bus... konjam late aanalum bus miss aayidum. Sila naal nadandhe poga vendiyathu, illa lift kettu poven!",
+          "text": "Palani pakkathu oor-la irundhu daily Udumalpet bus... konjam late aanalum bus miss aayidum.",
           "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          }
         },
         {
           "id": "ch03-sc01-dlg03",
@@ -56,7 +68,10 @@
           "text": "11th full-a online class dhaan... phone screen-la attendance solli mudichachu. Pazhaya classroom noise-laam romba miss aagudhu.",
           "expression": "sad",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.95
+          }
         },
         {
           "id": "ch03-sc01-dlg04",
@@ -64,13 +79,19 @@
           "text": "Online class-la mic mute pottu ukkandhirukkom... anga Palani boys school-la ivan enna pannittu irukkaano theriyala.",
           "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch03-sc01-dlg05",
           "speakerId": "narrator",
           "text": "Oru full varusham ippadiye kadandhu pochu. Vera school, vera oor — contact-e illama 11th mudinjathu.",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "slow-zoom-out",
+            "durationSeconds": 2
+          }
         }
       ]
     },
@@ -83,14 +104,20 @@
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28 },
+          "position": {
+            "preset": "left",
+            "xPercent": 28
+          },
           "visible": true,
           "pose": "standing",
           "expression": "surprised"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72 },
+          "position": {
+            "preset": "right",
+            "xPercent": 72
+          },
           "visible": true,
           "pose": "standing",
           "expression": "smiling"
@@ -111,31 +138,39 @@
           "id": "ch03-sc02-dlg01",
           "speakerId": "narrator",
           "text": "12th standard-la last 7 months mattum dhaan offline class nadandhuchu. Romba rare-a oru naal rendu perum edhirpaakkama meet pannaanga.",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch03-sc02-dlg02",
           "speakerId": "boy",
-          "text": "Wait... Gomathi?! Evlo naal aachu unna paathu! Bus stand pakkam dhaan poriya?",
+          "text": "Wait... Gomathi?! Evlo naal aachu unna paathu! eapdi iruka gomathi nalla irukiya",
           "expression": "surprised",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.85
+          }
         },
         {
           "id": "ch03-sc02-dlg03",
           "speakerId": "girl",
-          "text": "Dei! Nee enna konjam height aayitta pola! Enna, 12th offline vandha udane marandhuttiya?",
+          "text": " Naa nalla iruken da.. Dei! Nee enna konjam height aayitta pola! Ennaiya niyabagam iruka unaku?",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 0.85
+          }
         },
         {
           "id": "ch03-sc02-dlg04",
           "speakerId": "boy",
           "text": "Marakka mudiyuma? Un kitta eppovume pesurathukku chance-e kedaikkala, school vera vera aagiduchu.",
           "expression": "shy",
-          "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+          "pose": "standing"
         },
         {
           "id": "ch03-sc02-dlg05",
@@ -146,15 +181,43 @@
           "soundEffect": "romantic",
           "musicCategory": "first-spark",
           "musicFadeMs": 750,
-          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.1 }
+          "cameraEffect": {
+            "preset": "slow-zoom-in",
+            "durationSeconds": 2
+          }
         },
         {
           "id": "ch03-sc02-dlg06",
           "speakerId": "boy",
-          "text": "Done! Save pannitten. Veetukku poittu kandippa text pandren!",
+          "text": "Ok gomathi v2ku poetu msg panren!",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch03-sc02-dlg07",
+          "speakerId": "boy",
+          "text": "(Veetukku vandhachu... 'Hi' anuppalama? Ivlo naal kalichu ippo text panna weird-a nenaippaala? Seri, anuppuvom.)",
+          "expression": "shy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
+        },
+        {
+          "id": "ch03-sc02-dlg08",
+          "speakerId": "girl",
+          "text": "Heyy Guru! Ippo dhaan bus-la irundhu veetukku vandhen — un message paathadhum sema happy aagiduchu!",
+          "expression": "happy",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
         }
       ]
     },
@@ -166,14 +229,20 @@
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 28 },
+          "position": {
+            "preset": "left",
+            "xPercent": 28
+          },
           "visible": true,
           "pose": "standing",
           "expression": "smiling"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 72 },
+          "position": {
+            "preset": "right",
+            "xPercent": 72
+          },
           "visible": true,
           "pose": "standing",
           "expression": "happy"
@@ -194,13 +263,19 @@
           "id": "ch03-sc03-dlg01",
           "speakerId": "narrator",
           "text": "Guru message panna aarambichaan. 10th end breakup-ku aprm, Guru kooda pesum podhu dhaan Gomathi romba happy-a irundhaa.",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch03-sc03-dlg02",
           "speakerId": "narrator",
-          "text": "First 'just friends'... aprm 'best friends'... aprm 'besties'... konjam naal-la 'crush' level-ku avanga closeness pochu.",
-          "cameraEffect": { "preset": "pan", "panX": 14, "durationSeconds": 1.2 }
+          "text": "First 'just friends'-nu start aachu... aprm daily messages, evening calls-nu besties aanaanga. Theriyamaale rendu perukkum oru chinna crush vandhuduchu.",
+          "cameraEffect": {
+            "preset": "pan-right",
+            "durationSeconds": 1.8
+          }
         },
         {
           "id": "ch03-sc03-dlg03",
@@ -208,23 +283,24 @@
           "text": "Un kitta pesina naal full-a tired-a irundhaalum fresh aayidudhu da! Nee eppovume ipdi free-a iruppiya?",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 0.85
+          }
         },
         {
           "id": "ch03-sc03-dlg04",
           "speakerId": "boy",
           "text": "Haha, unakku mattum dhaan special timing. Adhu seri Gomathi... naan oru kelvi kekkalama?",
           "expression": "shy",
-          "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+          "pose": "standing"
         },
         {
           "id": "ch03-sc03-dlg05",
           "speakerId": "girl",
           "text": "Kelu da, yosikkaama kelu!",
           "expression": "smiling",
-          "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.8 }
+          "pose": "standing"
         },
         {
           "id": "ch03-sc03-dlg06",
@@ -234,48 +310,63 @@
           "pose": "standing",
           "musicCategory": "quiet-longing",
           "musicFadeMs": 700,
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch03-sc03-dlg07",
           "speakerId": "girl",
-          "text": "Simple — 'No, I'm not interested'-nu solliruven! Ippo edhuvum venaam pa.",
+          "text": "Simple — 'No, I'm not interested'-nu solliruven! Ippo edhuvum venaam pa already ennaiya oruthen eamathitu poetan athula iruntheh ennala innum veliya vara mudila again next relationship la poga interest ila da.",
           "expression": "neutral",
           "pose": "standing",
           "backgroundMood": "cool-melancholy",
           "musicVolume": 0.28,
           "musicFadeMs": 420,
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 }
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          }
         },
         {
           "id": "ch03-sc03-dlg08",
           "speakerId": "narrator",
-          "text": "Antha oru sentence Guru manasa romba hurt panniduchu. Aana adha avan oru second kooda veliya kaattikala.",
+          "text": "(Antha oru sentence Guru manasa romba hurt panniduchu. Aana adha avan oru second kooda veliya kaattikala.) Correct tha gomathi already heart broken ithula again eathuku love",
           "musicCategory": "unspoken-ache",
           "musicVolume": 0.95,
           "musicFadeMs": 900,
-          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.2 },
+          "cameraEffect": {
+            "preset": "static-shot",
+            "durationSeconds": 0.9
+          },
           "choices": [
             {
               "id": "ch03-ch-hurt-playful",
-              "label": "Playful: \"Appada, appo bestie position safe! Offer mudinjirama paathukko!\"",
+              "label": "Playful: \"Appada, appo bestie position safe! Offer mudinjirama paathukanum!\"",
               "tone": "playful",
               "nextDialogueId": "ch03-sc03-p1",
-              "effects": { "playful": 2 }
+              "effects": {
+                "playful": 2
+              }
             },
             {
               "id": "ch03-ch-hurt-caring",
               "label": "Caring: \"Puriyudhu Gomathi. Un peace-um studies-um dhaan first.\"",
               "tone": "caring",
               "nextDialogueId": "ch03-sc03-c1",
-              "effects": { "caring": 2 }
+              "effects": {
+                "caring": 2
+              }
             },
             {
               "id": "ch03-ch-hurt-romantic",
-              "label": "Shy: \"Ippo venaam-na paravailla... aana yosichu paarunga eppovavadhu.\"",
+              "label": "Shy: \"Ippo venaam-na paravailla... aana yosichu paaru eppovavadhu.\"",
               "tone": "romantic",
               "nextDialogueId": "ch03-sc03-r1",
-              "effects": { "romantic": 2 }
+              "effects": {
+                "romantic": 2
+              }
             }
           ]
         },
@@ -285,7 +376,10 @@
           "text": "Haha, appada! Appo en bestie position safe! Future-la offer mudinjirama paathukko, madam.",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
         },
         {
           "id": "ch03-sc03-p2",
@@ -293,7 +387,10 @@
           "text": "Ayyo podaa loosu! Nee eppovum ipdi joke-a maaththidura... seri aana unakku ethuvum kashtama illa-la?",
           "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 },
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          },
           "nextDialogueId": "ch03-sc03-dlg09"
         },
         {
@@ -302,34 +399,46 @@
           "text": "Puriyudhu Gomathi. Un peace-um studies-um dhaan first — naan eppovume un nalla friend-a dhaan iruppen.",
           "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.95 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.95
+          }
         },
         {
           "id": "ch03-sc03-c2",
           "speakerId": "girl",
-          "text": "Thank you da... vera yaarkitta pesinaalum judgment irukkum. Un kitta mattum dhaan bayam illa.",
+          "text": "Thank you da... vera yaarkitta pesinaalum judgment irukkum. Un kitta mattum dhaan bayam illa pesuren .",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 },
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          },
           "nextDialogueId": "ch03-sc03-dlg09"
         },
         {
           "id": "ch03-sc03-r1",
           "speakerId": "boy",
-          "text": "Ippo venaam-na paravailla... aana eppovavadhu manasu maaruna, wait pandra oru aal inga iruppaan-nu nyabagam vachikko.",
+          "text": "Ippo love venam nu solra paravailla... aana eppovavadhu manasu maaruna, unakaga oruthen inga wait pannitu iruppaan-nu nyabagam vachikko.",
           "expression": "sad",
           "pose": "standing",
           "soundEffect": "romantic",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch03-sc03-r2",
           "speakerId": "girl",
-          "text": "...Guru, enna aachu? Nee yen ipdi deep-a pesura? (...heart oru second stop aana maari irundhuchu.)",
+          "text": "...Guru, enna aachu? Nee yen ipdi serious-a pesura? (Avan voice-la irundha unmai enna konjam feel panna vaikuthu.)",
           "expression": "surprised",
           "pose": "standing",
           "romanticHighlight": true,
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 },
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 1
+          },
           "nextDialogueId": "ch03-sc03-dlg09"
         },
         {
@@ -338,7 +447,10 @@
           "text": "Haha... adhu dhaan correct. Studies dhaan mukkiyam right-a? Seri, namma naalaikku pesalam.",
           "expression": "sad",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.0 },
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 1
+          },
           "variants": [
             {
               "tone": "playful",
@@ -363,10 +475,13 @@
         {
           "id": "ch03-sc03-dlg10",
           "speakerId": "girl",
-          "text": "Seri da, good night! (...enna, voice konjam silent aana maari irundhucha?)",
+          "text": "Seri da, good night! (Avan voice konjam dull aana maari irundhuche... naan konjam rude-a sollitteno?)",
           "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "slow-zoom-out",
+            "durationSeconds": 2
+          }
         }
       ]
     }

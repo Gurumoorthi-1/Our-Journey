@@ -76,10 +76,26 @@ export interface AssetRegistry {
 }
 
 export type CameraPreset =
-  'wide-shot' | 'boy-close-up' | 'girl-close-up' | 'slow-zoom' | 'pan' | 'fade' | 'custom';
+  | 'wide-shot'
+  | 'medium-shot'
+  | 'two-shot'
+  | 'boy-close-up'
+  | 'girl-close-up'
+  | 'character-close-up'
+  | 'slow-zoom'
+  | 'slow-zoom-in'
+  | 'slow-zoom-out'
+  | 'pan'
+  | 'pan-left'
+  | 'pan-right'
+  | 'memory-shot'
+  | 'static-shot'
+  | 'fade'
+  | 'custom';
 
 export interface CameraEffect {
   preset: CameraPreset;
+  targetCharacterId?: StageCharacterId;
   zoom?: number;
   panX?: number;
   panY?: number;

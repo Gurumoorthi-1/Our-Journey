@@ -111,22 +111,6 @@ export async function loadProgress(): Promise<GameProgress | null> {
   }
 }
 
-export async function updateProgress(
-  patch: Partial<Omit<GameProgress, 'schemaVersion' | 'updatedAt'>>
-): Promise<GameProgress | null> {
-  const existing = await loadProgress();
-  if (!existing) return null;
-  const updated: GameProgress = {
-    ...existing,
-    ...patch,
-    schemaVersion: SAVE_SCHEMA_VERSION,
-    storyId: STORY_ID,
-    updatedAt: Date.now(),
-  };
-  await saveProgress(updated);
-  return updated;
-}
-
 export async function resetProgress(): Promise<void> {
   try {
     const db = await getDB();

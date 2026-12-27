@@ -102,7 +102,7 @@ export function MemoryGalleryScreen() {
           src={menuBgPath}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 h-full w-full object-cover object-right opacity-35 blur-[4px] select-none"
+          className="pointer-events-none fixed inset-0 h-full w-full object-cover object-right opacity-45 select-none md:opacity-35 md:blur-[4px]"
         />
       )}
       <div className="pointer-events-none fixed inset-0 bg-[#1a121c]/80" aria-hidden="true" />

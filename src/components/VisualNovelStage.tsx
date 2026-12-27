@@ -17,6 +17,7 @@ import type { DialogueChoice, RelationshipTone } from '../types/game';
 import {
   getDominantTone,
   getTotalRelationshipScore,
+  resolveActiveCameraEffect,
   resolveActiveSceneAudio,
   resolveActiveSceneBackground,
   resolveDialogueVariant,
@@ -138,7 +139,7 @@ export function VisualNovelStage() {
       .init(host, (width, height) => {
         const layers = stage.getLayers();
         if (layers) {
-          camera.recenter(layers.root, { width, height });
+          camera.recenter(layers.root, { width, height }, stage.getCharacterFocusMap());
         }
       })
       .then((layers) => {
@@ -254,8 +255,22 @@ export function VisualNovelStage() {
       stage.updateSpeakerHighlight(currentDlg?.speakerId ?? null, true);
 
       const layers = stage.getLayers();
-      if (layers && camera && currentDlg?.cameraEffect) {
-        camera.applyEffect(layers.root, currentDlg.cameraEffect, stage.getViewportSize());
+      if (layers && camera) {
+        const restoredEffect = resolveActiveCameraEffect(
+          scene,
+          resumeIdx,
+          resumeState.activeEndingId
+        );
+        camera.applyEffect(
+          layers.root,
+          restoredEffect ?? { preset: 'wide-shot' },
+          stage.getViewportSize(),
+          {
+            immediate: true,
+            speakerId: currentDlg?.speakerId ?? null,
+            characterFocusMap: stage.getCharacterFocusMap(),
+          }
+        );
       }
 
       preloadSceneAssets(scene, config, assetRegistry);
@@ -485,8 +500,14 @@ export function VisualNovelStage() {
 
     const layers = stage.getLayers();
     if (layers && camera) {
-      const effect = dialogue.cameraEffect ?? { preset: 'wide-shot' };
-      camera.applyEffect(layers.root, effect, stage.getViewportSize());
+      // Only animate camera when this dialogue specifies an explicit cameraEffect;
+      // otherwise hold the existing shot for natural cinematic continuity.
+      if (dialogue.cameraEffect) {
+        camera.applyEffect(layers.root, dialogue.cameraEffect, stage.getViewportSize(), {
+          speakerId: dialogue.speakerId,
+          characterFocusMap: stage.getCharacterFocusMap(),
+        });
+      }
     }
   }, [
     stageReady,
@@ -605,10 +626,16 @@ export function VisualNovelStage() {
 
       const layers = stage.getLayers();
       if (layers && camera) {
+        // Snap camera immediately behind the black fadeOverlay so no previous-scene transform leaks in
         camera.applyEffect(
           layers.root,
           firstDlg?.cameraEffect ?? { preset: 'wide-shot' },
-          stage.getViewportSize()
+          stage.getViewportSize(),
+          {
+            immediate: true,
+            speakerId: firstDlg?.speakerId ?? null,
+            characterFocusMap: stage.getCharacterFocusMap(),
+          }
         );
       }
 

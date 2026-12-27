@@ -77,12 +77,6 @@ function preloadImageUrl(url: string): void {
   }
 }
 
-export function isStageCharacterId(
-  id: string | null | undefined
-): id is Exclude<CharacterId, 'narrator'> {
-  return Boolean(id && id !== 'narrator');
-}
-
 export function resolveBackgroundPathById(
   backgroundId?: string | null,
   registry?: AssetRegistry | null

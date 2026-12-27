@@ -42,18 +42,18 @@ export function TitleScreen() {
   };
 
   return (
-    <main className="relative flex h-[100dvh] w-screen items-center overflow-hidden bg-[#211620] text-[#f4f1ee]">
+    <main className="chapter-scroll relative flex h-[100dvh] w-screen touch-pan-y flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain bg-[#211620] text-[#f4f1ee] md:flex-row md:items-center md:overflow-hidden md:overflow-y-hidden">
       {/* Full-screen sunset couple menu background */}
       {menuBgPath && (
         <img
           src={menuBgPath}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none"
+          className="pointer-events-none fixed inset-0 h-full w-full object-cover object-[76%_18%] select-none md:absolute md:object-right"
         />
       )}
 
-      {/* Smooth left-side dark-plum gradient to cleanly conceal baked-in text and frame our UI */}
+      {/* Smooth left-side dark-plum gradient on desktop (unchanged) */}
       <div
         className="pointer-events-none absolute inset-0 hidden md:block"
         style={{
@@ -62,24 +62,25 @@ export function TitleScreen() {
         }}
         aria-hidden="true"
       />
+      {/* Mobile-only: keep upper couple artwork crisp & clear, fade softly only under bottom menu */}
       <div
-        className="pointer-events-none absolute inset-0 md:hidden"
+        className="pointer-events-none fixed inset-0 md:hidden"
         style={{
           background:
-            'linear-gradient(180deg, rgba(33, 22, 32, 0.88) 0%, rgba(33, 22, 32, 0.78) 55%, rgba(33, 22, 32, 0.92) 100%)',
+            'linear-gradient(180deg, rgba(33, 22, 32, 0.1) 0%, rgba(33, 22, 32, 0.08) 38%, rgba(28, 18, 28, 0.68) 62%, rgba(24, 15, 25, 0.92) 85%, rgba(22, 14, 24, 0.96) 100%)',
         }}
         aria-hidden="true"
       />
 
       {/* Top-right Audio Controls */}
-      <div className="absolute right-5 top-5 z-30">
+      <div className="fixed right-4 top-4 z-30 md:absolute md:right-5 md:top-5">
         <AudioSettingsControl />
       </div>
 
       <MenuAmbientParticles />
 
-      {/* Left-aligned Menu Column */}
-      <section className="relative z-10 mx-auto flex w-full max-w-6xl px-6 sm:px-10 md:px-14">
+      {/* Left-aligned Menu Column on desktop; scrollable lower-half sheet on mobile */}
+      <section className="relative z-10 mx-auto mt-[42dvh] flex w-full max-w-6xl px-6 pb-10 pt-4 sm:px-10 md:mt-0 md:px-14 md:py-0">
         <div className="w-full max-w-md text-center md:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-rose-200/25 bg-rose-200/10 px-3.5 py-1 text-[11px] font-medium tracking-[0.18em] text-rose-200 uppercase backdrop-blur-sm">
             <Sparkles size={13} aria-hidden="true" />

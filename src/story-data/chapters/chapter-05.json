@@ -11,14 +11,20 @@
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 26 },
+          "position": {
+            "preset": "left",
+            "xPercent": 26
+          },
           "visible": true,
           "pose": "standing",
           "expression": "smiling"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 74 },
+          "position": {
+            "preset": "right",
+            "xPercent": 74
+          },
           "visible": true,
           "pose": "standing",
           "expression": "happy"
@@ -38,13 +44,19 @@
           "id": "ch05-sc01-dlg01",
           "speakerId": "narrator",
           "text": "Varusham fast-a odiduchu. Gomathi 2025-la B.Com Business Analytics mudichittaa; Guru 2026-la B.E. Computer Science finish pannittaan!",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.1
+          }
         },
         {
           "id": "ch05-sc01-dlg02",
           "speakerId": "narrator",
           "text": "Ippo Guru Chennai-la oru institute-la training poittu irukkaan. Gomathi Palani-la veetla irundhu CMA padichittu irukkaa.",
-          "cameraEffect": { "preset": "pan", "panX": -12, "durationSeconds": 1.2 }
+          "cameraEffect": {
+            "preset": "pan-left",
+            "durationSeconds": 1.8
+          }
         },
         {
           "id": "ch05-sc01-dlg03",
@@ -52,31 +64,50 @@
           "text": "Chennai traffic-um class-um mudichu ippo dhaan room vandhen! CMA madam enna pannittu irukkaanga?",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 0.85
+          }
         },
         {
           "id": "ch05-sc01-dlg04",
           "speakerId": "girl",
-          "text": "Mock test revision da! Aana nee saapttiya illa bread-la settle aayittiya? Unmaiya sollu!",
+          "text": "Mock test revision da!  nee saptiya illa bread mattum saptu settle aayittiya? Unmaiya sollu!",
           "expression": "angry",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.85 }
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.85
+          }
         },
         {
           "id": "ch05-sc01-dlg05",
           "speakerId": "boy",
-          "text": "Sathiama proper-a saapten... okay konjam late-a. Palani-la irundhe enna ivlo control pandriya nee?",
+          "text": "Sathiama proper-a saapten... okay, konjam late-a. Palani-la irundhe enna ivlo check pandriya nee?",
           "expression": "shy",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.85 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.85
+          }
+        },
+        {
+          "id": "ch05-sc01-dlg05b",
+          "speakerId": "girl",
+          "text": "Pinna enna? Nee anga thaniya irukka, naan kekkama vera yaaru kepa? Seri, nalla saapttu call pannu.",
+          "expression": "smiling",
+          "pose": "standing",
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 0.85
+          }
         },
         {
           "id": "ch05-sc01-dlg06",
           "speakerId": "girl",
-          "text": "Distance irundha enna, en supervision irukkum! Seekiram training mudichu vaa, un lip-a thiruppi ilukkanum pola irukku.",
+          "text": "Distance irundha enna, en supervision irukkum! Seekiram training mudichu vaa, unna nerla paakkanum pola irukku.",
           "expression": "happy",
-          "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+          "pose": "standing"
         }
       ]
     },
@@ -88,14 +119,20 @@
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 30 },
+          "position": {
+            "preset": "left",
+            "xPercent": 30
+          },
           "visible": true,
           "pose": "standing",
           "expression": "smiling"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 70 },
+          "position": {
+            "preset": "right",
+            "xPercent": 70
+          },
           "visible": true,
           "pose": "standing",
           "expression": "happy"
@@ -116,7 +153,10 @@
           "id": "ch05-sc02-dlg01",
           "speakerId": "narrator",
           "text": "Kilometers naduvula irundhaalum, night calls-la avanga future plans eppovume cute-a run aagudhu.",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch05-sc02-dlg02",
@@ -124,7 +164,10 @@
           "text": "Dei Guru, exam mudichu namma settle aanadhukku aprm... future baby names fixed-a irukka nyabagam irukka?",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 0.9
+          }
         },
         {
           "id": "ch05-sc02-dlg03",
@@ -134,8 +177,7 @@
           "pose": "standing",
           "backgroundMood": "lavender-dream",
           "musicCategory": "midnight-promise",
-          "musicFadeMs": 900,
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+          "musicFadeMs": 900
         },
         {
           "id": "ch05-sc02-dlg04",
@@ -144,36 +186,51 @@
           "expression": "happy",
           "pose": "standing",
           "soundEffect": "romantic",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 }
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          }
         },
         {
           "id": "ch05-sc02-dlg05",
           "speakerId": "boy",
-          "text": "Nayani & Nayanithan... 9th standard-la snacks money-la start aana kadhai, ippo family peru varaikum vandhuruchu.",
+          "text": "Nayani & Nayanithan... ama d nalla iruku rhyming ah...!",
           "expression": "shy",
           "pose": "standing",
-          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.2 },
+          "cameraEffect": {
+            "preset": "slow-zoom-in",
+            "durationSeconds": 2.2
+          },
           "choices": [
             {
               "id": "ch05-ch-future-playful",
               "label": "Playful: \"Nayani & Nayanithan-ku kooda lip-pull punishment teach panna poriya?\"",
               "tone": "playful",
               "nextDialogueId": "ch05-sc02-p1",
-              "effects": { "playful": 2, "unlockMemoryId": "mem-nayani-nayanithan" }
+              "effects": {
+                "playful": 2,
+                "unlockMemoryId": "mem-nayani-nayanithan"
+              }
             },
             {
               "id": "ch05-ch-future-caring",
               "label": "Caring: \"Un CMA dream mudiyura varaikum naan eppovum un side-la dhaan.\"",
               "tone": "caring",
               "nextDialogueId": "ch05-sc02-c1",
-              "effects": { "caring": 2, "unlockMemoryId": "mem-nayani-nayanithan" }
+              "effects": {
+                "caring": 2,
+                "unlockMemoryId": "mem-nayani-nayanithan"
+              }
             },
             {
               "id": "ch05-ch-future-romantic",
               "label": "Shy: \"Avanga rendu perukum munnadi... en first wish nee dhaan, always.\"",
               "tone": "romantic",
               "nextDialogueId": "ch05-sc02-r1",
-              "effects": { "romantic": 2, "unlockMemoryId": "mem-nayani-nayanithan" }
+              "effects": {
+                "romantic": 2,
+                "unlockMemoryId": "mem-nayani-nayanithan"
+              }
             }
           ]
         },
@@ -185,7 +242,10 @@
           "pose": "standing",
           "musicCategory": "reunion-spark",
           "musicFadeMs": 650,
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
         },
         {
           "id": "ch05-sc02-p2",
@@ -193,7 +253,10 @@
           "text": "Haha, 100%! Appo unakku first revision naan edukken — wrong answer sonna double tax!",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 },
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          },
           "nextDialogueId": "ch05-sc02-dlg06"
         },
         {
@@ -202,7 +265,10 @@
           "text": "Chennai training-o, Palani CMA-vo — evlo tough irundhaalum un side-la naan strength-a nippen, okay-va?",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.95 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.95
+          }
         },
         {
           "id": "ch05-sc02-c2",
@@ -210,7 +276,10 @@
           "text": "Un antha oru reassurance podhum da... naan exam-um crack pannuven, namma dream-um jeippen.",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 },
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.95
+          },
           "nextDialogueId": "ch05-sc02-dlg06"
         },
         {
@@ -221,16 +290,22 @@
           "pose": "standing",
           "soundEffect": "romantic",
           "romanticHighlight": true,
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch05-sc02-r2",
           "speakerId": "girl",
-          "text": "Dei... azha vachiruva pola! Intha long-distance nights kooda un kitta pesuna heaven maari irukku.",
+          "text": "Dei... ipdi pesi azha vachiruva pola! Intha long-distance nights kooda un kitta pesunaale romba nimmathiya irukku.",
           "expression": "shy",
           "pose": "standing",
           "romanticHighlight": true,
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 },
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 1
+          },
           "nextDialogueId": "ch05-sc02-dlg06"
         },
         {
@@ -239,7 +314,10 @@
           "text": "Aama, enna aanaalum namma 9th standard spark-a mattum lose panna koodadhu — deal?",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.0 },
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 1
+          },
           "variants": [
             {
               "tone": "playful",
@@ -259,11 +337,11 @@
             },
             {
               "tone": "romantic",
-              "text": "Deal, my love. 9th standard-la irundha spark ippo namma forever glow-a maariduchu.",
+              "text": "Deal da. 9th standard-la start aana antha spark ippo namma vaazhkai full-a maariduchu.",
               "expression": "shy",
               "romanticHighlight": true,
               "musicCategory": "midnight-promise",
-              "musicVolume": 1.0,
+              "musicVolume": 1,
               "musicFadeMs": 800
             }
           ]
@@ -279,14 +357,20 @@
       "characters": [
         {
           "characterId": "boy",
-          "position": { "preset": "left", "xPercent": 33 },
+          "position": {
+            "preset": "left",
+            "xPercent": 33
+          },
           "visible": true,
           "pose": "standing",
           "expression": "smiling"
         },
         {
           "characterId": "girl",
-          "position": { "preset": "right", "xPercent": 67 },
+          "position": {
+            "preset": "right",
+            "xPercent": 67
+          },
           "visible": true,
           "pose": "standing",
           "expression": "shy"
@@ -350,8 +434,11 @@
         {
           "id": "ch05-sc03-dlg01",
           "speakerId": "narrator",
-          "text": "Chennai skyline-um Palani vaanavum onnu pola iruludhu. Antha midnight call-la irundhu ippo intha second varaikum... oru chinna kanakku irukku.",
-          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.5 }
+          "text": "Chennai skyline-um Palani skyline um onnu pola dark aaguthu. Antha midnight call-la irundhu ippo intha second varaikum... oru chinna kanakku irukku.",
+          "cameraEffect": {
+            "preset": "wide-shot",
+            "durationSeconds": 1.2
+          }
         },
         {
           "id": "ch05-sc03-dlg02",
@@ -359,15 +446,17 @@
           "text": "Unakku theriyuma Guru? Namma rendu perukkum idhu varaikum 1,200 sanda vandhirukku!",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 0.9
+          }
         },
         {
           "id": "ch05-sc03-dlg03",
           "speakerId": "boy",
           "text": "1,200-a? Athula paadhi sanda 'vittu poren'-nu naan solli... micham paadhi nee solli!",
           "expression": "smiling",
-          "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+          "pose": "standing"
         },
         {
           "id": "ch05-sc03-dlg04",
@@ -375,7 +464,10 @@
           "text": "Aana unmaiya sollu — oru second kooda namma pirinju irundhoma?",
           "expression": "shy",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 }
+          "cameraEffect": {
+            "preset": "slow-zoom-in",
+            "durationSeconds": 2
+          }
         },
         {
           "id": "ch05-sc03-dlg05",
@@ -386,7 +478,10 @@
           "soundEffect": "romantic",
           "romanticHighlight": true,
           "selectEnding": true,
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.3 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 1.1
+          }
         },
         {
           "id": "ch05-end-play-01",
@@ -394,15 +489,21 @@
           "text": "Wait a second — 1,200 sanda-la 'vittu poren' record yaarukku jaasthi? Unakku dhaan, Football Hero!",
           "expression": "happy",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 0.9
+          }
         },
         {
           "id": "ch05-end-play-02",
           "speakerId": "boy",
-          "text": "Ayyo poi solladha, Kabaddi Queen! Nee 'vittu poren'-nu solli 5 minutes-la 'saapttiya da?'-nu call panniduva!",
+          "text": "Ayyo poi solladha, Kabaddi Queen! Nee 'vittu poren'-nu solli 5 minutes-la 'vittu pogathanu'-nu call panniduva!",
           "expression": "smiling",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 0.9
+          }
         },
         {
           "id": "ch05-end-play-03",
@@ -411,14 +512,20 @@
           "expression": "happy",
           "pose": "standing",
           "soundEffect": "romantic",
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 1.1
+          }
         },
         {
           "id": "ch05-end-play-04",
           "speakerId": "narrator",
           "text": "1,200 sanda, unlimited teasing, zero boring days. Sirippuleye valarum avanga love story. — Playful Ending.",
           "isSceneEnd": true,
-          "cameraEffect": { "preset": "fade", "durationSeconds": 1.3 }
+          "cameraEffect": {
+            "preset": "slow-zoom-out",
+            "durationSeconds": 2.2
+          }
         },
         {
           "id": "ch05-end-emo-01",
@@ -426,15 +533,21 @@
           "text": "Diary note warning-la irundhu, 10th breakup, vera vera schools, colleges... pala thadava life nammala test pannuchu.",
           "expression": "thoughtful",
           "pose": "standing",
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch05-end-emo-02",
           "speakerId": "boy",
-          "text": "'No, I'm not interested'-nu nee sonna antha night kooda, en manasu unna vittu oru inch kooda nagala, Gomathi.",
+          "text": "'No, I'm not interested'-nu nee sonna antha night kooda, en manasu unna vittu oru inch kooda move aagala, Gomathi.",
           "expression": "sad",
           "pose": "standing",
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.1 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 1.1
+          }
         },
         {
           "id": "ch05-end-emo-03",
@@ -444,16 +557,22 @@
           "pose": "standing",
           "soundEffect": "romantic",
           "musicCategory": "amma-blessing",
-          "musicVolume": 1.0,
+          "musicVolume": 1,
           "musicFadeMs": 950,
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.2 }
+          "cameraEffect": {
+            "preset": "slow-zoom-in",
+            "durationSeconds": 2.2
+          }
         },
         {
           "id": "ch05-end-emo-04",
           "speakerId": "narrator",
           "text": "Oru second kooda piriyadha antha nambikkai dhaan avanga periya jeyam. — Emotional Ending.",
           "isSceneEnd": true,
-          "cameraEffect": { "preset": "fade", "durationSeconds": 1.4 }
+          "cameraEffect": {
+            "preset": "fade",
+            "durationSeconds": 1.4
+          }
         },
         {
           "id": "ch05-end-rom-01",
@@ -462,35 +581,47 @@
           "expression": "shy",
           "pose": "standing",
           "romanticHighlight": true,
-          "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 1.0 }
+          "cameraEffect": {
+            "preset": "girl-close-up",
+            "durationSeconds": 1
+          }
         },
         {
           "id": "ch05-end-rom-02",
           "speakerId": "boy",
-          "text": "Ippo Chennai-la naanum Palani-la neeyum vera vera sky-kulla irundhaalum, namma dream onnu dhaan — Nayani & Nayanithan-oda oru azhagaana veedu.",
+          "text": "Ippo Chennai-la naanum Palani-la neeyum vera vera sky-kulla irundhaalum, namma dream onnu dhaan — Nayani & Nayanithan-oda oru azhagaana life.",
           "expression": "smiling",
           "pose": "standing",
           "romanticHighlight": true,
-          "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.1 }
+          "cameraEffect": {
+            "preset": "boy-close-up",
+            "durationSeconds": 1.1
+          }
         },
         {
           "id": "ch05-end-rom-03",
           "speakerId": "girl",
-          "text": "1,200 fights down... innum namma forever full-a pending irukku. Ready-a, Mr. Football Hero?",
+          "text": "1,200 fights down... innum namma forever full-a pending irukku. Ready-a, 'My Dear Purusha!'",
           "expression": "happy",
           "pose": "standing",
           "romanticHighlight": true,
-          "cameraEffect": { "preset": "wide-shot", "durationSeconds": 1.1 }
+          "cameraEffect": {
+            "preset": "two-shot",
+            "durationSeconds": 1.1
+          }
         },
         {
           "id": "ch05-end-rom-04",
           "speakerId": "boy",
-          "text": "Always ready, my Kabaddi queen. 9th to forever.",
+          "text": "Eppovum ready, 'My Sweet Pondati'. 9th-la irundhu endha naalum un kooda dhaan.",
           "expression": "smiling",
           "pose": "standing",
           "soundEffect": "romantic",
           "romanticHighlight": true,
-          "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.3 }
+          "cameraEffect": {
+            "preset": "slow-zoom-in",
+            "durationSeconds": 2.4
+          }
         },
         {
           "id": "ch05-end-rom-05",
@@ -498,7 +629,10 @@
           "text": "1,200 sanda, pala 'vittu poren' moments, oru second kooda piriyadha kadhal. — 9th to Forever: Nayani & Nayanithan.",
           "romanticHighlight": true,
           "isSceneEnd": true,
-          "cameraEffect": { "preset": "fade", "durationSeconds": 1.5 }
+          "cameraEffect": {
+            "preset": "slow-zoom-out",
+            "durationSeconds": 2.4
+          }
         }
       ]
     }

@@ -13,12 +13,6 @@ import type {
   Scene,
 } from '../types/game';
 
-export const EMPTY_RELATIONSHIP_STATS: RelationshipStats = {
-  playful: 0,
-  caring: 0,
-  romantic: 0,
-};
-
 export function cloneEmptyRelationshipStats(): RelationshipStats {
   return { playful: 0, caring: 0, romantic: 0 };
 }
@@ -440,6 +434,45 @@ export function resolveActiveSceneAudio(
     ambientVolume,
     fadeMs,
   };
+}
+
+/**
+ * Resolves the effective cameraEffect at a given dialogue index so save/load
+ * restores held shots accurately even when the saved dialogue omits cameraEffect.
+ */
+export function resolveActiveCameraEffect(
+  scene: Scene,
+  dialogueIndex: number,
+  activeEndingId?: string | null
+): Dialogue['cameraEffect'] {
+  let activeEffect: Dialogue['cameraEffect'] = { preset: 'wide-shot' };
+
+  const activeEnding = activeEndingId
+    ? scene.endingRoutes?.find((r) => r.endingId === activeEndingId)
+    : undefined;
+  const endingStartIdx = activeEnding
+    ? findDialogueIndexById(scene, activeEnding.startDialogueId)
+    : -1;
+
+  if (activeEnding && endingStartIdx >= 0 && dialogueIndex >= endingStartIdx) {
+    const clampedEnd = Math.min(dialogueIndex, scene.dialogues.length - 1);
+    for (let i = endingStartIdx; i <= clampedEnd; i++) {
+      const dlg = scene.dialogues[i];
+      if (dlg?.cameraEffect) activeEffect = dlg.cameraEffect;
+    }
+    return activeEffect;
+  }
+
+  const branchOnlyIds = collectBranchOnlyDialogueIds(scene);
+  const clampedIdx = Math.min(Math.max(0, dialogueIndex), scene.dialogues.length - 1);
+  for (let i = 0; i <= clampedIdx; i++) {
+    const dlg = scene.dialogues[i];
+    if (!dlg) continue;
+    const isCurrent = i === clampedIdx;
+    if (!isCurrent && branchOnlyIds.has(dlg.id)) continue;
+    if (dlg.cameraEffect) activeEffect = dlg.cameraEffect;
+  }
+  return activeEffect;
 }
 
 export function selectEndingRoute(scene: Scene, stats: RelationshipStats): EndingRoute | null {
