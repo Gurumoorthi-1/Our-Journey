@@ -64,7 +64,7 @@
         {
           "id": "ch01-sc01-dlg03",
           "speakerId": "girl",
-          "text": "Dei, pass pannu da! Kabaddi court-la namma dhaan mass, adha marakkadheenga — seri vaa, canteen poi edhavadhu saapduvom.",
+          "text": "hey pudi d avala! Kabaddi court-la namma dhaan mass, adha marakkadheenga — seri vaa, canteen poi edhavadhu saapduvom.",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
@@ -107,7 +107,7 @@
           "id": "ch01-sc01-dlg07",
           "speakerId": "narrator",
           "speakerLabel": "Guru's Friend",
-          "text": "Hey Gomathi, konjam snacks vaanga change irukka? Lunch-ku aprm return pandren!",
+          "text": "Hey Gomathi, konjam snacks vaanga amount irukka? Lunch-ku aprm return pandren!",
           "cameraEffect": {
             "preset": "two-shot",
             "durationSeconds": 0.9
@@ -123,7 +123,7 @@
         {
           "id": "ch01-sc01-dlg09",
           "speakerId": "boy",
-          "text": "En friend aval kitta change vaangittu varaan... naan poi oru thanks sollalama? Illa venaam, thevai illama eathuku.",
+          "text": "En friend aval kitta amount vaangittu varaan... naan poi oru thanks sollalama? Illa venaam, thevai illama eathuku.",
           "expression": "shy",
           "pose": "standing",
           "musicVolume": 0.95,
@@ -232,7 +232,7 @@
         {
           "id": "ch01-sc02-dlg06",
           "speakerId": "girl",
-          "text": "Ayyo, thappa judge pannittiye da! Naan ellame balance pannuven — class-la question kettalum answer venum, ground-la match-um venum!",
+          "text": "Ayyo, thappa judge pannittiye da! Naan ellame balance pannuven — class-la question kettalum answer varum, ground-la match-um varum!",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
@@ -243,14 +243,14 @@
         {
           "id": "ch01-sc02-dlg07",
           "speakerId": "boy",
-          "text": "Seri... next sum irundha kelu, indha thadava thappama solla paakkuren.",
+          "text": "Seri... next sum la doubt iruntha kelu solli tharen!",
           "expression": "smiling",
           "pose": "standing"
         },
         {
           "id": "ch01-sc02-dlg08",
           "speakerId": "girl",
-          "text": "Haha, paappom! En question-ku thappa sonna oru punishment irukku, pathukko!",
+          "text": "Haha, sari kekuren but! En question-ku nee thappana ans sonna oru punishment irukku, pathukko!",
           "expression": "smiling",
           "pose": "standing",
           "cameraEffect": {
@@ -299,7 +299,7 @@
         {
           "id": "ch01-sc03-dlg01",
           "speakerId": "narrator",
-          "text": "Gomathi-ku oru quirky palakkam irundhuchu — ava kekkura question-ku yaaravathu thappa answer panna, avanga kaiya kadichiruva... illa lip-a pidichu iluthuruva!",
+          "text": "Gomathi-ku oru quirky habit irundhuchu — ava kekkura question-ku yaaravathu thappa answer panna, avanga kaiya kadichiruva... illa lip-a pidichu iluthuruva!",
           "cameraEffect": {
             "preset": "wide-shot",
             "durationSeconds": 1
@@ -308,7 +308,7 @@
         {
           "id": "ch01-sc03-dlg02",
           "speakerId": "girl",
-          "text": "Dei football hero, rapid fire! Intha formula-la minus varuma illa plus varuma? 3 seconds!",
+          "text": "Dei guru, Intha formula-la minus varuma illa plus varuma? 3 seconds!",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
@@ -347,7 +347,7 @@
         {
           "id": "ch01-sc03-dlg06",
           "speakerId": "boy",
-          "text": "Dei! Enna pandra nee?! Lip-a pidichu ilukkura... oru minus-ku ivlo periya punishment-a?!",
+          "text": "hey! Enna pandra nee?! Lip-a pidichu ilukkura... oru minus-ku ivlo periya punishment-a?!",
           "expression": "surprised",
           "pose": "standing",
           "cameraEffect": {
@@ -358,7 +358,7 @@
         {
           "id": "ch01-sc03-dlg07",
           "speakerId": "girl",
-          "text": "Unakku theriyadha? Kaiya kadikkala-nu sandhoshapadu! Ini thappa sonna double punishment dhaan.",
+          "text": "naatha already sonnen la punishment athu ithutha, and  Kaiya kadikkala-nu sandhoshapadu! Ini thappa sonna double punishment dhaan.",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
@@ -412,7 +412,7 @@
         {
           "id": "ch01-sc03-p2",
           "speakerId": "girl",
-          "text": "Oh-ho, hero romba bold aayittiye! Match-la paathukalam — football mattum illa, maths-layum naan unna out pannuven!",
+          "text": "Oh-ho, guru romba bold aayittiye! Match-la paathukalam — football mattum illa, maths-layum naan unna out pannuven!",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
@@ -560,12 +560,12 @@
           "id": "ch01-sc04-dlg02",
           "speakerId": "narrator",
           "speakerLabel": "Maths Sir",
-          "text": "Gomathi, un friends ellarukkum share panni saapdu ma. Nalla saapdu."
+          "text": "Gomathi, un friends ellarukkum share panni saapdu ma!"
         },
         {
           "id": "ch01-sc04-dlg03",
           "speakerId": "girl",
-          "text": "Thank you Sir! Vanga da ellarum, super-a irukku — dei Guru, nee en angaye nikkura? Inga vaa!",
+          "text": "Thank you Sir! Vanga da ellarum, super-a irukku — dei Guru, nee yen angaye nikkura? Inga vaa!",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
@@ -598,7 +598,7 @@
         {
           "id": "ch01-sc04-dlg06",
           "speakerId": "narrator",
-          "text": "Friends sirichitte irukka, Gomathi thannoda kaiyaala Guru-ku ooti vidra. Appo oru hesitation-oda Guru-vum avalukku thiruppi ooti vidraan.",
+          "text": "Friends sirichitte irukkanga, Gomathi thannoda kaiyaala Guru-ku ooti vidra. Apa oru hesitation-oda Guru-vum avalukku thiruppi ooti vidraan.",
           "soundEffect": "romantic",
           "romanticHighlight": true,
           "backgroundMood": "warm-golden",

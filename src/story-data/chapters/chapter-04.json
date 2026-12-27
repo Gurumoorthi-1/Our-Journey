@@ -103,7 +103,7 @@
     },
     {
       "id": "ch04-scene-02",
-      "title": "WhatsApp Status Test — \"Ama\"",
+      "title": "Possessive Test — \"Ama\"",
       "backgroundId": "ch04-hostel-home-split-evening",
       "backgroundMood": "warm-golden",
       "characters": [
@@ -149,7 +149,7 @@
         {
           "id": "ch04-sc02-dlg02",
           "speakerId": "narrator",
-          "text": "Pathu seconds kooda aagala — Guru-la irundhu direct call vandhuduchu!",
+          "text": "10 seconds kooda aagala — Guru kitta irundhu direct call vandhuduchu!",
           "cameraEffect": {
             "preset": "boy-close-up",
             "durationSeconds": 0.75
@@ -165,7 +165,7 @@
         {
           "id": "ch04-sc02-dlg04",
           "speakerId": "girl",
-          "text": "Whoa, chill da! Eno ivlo kovam varudhu unakku?",
+          "text": "Whoa, chill da! Eathuku ivlo kovam varudhu unakku?",
           "expression": "surprised",
           "pose": "standing",
           "cameraEffect": {
@@ -176,7 +176,7 @@
         {
           "id": "ch04-sc02-dlg05",
           "speakerId": "boy",
-          "text": "Appo 'No, I'm not interested'-nu sonna... ippo mattum details kekkura! Sollu, unmaiyave interest vanthurucha?",
+          "text": "Na keta apa 'No, I'm not interested'-nu sonna... ippo mattum details kekkura! Sollu, unmaiyave interest vanthurucha?",
           "expression": "angry",
           "pose": "standing",
           "cameraEffect": {
@@ -201,7 +201,7 @@
         {
           "id": "ch04-sc02-dlg07",
           "speakerId": "boy",
-          "text": "...Ama-va?! Enna solra nee... wait, sirikkuriye! Nee summa test pannaala?",
+          "text": "...Ama-va?! Enna solra nee... wait, sirikkuriye! Nee summa test panriya?",
           "expression": "surprised",
           "pose": "standing",
           "musicVolume": 0.85,
@@ -246,7 +246,7 @@
         {
           "id": "ch04-sc02-p1",
           "speakerId": "boy",
-          "text": "Dei, appo en friend-a block pannidava? Details venum-na first un ID enakku transfer pannu!",
+          "text": "hey, appo en friend-a block pannidava? Details venum-na first un ID enakku transfer pannu!",
           "expression": "angry",
           "pose": "standing",
           "cameraEffect": {

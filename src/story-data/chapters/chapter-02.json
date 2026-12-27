@@ -55,7 +55,7 @@
         {
           "id": "ch02-sc01-dlg02",
           "speakerId": "priya",
-          "text": "Gomathi, yaarkittayum solladha... enakku Guru mela oru feel irukku di.",
+          "text": "Gomathi, yaarkittayum solladha... enakku Guru mela oru feel irukku di. athu crush mathiri feel avana enaku puduchu iruku!",
           "expression": "shy",
           "pose": "standing",
           "cameraEffect": {
@@ -67,7 +67,7 @@
         {
           "id": "ch02-sc01-dlg03",
           "speakerId": "girl",
-          "text": "Oh, appadiya? Sari dhaan di, aana enakku already old love irukku-nu unakke theriyum-la. Idhellaam naan perusa eduthukka maatten.",
+          "text": "Oh, appadiya? Sari di",
           "expression": "neutral",
           "pose": "standing",
           "cameraEffect": {
@@ -198,7 +198,7 @@
           "choices": [
             {
               "id": "ch02-ch-eyebrow-playful",
-              "label": "Playful: \"Antha eyebrow signal decode panna charge aagum di!\"",
+              "label": "Playful: \"Antha eyebrow signal decode panna charge aagum pa!\"",
               "tone": "playful",
               "nextDialogueId": "ch02-sc02-p1",
               "effects": {
@@ -231,7 +231,7 @@
         {
           "id": "ch02-sc02-p1",
           "speakerId": "boy",
-          "text": "Haha, antha eyebrow signal decode panna thaniya charge aagum di! Enna, secrets code-a?",
+          "text": "Haha, antha eyebrow signal decode panna thaniya charge aagum pa! Enna, secrets code-a?",
           "expression": "smiling",
           "pose": "standing",
           "cameraEffect": {
@@ -324,7 +324,7 @@
         {
           "id": "ch02-sc02-dlg04",
           "speakerId": "girl",
-          "text": "Podaa, ava kooda chinna sanda. Un kitta pesa dhaan vandhen — enna, unakku bore adikkudha?",
+          "text": "Podaa, ava kooda chinna sanda. Un kitta pesa dhaan vandhen — enna unakku bore adikkudha?",
           "expression": "smiling",
           "pose": "standing"
         },
@@ -352,7 +352,7 @@
         {
           "id": "ch02-sc02-dlg07",
           "speakerId": "narrator",
-          "text": "Aana Gomathi-ku oru vishayam theriyadhu — antha 10th standard-la Guru manasula Sreeja-ngura vera oru ponnu mela crush irundhuchu.",
+          "text": "Aana Gomathi-ku oru vishayam theriyadhu — antha 10th standard-la Guru manasula Sreeja-ngura vera oru ponnu mela crush feel irundhuchu.",
           "characterExpressions": {
             "sreeja": "shy"
           },
@@ -368,7 +368,7 @@
         {
           "id": "ch02-sc02-dlg08",
           "speakerId": "boy",
-          "text": "(Sreeja innaikku bench change pannirukkaa pola... seri, namma notes paappom.)",
+          "text": "(Sreeja today remba azhaga iruka athuvum avaloda antha curly hair irukehh... seri, namma notes paappom.)",
           "expression": "thoughtful",
           "characterExpressions": {
             "sreeja": "thoughtful"
@@ -421,7 +421,7 @@
         {
           "id": "ch02-sc03-dlg01",
           "speakerId": "narrator",
-          "text": "Thannoda feelings-a yaarkittayum solla mudiyama, Gomathi oru diary note-la eluthi vachirundhaa. Adhu ava private secret.",
+          "text": "Guru mela iruka thannoda feelings-a yaarkittayum solla mudiyama, Gomathi oru diary note-la guru pathi eluthi vachirundhaa. Adhu ava private secret.",
           "cameraEffect": {
             "preset": "wide-shot",
             "durationSeconds": 1
@@ -430,7 +430,7 @@
         {
           "id": "ch02-sc03-dlg02",
           "speakerId": "girl",
-          "text": "'Guru kooda pesum podhu dhaan romba light-a irukku...' Seri, idha yaarum paakka koodadhu, bag-kulla vachiralam.",
+          "text": "'Guru kooda pesum podhu and avana paathaleh ennoda manasu la happy aagiduthu!, 'aprm stomach la butterfly la parakura mathiri la iruku'!, aven kuda pesum pothu oru peace ana feel varuthu ...' Seri, idha yaarum paakka koodadhu, bag-kulla vachiralam.",
           "expression": "shy",
           "pose": "standing",
           "cameraEffect": {
@@ -460,7 +460,7 @@
           "id": "ch02-sc03-dlg04",
           "speakerId": "narrator",
           "speakerLabel": "English Miss",
-          "text": "Gomathi, inga vaa ma. 10th public exam time idhu. Ipdi ellam think pannama studies-la focus pannu, purinjadha?",
+          "text": "Gomathi, inga vaa ma. enna vela pannitu iruka nee, 10th public exam time idhu. Ipdi ellam think pannama studies-la focus pannu, purinjadha?",
           "cameraEffect": {
             "preset": "slow-zoom-in",
             "durationSeconds": 1.8
@@ -469,7 +469,7 @@
         {
           "id": "ch02-sc03-dlg05",
           "speakerId": "girl",
-          "text": "S-sorry Miss... ini ipdi nadakkaadhu. Studies-la focus pandren.",
+          "text": "Sorry Miss... ini ipdi nadakkaadhu. Studies-la focus pandren.",
           "expression": "sad",
           "pose": "standing",
           "musicCategory": "unspoken-ache",
@@ -483,7 +483,7 @@
         {
           "id": "ch02-sc03-dlg05b",
           "speakerId": "narrator",
-          "text": "Miss sonnadhu perusa illa-naalum, class-la yaarum pesura maari aaga koodadhu-nu Gomathi romba quiet aayittaa. Guru pakkam thirumbi paakkuradhe kammi aagiduchu.",
+          "text": "Miss sonnadhu perusa illa-naalum, class-la yaarukum doubt vara kudathunu Gomathi romba quiet aayittaa. Guru pakkam thirumbi paakkuradhe kammi aagiduchu. Aven kitta pesurathum stop pannita.",
           "cameraEffect": {
             "preset": "slow-zoom-out",
             "durationSeconds": 1.8
@@ -492,7 +492,7 @@
         {
           "id": "ch02-sc03-dlg06",
           "speakerId": "girl",
-          "text": "(Priya ipdi pannuva-nu naan nenaikave illa... seri, public exam varudhu. Ini Guru kitta konjam kammiya pesalam.)",
+          "text": "(Priya ipdi pannuva-nu naan nenaikave illa... seri, public exam varudhu. Athula focus pannalam.)",
           "expression": "sad",
           "pose": "standing"
         }
@@ -550,7 +550,7 @@
         {
           "id": "ch02-sc04-dlg03",
           "speakerId": "narrator",
-          "text": "Adhe 10th end-la dhaan Gomathi life-la innoru shock vandhuchu — ava old love vera oru ponna love panraan-nu therinjathu.",
+          "text": "Adhe 10th end-la dhaan Gomathi life-la innoru shock vandhuchu — ava lover vera oru ponna love panraan-nu therinjathu.",
           "musicVolume": 0.84,
           "musicFadeMs": 450,
           "cameraEffect": {
@@ -561,7 +561,7 @@
         {
           "id": "ch02-sc04-dlg04",
           "speakerId": "girl",
-          "text": "Ivlo naal naan nambunathu ellam waste-a... avanukku vera oru ponnu mela interest irundha, seri. Ini avanukkaga naan alugala.",
+          "text": "Ivlo naal naan nambunathu ellam waste-a... Avanuku vera oru ponnu mela interst vanthurucha enna eamathitan la aven , seri. Ini avanukkaga naan alugalala maten ithuku aprm enaku intha love eh venam en life la ini love nu oru concept eh ila.",
           "expression": "sad",
           "pose": "standing",
           "musicVolume": 0.96,
@@ -574,14 +574,14 @@
         {
           "id": "ch02-sc04-dlg05",
           "speakerId": "girl",
-          "text": "Valikkudhu dhaan... aana unmai therinjadhukku aprmum angaye nikkurathula artham illa. Konjam time aagum, paravailla.",
+          "text": "Valikkudhu dhaan... aana unmai therinjadhukku aprmum angaye nikkurathula artham illa. Ithelam forget panna Konjam time aagum, paravailla.",
           "expression": "thoughtful",
           "pose": "standing"
         },
         {
           "id": "ch02-sc04-dlg06",
           "speakerId": "narrator",
-          "text": "Lockdown jannal-ku veliya iruttu paravudhu. Aana Gomathi-ku theriyadhu — vera vera school-la padichalum, Guru kooda ava kadhai innum mudiyala.",
+          "text": "Lockdown jannal-ku veliya iruttu paravudhu. Aana Gomathi-ku theriyadhu — vera vera school-la padichalum, Guru kooda ava kadhai innum mudiyalanu.",
           "backgroundMood": "twilight-hope",
           "musicCategory": "quiet-longing",
           "musicVolume": 0.95,

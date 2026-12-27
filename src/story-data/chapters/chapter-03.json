@@ -76,7 +76,7 @@
         {
           "id": "ch03-sc01-dlg04",
           "speakerId": "girl",
-          "text": "Online class-la mic mute pottu ukkandhirukkom... anga Palani boys school-la ivan enna pannittu irukkaano theriyala.",
+          "text": "Online class-la mic mute pottu ukkandhirukkom... anga Palani boys school-la avan enna pannittu irukkaano theriyala.",
           "expression": "thoughtful",
           "pose": "standing",
           "cameraEffect": {
@@ -168,14 +168,14 @@
         {
           "id": "ch03-sc02-dlg04",
           "speakerId": "boy",
-          "text": "Marakka mudiyuma? Un kitta eppovume pesurathukku chance-e kedaikkala, school vera vera aagiduchu.",
+          "text": "Unna marakka mudiyuma gomathi? School la namma onnah padikum pothu un kitta  pesurathukku enaku chance eh kedaikkala, school vera vera aagiduchu.",
           "expression": "shy",
           "pose": "standing"
         },
         {
           "id": "ch03-sc02-dlg05",
           "speakerId": "girl",
-          "text": "Seri indhaa — en phone number save pannikko. Rare-a meet pannalum paravailla, free time-la message pannu, okay-va?",
+          "text": "Seri indhaa — en phone number save pannikko. Rare ah meet pannalum paravailla, free time-la message pannu, okay-va?",
           "expression": "smiling",
           "pose": "standing",
           "soundEffect": "romantic",
@@ -271,7 +271,7 @@
         {
           "id": "ch03-sc03-dlg02",
           "speakerId": "narrator",
-          "text": "First 'just friends'-nu start aachu... aprm daily messages, evening calls-nu besties aanaanga. Theriyamaale rendu perukkum oru chinna crush vandhuduchu.",
+          "text": "First 'just friends'-nu start aachu... aprm daily messages, evening calls-nu besties aanaanga. Theriyamaale rendu perukkum oru chinna crush feel um vandhuduchu.",
           "cameraEffect": {
             "preset": "pan-right",
             "durationSeconds": 1.8
@@ -280,7 +280,7 @@
         {
           "id": "ch03-sc03-dlg03",
           "speakerId": "girl",
-          "text": "Un kitta pesina naal full-a tired-a irundhaalum fresh aayidudhu da! Nee eppovume ipdi free-a iruppiya?",
+          "text": "Un kitta pesina day full ah tired ah irundhaalum fresh aayidudhu da! Nee eppovume ipdi free-a iruppiya?",
           "expression": "happy",
           "pose": "standing",
           "cameraEffect": {
