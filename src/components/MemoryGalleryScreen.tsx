@@ -266,26 +266,27 @@ export function MemoryGalleryScreen() {
       {/* Memory Detail Lightbox */}
       {selectedMemory && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6 mobile-landscape:p-3"
           role="dialog"
           aria-modal="true"
           aria-labelledby="memory-modal-title"
           onClick={() => setSelectedMemory(null)}
         >
           <div
-            className="animate-bubble-enter relative w-full max-w-2xl overflow-hidden rounded-3xl border border-rose-200/30 bg-[#171322] shadow-2xl"
+            className="animate-bubble-enter chapter-scroll relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-rose-200/30 bg-[#171322] shadow-2xl mobile-landscape:grid mobile-landscape:max-h-[88dvh] mobile-landscape:max-w-3xl mobile-landscape:grid-cols-[1.15fr_1fr] mobile-landscape:overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedMemory(null)}
               aria-label="Close memory"
-              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/50 text-rose-50 backdrop-blur-md transition-colors hover:bg-black/75"
+              title="Close"
+              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/70 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
             >
-              <X size={16} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
             </button>
 
-            <div className="relative h-60 w-full overflow-hidden bg-[#120d17] sm:h-72">
+            <div className="relative h-48 w-full overflow-hidden bg-[#120d17] sm:h-72 mobile-landscape:h-full mobile-landscape:min-h-[220px]">
               {(() => {
                 const modalImg =
                   resolveMemoryImagePath(selectedMemory, assetRegistry) ||
@@ -307,20 +308,20 @@ export function MemoryGalleryScreen() {
               />
             </div>
 
-            <div className="p-6">
+            <div className="p-5 sm:p-6 mobile-landscape:flex mobile-landscape:flex-col mobile-landscape:justify-center mobile-landscape:overflow-y-auto mobile-landscape:p-5 mobile-landscape:pr-12">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-rose-300/90">
                 {chapterLabelById.get(selectedMemory.chapterId) ?? 'Story'}
                 {selectedMemory.endingId ? ' · Unlocked Ending' : ''}
               </p>
               <h2
                 id="memory-modal-title"
-                className="mt-1 text-2xl font-medium text-[#faf4f0]"
+                className="mt-1 text-xl font-medium text-[#faf4f0] sm:text-2xl mobile-landscape:text-lg"
                 style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
               >
                 {selectedMemory.title}
               </h2>
               <p
-                className="mt-3 text-sm leading-relaxed text-zinc-200/90 sm:text-base"
+                className="mt-2.5 text-sm leading-relaxed text-zinc-200/90 sm:mt-3 sm:text-base mobile-landscape:mt-2 mobile-landscape:text-xs"
                 style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
               >
                 {selectedMemory.caption}
