@@ -174,11 +174,13 @@ export class CameraController {
   ): ResolvedCameraParams {
     const base = PRESET_DEFAULTS[effect.preset] ?? PRESET_DEFAULTS['wide-shot'];
     const isNarrow = viewport.width < 640;
+    const isMobileLandscape = viewport.height < 520 && viewport.width > viewport.height;
+    const isCompactViewport = isNarrow || isMobileLandscape;
 
-    // Gentle zoom moderation on narrow mobile screens so faces/edges never crowd
+    // Gentle zoom moderation on compact mobile screens so faces/edges never crowd
     let zoom = effect.zoom ?? base.zoom;
-    if (isNarrow && zoom > 1.08 && effect.zoom === undefined) {
-      zoom = 1.08 + (zoom - 1.08) * 0.45;
+    if (isCompactViewport && zoom > 1.06 && effect.zoom === undefined) {
+      zoom = 1.06 + (zoom - 1.06) * 0.4;
     }
 
     let rawPanX = effect.panX ?? viewport.width * base.panXFactor;
@@ -194,10 +196,12 @@ export class CameraController {
       if (focus) {
         // Move world opposite to character offset from center so character moves toward center
         const offsetFromCenterX = focus.x - viewport.width / 2;
-        rawPanX = -offsetFromCenterX * (zoom - 1) * 2.2;
+        rawPanX = -offsetFromCenterX * (zoom - 1) * (isCompactViewport ? 1.8 : 2.2);
         if (effect.panY === undefined) {
           const offsetFromCenterY = focus.y - viewport.height / 2;
-          rawPanY = Math.max(0, -offsetFromCenterY * (zoom - 1) * 0.85);
+          rawPanY = isMobileLandscape
+            ? 0
+            : Math.max(0, -offsetFromCenterY * (zoom - 1) * (isNarrow ? 0.55 : 0.85));
         }
       }
     } else if (
@@ -210,7 +214,7 @@ export class CameraController {
       ) as CharacterFocusPoint[];
       if (points.length >= 2) {
         const avgX = points.reduce((sum, p) => sum + p.x, 0) / points.length;
-        rawPanX = -(avgX - viewport.width / 2) * 0.35;
+        rawPanX = -(avgX - viewport.width / 2) * (isCompactViewport ? 0.2 : 0.35);
       }
     }
 

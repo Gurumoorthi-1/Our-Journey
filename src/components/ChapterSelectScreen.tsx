@@ -68,7 +68,7 @@ export function ChapterSelectScreen() {
 
       <MenuAmbientParticles />
 
-      <div className="relative z-10 flex min-h-full w-full flex-col items-center px-4 py-8 sm:px-6 sm:py-10">
+      <div className="relative z-10 flex min-h-full w-full flex-col items-center px-4 py-8 sm:px-6 sm:py-10 mobile-landscape:px-[max(1.25rem,env(safe-area-inset-left))] mobile-landscape:py-4">
         <section className="my-auto w-full max-w-2xl pb-6">
           <div className="mb-6 flex items-center justify-between gap-4">
             <button
@@ -93,6 +93,11 @@ export function ChapterSelectScreen() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                aria-label={
+                  memories.length > 0
+                    ? `Memories (${unlockedMemoryIds.length} of ${memories.length} unlocked)`
+                    : 'Memories'
+                }
                 onClick={() => {
                   triggerButtonSfx();
                   setScreen('memories');

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { audioEngine } from './audio/audioEngine';
 import { ChapterSelectScreen } from './components/ChapterSelectScreen';
 import { MemoryGalleryScreen } from './components/MemoryGalleryScreen';
+import { RotateDeviceOverlay } from './components/RotateDeviceOverlay';
 import { TitleScreen } from './components/TitleScreen';
 import { VisualNovelStage } from './components/VisualNovelStage';
 import { useGameStore } from './state/gameStore';
@@ -160,19 +161,20 @@ export function App() {
     );
   }
 
-  if (currentScreen === 'title') {
-    return <TitleScreen />;
-  }
-
-  if (currentScreen === 'chapter-selection') {
-    return <ChapterSelectScreen />;
-  }
-
-  if (currentScreen === 'memories') {
-    return <MemoryGalleryScreen />;
-  }
-
-  return <VisualNovelStage />;
+  return (
+    <>
+      {currentScreen === 'title' ? (
+        <TitleScreen />
+      ) : currentScreen === 'chapter-selection' ? (
+        <ChapterSelectScreen />
+      ) : currentScreen === 'memories' ? (
+        <MemoryGalleryScreen />
+      ) : (
+        <VisualNovelStage />
+      )}
+      <RotateDeviceOverlay />
+    </>
+  );
 }
 
 export default App;

@@ -31,6 +31,8 @@ export interface AssetEntry {
   id: string;
   path: string;
   label?: string;
+  mobileFocalX?: number;
+  mobileFocalY?: number;
 }
 
 export type MusicCategory =
@@ -246,6 +248,8 @@ export interface Scene {
   backgroundId?: string;
   backgroundAssetPath?: string;
   backgroundMood?: BackgroundMood;
+  mobileFocalX?: number;
+  mobileFocalY?: number;
   characters: SceneCharacterPlacement[];
   audio?: AudioConfig;
   transition: SceneTransition;

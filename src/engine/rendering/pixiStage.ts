@@ -55,6 +55,7 @@ export class PixiStageManager {
   private outgoingBackgroundSprite: Sprite | null = null;
   private backgroundFallback: Graphics | null = null;
   private currentBackgroundPath: string | null = null;
+  private currentBackgroundFocal = { x: 0.5, y: 0.5 };
   private currentMood: BackgroundMood = 'default';
   private lastAtmosphereMusicMood: MusicCategory | undefined = undefined;
   private moodOverlay: Graphics | null = null;
@@ -210,11 +211,25 @@ export class PixiStageManager {
 
     if (this.vignetteOverlay) {
       this.vignetteOverlay.clear();
-      // Subtle warm romantic top/bottom edge framing
-      this.vignetteOverlay.rect(0, 0, width, height * 0.14).fill({ color: 0x0b0b12, alpha: 0.24 });
-      this.vignetteOverlay
-        .rect(0, height * 0.78, width, height * 0.22)
-        .fill({ color: 0x0b0b12, alpha: 0.36 });
+      // Smooth multi-stop feathered top/bottom framing (avoids hard horizontal seams on tall mobile viewports)
+      const steps = 14;
+      const topHeight = height * 0.16;
+      const topStepH = topHeight / steps;
+      for (let i = 0; i < steps; i++) {
+        const t = 1 - i / steps;
+        this.vignetteOverlay
+          .rect(0, i * topStepH, width, topStepH + 0.5)
+          .fill({ color: 0x0b0b12, alpha: 0.22 * t * t });
+      }
+      const bottomHeight = height * 0.24;
+      const bottomStartY = height - bottomHeight;
+      const bottomStepH = bottomHeight / steps;
+      for (let i = 0; i < steps; i++) {
+        const t = (i + 1) / steps;
+        this.vignetteOverlay
+          .rect(0, bottomStartY + i * bottomStepH, width, bottomStepH + 0.5)
+          .fill({ color: 0x0b0b12, alpha: 0.34 * t * t });
+      }
     }
 
     if (this.moodOverlay) {
@@ -380,6 +395,13 @@ export class PixiStageManager {
     this.killCharacterTweens();
     this.killAmbientTweens();
 
+    const bgId = override?.backgroundId ?? scene.backgroundId;
+    const bgAssetMeta = bgId ? registry?.backgrounds[bgId] : undefined;
+    this.currentBackgroundFocal = {
+      x: scene.mobileFocalX ?? bgAssetMeta?.mobileFocalX ?? 0.5,
+      y: scene.mobileFocalY ?? bgAssetMeta?.mobileFocalY ?? 0.5,
+    };
+
     const bgPath =
       (override?.backgroundId
         ? resolveBackgroundPathById(override.backgroundId, registry)
@@ -401,8 +423,15 @@ export class PixiStageManager {
   async crossfadeBackground(
     assetPath: string,
     durationMs = 650,
-    fallbackPath?: string
+    fallbackPath?: string,
+    focal?: { x?: number; y?: number }
   ): Promise<void> {
+    if (focal) {
+      this.currentBackgroundFocal = {
+        x: focal.x ?? 0.5,
+        y: focal.y ?? 0.5,
+      };
+    }
     await this.setBackground(assetPath, fallbackPath, durationMs);
   }
 
@@ -638,10 +667,28 @@ export class PixiStageManager {
     const { width, height } = this.getViewportSize();
     const texW = Math.max(1, sprite.texture.width);
     const texH = Math.max(1, sprite.texture.height);
-    // Slight 1.10x overscan prevents edge gaps during camera pan/zoom
+    // Slight 1.10x overscan prevents edge gaps during camera pan/zoom while preserving aspect ratio
     const scale = Math.max(width / texW, height / texH) * 1.1;
     sprite.scale.set(scale);
-    sprite.position.set(width / 2, height / 2);
+
+    const dispW = texW * scale;
+    const dispH = texH * scale;
+    const isPortrait = height > width;
+    const focalX = isPortrait ? this.currentBackgroundFocal.x : 0.5;
+    const focalY = isPortrait ? this.currentBackgroundFocal.y : 0.5;
+
+    // Position the focal point near screen center while clamping strictly so no empty edges show
+    const desiredX = width / 2 - (focalX - 0.5) * dispW;
+    const desiredY = height / 2 - (focalY - 0.5) * dispH;
+    const minX = width - dispW / 2;
+    const maxX = dispW / 2;
+    const minY = height - dispH / 2;
+    const maxY = dispH / 2;
+
+    sprite.position.set(
+      Math.max(minX, Math.min(maxX, desiredX)),
+      Math.max(minY, Math.min(maxY, desiredY))
+    );
   }
 
   private layoutBackground(): void {
@@ -783,41 +830,83 @@ export class PixiStageManager {
   private layoutCharacters(animate = false): void {
     const { width, height } = this.getViewportSize();
     const isNarrow = width < 640;
+    const isPortrait = height > width;
+    const isMobileLandscape = !isPortrait && height < 520;
     const isThreeOrMore = this.characterNodes.size >= 3;
+    const isTwoChars = this.characterNodes.size === 2;
     const duration = animate && !prefersReducedMotion() ? 0.28 : 0;
 
     for (const node of this.characterNodes.values()) {
       const { resolvedPosition, sprite, container } = node;
       let xPct = resolvedPosition.xPercent;
-      if (isNarrow) {
-        // Spread 3 characters cleanly on narrow mobile screens and keep 2-char scenes well inside bounds
-        if (resolvedPosition.preset === 'left') {
-          xPct = isThreeOrMore ? Math.min(xPct, 20) : Math.max(22, xPct);
-        } else if (resolvedPosition.preset === 'right') {
-          xPct = isThreeOrMore ? Math.max(xPct, 80) : Math.min(78, xPct);
+      if (isNarrow && isPortrait) {
+        if (isThreeOrMore) {
+          if (resolvedPosition.preset === 'left') xPct = 27;
+          else if (resolvedPosition.preset === 'right') xPct = 73;
+          else xPct = 50;
+        } else if (isTwoChars) {
+          // Bring both characters closer toward center with a natural conversational gap
+          const innerGap = width <= 360 ? 34 : 33;
+          if (resolvedPosition.preset === 'left') xPct = innerGap;
+          else if (resolvedPosition.preset === 'right') xPct = 100 - innerGap;
+        } else {
+          // Single character centered cleanly
+          xPct = resolvedPosition.preset === 'center' ? 50 : Math.min(62, Math.max(38, xPct));
+        }
+      } else if (isMobileLandscape) {
+        if (isThreeOrMore) {
+          if (resolvedPosition.preset === 'left') xPct = Math.max(25, xPct);
+          else if (resolvedPosition.preset === 'right') xPct = Math.min(75, xPct);
+          else xPct = 50;
+        } else if (isTwoChars) {
+          if (resolvedPosition.preset === 'left') xPct = Math.max(30, xPct);
+          else if (resolvedPosition.preset === 'right') xPct = Math.min(70, xPct);
         }
       }
 
-      let maxHeightRatio = isNarrow ? (isThreeOrMore ? 0.54 : 0.64) : 0.78;
-      let yPct = resolvedPosition.yPercent;
+      let maxHeightRatio = isNarrow
+        ? isThreeOrMore
+          ? 0.44
+          : isTwoChars
+            ? 0.57
+            : 0.59
+        : isMobileLandscape
+          ? isThreeOrMore
+            ? 0.72
+            : 0.78
+          : 0.78;
+      let yPct =
+        isNarrow && isPortrait
+          ? Math.min(resolvedPosition.yPercent, 93)
+          : isMobileLandscape
+            ? Math.min(resolvedPosition.yPercent, 94)
+            : resolvedPosition.yPercent;
 
       // Lift & gently compact sprites during active choices so faces stay cleanly above the choice UI
       if (this.choiceActive) {
-        if (isNarrow) {
-          maxHeightRatio = isThreeOrMore ? 0.48 : 0.52;
-          yPct = Math.min(yPct, 74);
+        if (isNarrow && isPortrait) {
+          maxHeightRatio = isThreeOrMore ? 0.41 : 0.48;
+          yPct = Math.min(yPct, 71);
+        } else if (isMobileLandscape) {
+          maxHeightRatio = isThreeOrMore ? 0.56 : 0.58;
+          yPct = Math.min(yPct, 73);
         } else if (isThreeOrMore) {
           maxHeightRatio = 0.7;
           yPct = Math.min(yPct, 88);
         }
       }
 
+      const minTargetHeight = isMobileLandscape ? Math.min(180, height * 0.74) : 210;
       const targetHeight = Math.max(
-        230,
+        minTargetHeight,
         Math.min(height * maxHeightRatio, isNarrow ? height * maxHeightRatio : 660)
       );
       const texHeight = Math.max(1, sprite.texture.height);
-      const baseScale = (targetHeight / texHeight) * resolvedPosition.scale;
+      const placementScale =
+        isNarrow && isPortrait && isThreeOrMore
+          ? Math.max(resolvedPosition.scale, 0.94)
+          : resolvedPosition.scale;
+      const baseScale = (targetHeight / texHeight) * placementScale;
       const flip = resolvedPosition.flipX ? -1 : 1;
 
       const targetX = (width * xPct) / 100;
@@ -914,13 +1003,18 @@ export class PixiStageManager {
     gsap.killTweensOf(node.container, 'y');
     const { width, height } = this.getViewportSize();
     const isNarrow = width < 640;
+    const isPortrait = height > width;
     const isThreeOrMore = this.characterNodes.size >= 3;
+    const baseYPct =
+      isNarrow && isPortrait
+        ? Math.min(node.resolvedPosition.yPercent, 93)
+        : node.resolvedPosition.yPercent;
     const yPct =
-      this.choiceActive && isNarrow
-        ? Math.min(node.resolvedPosition.yPercent, 74)
+      this.choiceActive && isNarrow && isPortrait
+        ? Math.min(baseYPct, 71)
         : this.choiceActive && isThreeOrMore
-          ? Math.min(node.resolvedPosition.yPercent, 88)
-          : node.resolvedPosition.yPercent;
+          ? Math.min(baseYPct, 88)
+          : baseYPct;
     const baseY = (height * yPct) / 100;
     node.container.y = baseY;
 

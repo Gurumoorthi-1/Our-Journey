@@ -57,7 +57,7 @@ export function SpeechBubble({
       : speakerXPercent < 45
         ? 'mr-auto md:ml-[6%]'
         : speakerXPercent > 55
-          ? 'ml-auto md:mr-[6%]'
+          ? 'ml-auto md:mr-[6%] mobile-landscape:mr-0'
           : 'mx-auto';
 
   // Position cloud tail relative to the bubble's own width
@@ -73,7 +73,7 @@ export function SpeechBubble({
   return (
     <div
       key={dialogueId}
-      className={`animate-bubble-enter relative w-full max-w-[min(92vw,36rem)] ${alignClass}`}
+      className={`animate-bubble-enter relative w-full max-w-[min(94vw,36rem)] mobile-landscape:max-w-[min(64vw,30rem)] ${alignClass}`}
       role="region"
       aria-label={
         hasSupportingSpeaker
@@ -99,13 +99,13 @@ export function SpeechBubble({
       )}
 
       <div
-        className={`cloud-bubble-surface px-5 py-4 sm:px-7 sm:py-5 ${
+        className={`cloud-bubble-surface px-4 py-3 sm:px-7 sm:py-5 mobile-landscape:px-4 mobile-landscape:py-2 ${
           isNarrator ? 'cloud-bubble-narrator text-center' : 'text-[#2b2228]'
         }`}
         style={isNarrator ? undefined : { backgroundColor: bubbleBg }}
       >
         {speaker && !isNarrator && (
-          <div className="mb-1.5 flex items-center gap-2">
+          <div className="mb-1.5 flex items-center gap-2 mobile-landscape:mb-0.5">
             <span
               className="inline-block h-2 w-2 rounded-full"
               style={{ backgroundColor: nameColor }}
@@ -130,7 +130,7 @@ export function SpeechBubble({
         )}
 
         <p
-          className={`break-words text-[15px] leading-relaxed sm:text-[17px] ${
+          className={`break-words text-[14px] leading-[1.45] sm:text-[17px] sm:leading-relaxed mobile-landscape:text-[13.5px] mobile-landscape:leading-[1.35] ${
             hasSupportingSpeaker
               ? 'font-normal text-[#faf3ee]'
               : isNarrator

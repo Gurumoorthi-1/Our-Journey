@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant mobile-landscape (@media (orientation: landscape) and (max-height: 520px));
+
 @layer base {
   html,
   body,
@@ -181,6 +183,25 @@
 .chapter-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(253, 194, 209, 0.6);
   background-clip: content-box;
+}
+
+@keyframes rotate-phone-to-landscape {
+  0%,
+  18% {
+    transform: rotate(0deg);
+  }
+  45%,
+  72% {
+    transform: rotate(-90deg);
+  }
+  92%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.rotate-device-phone {
+  animation: rotate-phone-to-landscape 2.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -122,22 +122,6 @@ export function AudioSettingsControl({
 
             <label className="block">
               <div className="mb-1 flex justify-between text-zinc-300">
-                <span>Voice</span>
-                <span>{Math.round(audioPreferences.voiceVolume * 100)}%</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={audioPreferences.voiceVolume}
-                onChange={(e) => setAudioPreferences({ voiceVolume: Number(e.target.value) })}
-                className="w-full accent-rose-300"
-              />
-            </label>
-
-            <label className="block">
-              <div className="mb-1 flex justify-between text-zinc-300">
                 <span>SFX</span>
                 <span>{Math.round(audioPreferences.sfxVolume * 100)}%</span>
               </div>

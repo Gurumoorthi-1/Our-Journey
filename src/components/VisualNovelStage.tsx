@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   HeartHandshake,
@@ -457,10 +458,16 @@ export function VisualNovelStage() {
       resolvedBg.backgroundAssetPath ??
       resolveBackgroundPath(scene, assetRegistry);
     if (nextBgPath) {
+      const bgId = resolvedBg.backgroundId ?? scene.backgroundId;
+      const bgMeta = bgId ? assetRegistry?.backgrounds[bgId] : undefined;
       void stage.crossfadeBackground(
         nextBgPath,
         resolvedBg.fadeMs,
-        assetRegistry?.fallbacks?.background
+        assetRegistry?.fallbacks?.background,
+        {
+          x: scene.mobileFocalX ?? bgMeta?.mobileFocalX,
+          y: scene.mobileFocalY ?? bgMeta?.mobileFocalY,
+        }
       );
     }
     stage.setMoodOverlay(resolvedBg.backgroundMood, Math.max(450, resolvedBg.fadeMs));
@@ -796,17 +803,36 @@ export function VisualNovelStage() {
         aria-hidden="true"
       />
 
-      {/* Minimal Scene Title & Chapters Navigation */}
+      {/* Minimal Scene Title & Menu/Chapters Navigation */}
       {scene && (
-        <header className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-7 sm:top-6">
-          <div
-            title={scene.title}
-            className="inline-flex min-w-0 max-w-[calc(100vw-11.5rem)] items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 backdrop-blur-md sm:max-w-[55vw] sm:px-3.5"
-          >
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-300/80" aria-hidden="true" />
-            <span className="truncate text-[11px] font-medium tracking-[0.12em] text-rose-100/90 uppercase sm:text-xs sm:tracking-[0.14em]">
-              {scene.title}
-            </span>
+        <header className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-7 sm:top-6 mobile-landscape:inset-x-[max(0.75rem,env(safe-area-inset-left))] mobile-landscape:top-2">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              aria-label="Back to Menu"
+              onClick={(e) => {
+                e.stopPropagation();
+                unlockAudio();
+                playUiSfx(resolveSfxPath('button', assetRegistry), 'ui');
+                setScreen('title');
+              }}
+              className="pointer-events-auto inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-medium tracking-wider text-rose-100/90 uppercase backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 sm:px-3.5 sm:text-xs"
+            >
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span className="hidden sm:inline">Back</span>
+            </button>
+            <div
+              title={scene.title}
+              className="inline-flex min-w-0 max-w-[calc(100vw-15rem)] items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 backdrop-blur-md sm:max-w-[46vw] sm:px-3.5"
+            >
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-300/80"
+                aria-hidden="true"
+              />
+              <span className="truncate text-[11px] font-medium tracking-[0.12em] text-rose-100/90 uppercase sm:text-xs sm:tracking-[0.14em]">
+                {scene.title}
+              </span>
+            </div>
           </div>
 
           <div
@@ -848,7 +874,7 @@ export function VisualNovelStage() {
       {showChapterIntro && activeChapter && (
         <div
           key={activeChapter.id}
-          className="animate-bubble-enter pointer-events-none absolute inset-x-0 top-14 z-20 flex justify-center px-3 sm:top-20 sm:px-4"
+          className="animate-bubble-enter pointer-events-none absolute inset-x-0 top-14 z-20 flex justify-center px-3 sm:top-20 sm:px-4 mobile-landscape:top-11"
           aria-hidden="true"
         >
           <div className="max-w-[92vw] rounded-full border border-rose-200/20 bg-black/45 px-4 py-1 text-center backdrop-blur-md sm:max-w-xl sm:px-5 sm:py-1.5">
@@ -896,7 +922,11 @@ export function VisualNovelStage() {
       {/* Accessible Dialogue Overlay & Optional Branching Choices (hidden during scene transitions) */}
       {dialogue && !isChapterComplete && !isTransitioning && (
         <section
-          className="pointer-events-none absolute inset-x-0 bottom-16 z-30 px-3 sm:bottom-24 sm:px-8"
+          className={`pointer-events-none absolute inset-x-0 bottom-[max(4.15rem,calc(3.6rem+env(safe-area-inset-bottom)))] z-30 px-2.5 sm:bottom-24 sm:px-8 mobile-landscape:bottom-[max(0.55rem,env(safe-area-inset-bottom))] mobile-landscape:pl-[max(1rem,env(safe-area-inset-left))] ${
+            hasPendingChoices
+              ? 'mobile-landscape:pr-[max(1rem,env(safe-area-inset-right))]'
+              : 'mobile-landscape:pr-[max(11.75rem,calc(11.25rem+env(safe-area-inset-right)))]'
+          }`}
           aria-label="Story dialogue"
         >
           {hasPendingChoices && dialogue.choices && (
@@ -923,7 +953,7 @@ export function VisualNovelStage() {
       {/* Romantic Next Button — Bottom-Right Corner (hidden while awaiting choice selection) */}
       {!isChapterComplete && dialogue && !hasPendingChoices && (
         <div
-          className="absolute bottom-5 right-5 z-40 sm:bottom-7 sm:right-8"
+          className="absolute bottom-[max(0.85rem,env(safe-area-inset-bottom))] right-3.5 z-40 sm:bottom-7 sm:right-8 mobile-landscape:bottom-[max(0.55rem,env(safe-area-inset-bottom))] mobile-landscape:right-[max(0.75rem,env(safe-area-inset-right))]"
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -931,7 +961,7 @@ export function VisualNovelStage() {
             onClick={handleNext}
             disabled={isTransitioning}
             aria-label={nextButtonLabel}
-            className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-rose-200/45 bg-gradient-to-r from-[#f7d8dc]/95 via-[#fcebe8]/95 to-[#f5d5c8]/95 px-5 py-2.5 text-sm font-semibold tracking-wide text-[#3d2530] shadow-[0_10px_28px_-6px_rgba(244,175,180,0.45)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-[0_14px_32px_-6px_rgba(244,175,180,0.65)] active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 disabled:cursor-not-allowed disabled:opacity-50"
+            className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-rose-200/45 bg-gradient-to-r from-[#f7d8dc]/95 via-[#fcebe8]/95 to-[#f5d5c8]/95 px-5 py-2.5 text-sm font-semibold tracking-wide text-[#3d2530] shadow-[0_10px_28px_-6px_rgba(244,175,180,0.45)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-[0_14px_32px_-6px_rgba(244,175,180,0.65)] active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 disabled:cursor-not-allowed disabled:opacity-50 mobile-landscape:min-h-[38px] mobile-landscape:px-4 mobile-landscape:py-1.5 mobile-landscape:text-xs"
           >
             <Sparkles
               size={15}
@@ -956,7 +986,7 @@ export function VisualNovelStage() {
           aria-modal="true"
           aria-label="Chapter complete"
         >
-          <div className="w-full max-w-lg rounded-3xl border border-rose-200/25 bg-[#171320]/92 p-7 text-center shadow-2xl sm:p-8">
+          <div className="chapter-scroll w-full max-w-lg rounded-3xl border border-rose-200/25 bg-[#171320]/92 p-7 text-center shadow-2xl sm:p-8 mobile-landscape:max-h-[90dvh] mobile-landscape:overflow-y-auto mobile-landscape:p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-300/90">
               {nextChapter
                 ? 'Chapter Complete'
