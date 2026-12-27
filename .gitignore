@@ -12,11 +12,18 @@ dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# Environment & secret files
+.env
+.env.*
+*.pem
+*.key
+
+# OS/editor temporary files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
