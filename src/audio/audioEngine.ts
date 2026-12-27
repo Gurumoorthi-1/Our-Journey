@@ -25,12 +25,14 @@ class AudioEngine {
   private musicSoundId: number | null = null;
   private currentMusicSrc: string | null = null;
   private musicVolumeMultiplier = 1;
+  private musicRequestNonce = 0;
   private retiringMusic = new Map<string, RetiringTrack>();
 
   private ambientHowl: Howl | null = null;
   private ambientSoundId: number | null = null;
   private currentAmbientSrc: string | null = null;
   private ambientVolumeMultiplier = 1;
+  private ambientRequestNonce = 0;
   private retiringAmbient = new Map<string, RetiringTrack>();
 
   private voiceHowl: Howl | null = null;
@@ -159,6 +161,7 @@ class AudioEngine {
       return;
     }
 
+    const requestNonce = ++this.musicRequestNonce;
     const next = this.getOrCreateCachedHowl(src);
     this.touchCache(src);
     this.currentMusicSrc = src;
@@ -173,7 +176,13 @@ class AudioEngine {
       : Math.min(180, Math.max(60, crossfadeMs));
 
     const startPlayback = () => {
-      if (this.currentMusicSrc !== src || this.musicHowl !== next) return;
+      if (
+        this.musicRequestNonce !== requestNonce ||
+        this.currentMusicSrc !== src ||
+        this.musicHowl !== next
+      ) {
+        return;
+      }
       next.stop();
       next.seek(0);
       const id = next.play();
@@ -204,6 +213,7 @@ class AudioEngine {
   }
 
   stopMusic(fadeMs = 360): void {
+    this.musicRequestNonce++;
     const active = this.musicHowl;
     const activeId = this.musicSoundId;
     const activeSrc = this.currentMusicSrc;
@@ -270,6 +280,7 @@ class AudioEngine {
       return;
     }
 
+    const requestNonce = ++this.ambientRequestNonce;
     const next = this.getOrCreateCachedHowl(src);
     this.touchCache(src);
     this.currentAmbientSrc = src;
@@ -279,7 +290,13 @@ class AudioEngine {
     const fadeDuration = hadPrevious ? Math.max(120, crossfadeMs) : Math.min(350, crossfadeMs);
 
     const startPlayback = () => {
-      if (this.currentAmbientSrc !== src || this.ambientHowl !== next) return;
+      if (
+        this.ambientRequestNonce !== requestNonce ||
+        this.currentAmbientSrc !== src ||
+        this.ambientHowl !== next
+      ) {
+        return;
+      }
       next.stop();
       next.seek(0);
       const id = next.play();
@@ -296,6 +313,7 @@ class AudioEngine {
   }
 
   stopAmbient(fadeMs = 500): void {
+    this.ambientRequestNonce++;
     const active = this.ambientHowl;
     const activeId = this.ambientSoundId;
     const activeSrc = this.currentAmbientSrc;

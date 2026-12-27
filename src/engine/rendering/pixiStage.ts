@@ -656,15 +656,20 @@ export class PixiStageManager {
     if (!reduced) {
       for (const node of this.characterNodes.values()) {
         const targetX = node.container.x;
-        const offset = node.resolvedPosition.preset === 'left' ? -36 : 36;
-        node.container.x = targetX + offset;
+        const targetY = node.container.y;
+        const preset = node.resolvedPosition.preset;
+        const offsetX = preset === 'center' ? 0 : preset === 'left' ? -32 : 32;
+        const offsetY = preset === 'center' ? 12 : 0;
+        node.container.x = targetX + offsetX;
+        node.container.y = targetY + offsetY;
         node.container.alpha = 0;
 
         this.trackTween(
           gsap.to(node.container, {
             x: targetX,
+            y: targetY,
             alpha: 1,
-            duration: 0.65,
+            duration: 0.72,
             ease: 'power2.out',
           })
         );
@@ -929,10 +934,13 @@ export class PixiStageManager {
       Array.from(this.characterNodes.values()).map(
         (node) =>
           new Promise<void>((resolve) => {
-            const offset = node.resolvedPosition.preset === 'left' ? -24 : 24;
+            const preset = node.resolvedPosition.preset;
+            const offsetX = preset === 'center' ? 0 : preset === 'left' ? -24 : 24;
+            const offsetY = preset === 'center' ? 10 : 0;
             this.trackTween(
               gsap.to(node.container, {
-                x: node.container.x + offset,
+                x: node.container.x + offsetX,
+                y: node.container.y + offsetY,
                 alpha: 0,
                 duration,
                 ease: 'power2.in',

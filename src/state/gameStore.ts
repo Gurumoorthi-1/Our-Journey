@@ -7,7 +7,6 @@ import type {
   AudioPreferences,
   Chapter,
   CharacterId,
-  Dialogue,
   DialogueChoice,
   EndingRoute,
   GameConfig,
@@ -21,16 +20,10 @@ import {
   cloneEmptyRelationshipStats,
   computeRelationshipStats,
   findDialogueIndexById,
+  resolveActiveSceneAudio,
   resolveChoiceTarget,
-  resolveDialogueVariant,
   stripChapterChoices,
 } from '../utils/storyEngine';
-import {
-  resolveDialogueAmbientPath,
-  resolveDialogueMusicPath,
-  resolveSceneAmbientPath,
-  resolveSceneMusicPath,
-} from '../utils/storyLoader';
 
 export type GameScreen = 'title' | 'chapter-selection' | 'memories' | 'game';
 export type AsyncStatus = 'idle' | 'loading' | 'saving' | 'ready' | 'error';
@@ -147,37 +140,31 @@ function addMemoryIfNew(
 
 function triggerSceneAudioImmediately(
   scene: Scene | null,
-  dialogue: Dialogue | null,
+  dialogueIndex: number,
   stats: RelationshipStats,
+  activeEndingId: string | null,
   registry: AssetRegistry | null,
   fadeMs = 300
 ): void {
   if (!scene || !audioEngine.isUnlocked()) return;
-  const variant = dialogue ? resolveDialogueVariant(dialogue, stats) : null;
-  const dlgMusic = dialogue
-    ? resolveDialogueMusicPath(dialogue, variant?.musicCategory, registry)
-    : null;
-  const sceneMusic = resolveSceneMusicPath(scene, registry);
-  const targetVol = variant?.musicVolume ?? dialogue?.musicVolume ?? scene.audio?.musicVolume ?? 1;
+  const resolved = resolveActiveSceneAudio(scene, dialogueIndex, stats, activeEndingId);
+  const musicPath =
+    resolved.music ??
+    (resolved.musicCategory ? (registry?.audio?.music[resolved.musicCategory] ?? null) : null);
 
-  if (dialogue?.stopMusic) {
+  if (resolved.stopMusic) {
     audioEngine.stopMusic(fadeMs);
-  } else {
-    const musicPath = dlgMusic ?? sceneMusic;
-    if (musicPath) {
-      audioEngine.playMusic(musicPath, fadeMs, targetVol);
-    }
+  } else if (musicPath) {
+    audioEngine.playMusic(musicPath, fadeMs, resolved.musicVolume);
   }
 
-  const dlgAmbient = dialogue ? resolveDialogueAmbientPath(dialogue, registry) : null;
-  const sceneAmbient = resolveSceneAmbientPath(scene, registry);
-  const ambientPath = dlgAmbient ?? sceneAmbient;
+  const ambientPath =
+    resolved.ambient ??
+    (resolved.ambientCategory
+      ? (registry?.audio?.ambient?.[resolved.ambientCategory] ?? null)
+      : null);
   if (ambientPath) {
-    audioEngine.playAmbient(
-      ambientPath,
-      Math.max(400, fadeMs),
-      dialogue?.ambientVolume ?? scene.audio?.ambientVolume ?? 1
-    );
+    audioEngine.playAmbient(ambientPath, Math.max(400, fadeMs), resolved.ambientVolume);
   } else {
     audioEngine.stopAmbient(350);
   }
@@ -296,8 +283,9 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
     // Kick off scene BGM immediately on the user gesture (before PixiJS stage finishes mounting)
     triggerSceneAudioImmediately(
       scene,
-      dialogue,
+      dlgIdx,
       state.relationshipStats,
+      state.activeEndingId,
       state.assetRegistry,
       300
     );
@@ -336,7 +324,14 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
     const firstSpeaker = firstDialogue?.speakerId ?? null;
 
     // Start the chapter's opening soundtrack immediately on button click (zero React/PixiJS delay)
-    triggerSceneAudioImmediately(firstScene, firstDialogue, nextStats, state.assetRegistry, 300);
+    triggerSceneAudioImmediately(
+      firstScene,
+      0,
+      nextStats,
+      nextActiveEndingId,
+      state.assetRegistry,
+      300
+    );
 
     set({
       activeChapter: chapter,
@@ -520,7 +515,16 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
     const nextStats = computeRelationshipStats(prev.chapters, nextChoices);
     const hasEndingRoutes = Boolean(chapter?.scenes.some((s) => Boolean(s.endingRoutes?.length)));
 
-    triggerSceneAudioImmediately(firstScene, firstDialogue, nextStats, prev.assetRegistry, 280);
+    const nextActiveEndingId = hasEndingRoutes ? null : prev.activeEndingId;
+
+    triggerSceneAudioImmediately(
+      firstScene,
+      0,
+      nextStats,
+      nextActiveEndingId,
+      prev.assetRegistry,
+      280
+    );
 
     set({
       currentSceneIndex: 0,
@@ -530,7 +534,7 @@ export const useGameStore = create<GameRuntimeState>((set, get) => ({
       activeSpeakerId: firstSpeaker,
       selectedChoices: nextChoices,
       relationshipStats: nextStats,
-      activeEndingId: hasEndingRoutes ? null : prev.activeEndingId,
+      activeEndingId: nextActiveEndingId,
       lastRelationshipFeedback: null,
       isChapterComplete: false,
       isTransitioning: false,

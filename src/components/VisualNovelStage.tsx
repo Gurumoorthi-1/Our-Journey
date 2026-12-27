@@ -17,6 +17,7 @@ import type { DialogueChoice, RelationshipTone } from '../types/game';
 import {
   getDominantTone,
   getTotalRelationshipScore,
+  resolveActiveSceneAudio,
   resolveActiveSceneBackground,
   resolveDialogueVariant,
   resolveNextDialogueStep,
@@ -172,7 +173,6 @@ export function VisualNovelStage() {
 
     async function mountScene() {
       if (!scene || !config) return;
-      loadedSceneIdRef.current = scene.id;
 
       // Pre-decode current scene cues + next scene + next chapter opening BEFORE awaiting stage assets
       const urlsToWarm: Array<string | null | undefined> = [
@@ -219,6 +219,7 @@ export function VisualNovelStage() {
 
       await stage.loadScene(scene, config, assetRegistry, resolvedBg);
       if (cancelled) return;
+      loadedSceneIdRef.current = scene.id;
       if (currentDlg?.characterExpressions) {
         for (const [charId, expr] of Object.entries(currentDlg.characterExpressions)) {
           if (!expr) continue;
@@ -308,7 +309,6 @@ export function VisualNovelStage() {
       assetRegistry?.audio?.music[activeEndingRoute.musicCategory]
         ? assetRegistry.audio.music[activeEndingRoute.musicCategory]
         : null;
-    const sceneMusic = resolveSceneMusicPath(scene, assetRegistry);
     const dialogueMusic = dialogue
       ? resolveDialogueMusicPath(dialogue, resolvedVariant.musicCategory, assetRegistry)
       : null;
@@ -322,23 +322,34 @@ export function VisualNovelStage() {
       activeAudioSceneIdRef.current = scene.id;
       activeEndingRouteIdRef.current = endingId;
 
-      if (dialogue?.stopMusic) {
-        audioEngine.stopMusic(fadeMs);
-      } else {
-        const musicPath = dialogueMusic ?? endingMusic ?? sceneMusic;
-        if (musicPath) {
-          audioEngine.playMusic(musicPath, fadeMs, targetVolume);
-        }
+      const resolvedAudio = resolveActiveSceneAudio(
+        scene,
+        currentDialogueIndex,
+        relationshipStats,
+        activeEndingId
+      );
+      const resolvedMusicPath =
+        resolvedAudio.music ??
+        (resolvedAudio.musicCategory
+          ? (assetRegistry?.audio?.music[resolvedAudio.musicCategory] ?? null)
+          : null);
+
+      if (resolvedAudio.stopMusic) {
+        audioEngine.stopMusic(resolvedAudio.fadeMs);
+      } else if (resolvedMusicPath) {
+        audioEngine.playMusic(resolvedMusicPath, resolvedAudio.fadeMs, resolvedAudio.musicVolume);
       }
 
-      const dialogueAmbient = dialogue ? resolveDialogueAmbientPath(dialogue, assetRegistry) : null;
-      const sceneAmbient = resolveSceneAmbientPath(scene, assetRegistry);
-      const ambientPath = dialogueAmbient ?? sceneAmbient;
-      if (ambientPath) {
+      const resolvedAmbientPath =
+        resolvedAudio.ambient ??
+        (resolvedAudio.ambientCategory
+          ? (assetRegistry?.audio?.ambient?.[resolvedAudio.ambientCategory] ?? null)
+          : null);
+      if (resolvedAmbientPath) {
         audioEngine.playAmbient(
-          ambientPath,
-          Math.max(850, fadeMs),
-          dialogue?.ambientVolume ?? scene.audio?.ambientVolume ?? 1
+          resolvedAmbientPath,
+          Math.max(850, resolvedAudio.fadeMs),
+          resolvedAudio.ambientVolume
         );
       } else {
         audioEngine.stopAmbient(750);
@@ -368,7 +379,17 @@ export function VisualNovelStage() {
         );
       }
     }
-  }, [audioUnlocked, scene, dialogue, resolvedVariant, assetRegistry, activeEndingRoute]);
+  }, [
+    audioUnlocked,
+    scene,
+    dialogue,
+    currentDialogueIndex,
+    relationshipStats,
+    activeEndingId,
+    resolvedVariant,
+    assetRegistry,
+    activeEndingRoute,
+  ]);
 
   // Play optional dialogue voice & dialogue sound effect; stop previous voice on change
   useEffect(() => {

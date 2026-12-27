@@ -305,6 +305,143 @@ export function resolveActiveSceneBackground(
   return { backgroundId, backgroundAssetPath, backgroundMood, fadeMs };
 }
 
+function collectBranchOnlyDialogueIds(scene: Scene): Set<string> {
+  const branchOnlyIds = new Set<string>();
+  const queueIds: string[] = [];
+  for (const dlg of scene.dialogues) {
+    for (const ch of dlg.choices ?? []) {
+      if (ch.nextDialogueId && !branchOnlyIds.has(ch.nextDialogueId)) {
+        branchOnlyIds.add(ch.nextDialogueId);
+        queueIds.push(ch.nextDialogueId);
+      }
+    }
+  }
+  while (queueIds.length > 0) {
+    const id = queueIds.shift()!;
+    const idx = findDialogueIndexById(scene, id);
+    if (idx < 0) continue;
+    const d = scene.dialogues[idx];
+    if (d.nextDialogueId) continue;
+    const next = scene.dialogues[idx + 1];
+    if (next && !branchOnlyIds.has(next.id)) {
+      branchOnlyIds.add(next.id);
+      queueIds.push(next.id);
+    }
+  }
+  return branchOnlyIds;
+}
+
+/**
+ * Resolves the effective music and ambient state at a specific dialogue index,
+ * respecting active ending routes and earlier dialogue overrides for exact save/load restore.
+ */
+export function resolveActiveSceneAudio(
+  scene: Scene,
+  dialogueIndex: number,
+  stats: RelationshipStats,
+  activeEndingId?: string | null
+): {
+  music?: string;
+  musicCategory?: Dialogue['musicCategory'];
+  musicVolume: number;
+  stopMusic: boolean;
+  ambient?: string;
+  ambientCategory?: Dialogue['ambientCategory'];
+  ambientVolume: number;
+  fadeMs: number;
+} {
+  let music = scene.audio?.music;
+  let musicCategory = scene.audio?.musicCategory;
+  let musicVolume = scene.audio?.musicVolume ?? 1;
+  let stopMusic = false;
+  let ambient = scene.audio?.ambient;
+  let ambientCategory = scene.audio?.ambientCategory;
+  let ambientVolume = scene.audio?.ambientVolume ?? 1;
+  let fadeMs = scene.audio?.crossfadeMs ?? 650;
+
+  const applyDialogueAudio = (dlg: Dialogue, isCurrent: boolean) => {
+    if (dlg.stopMusic) {
+      stopMusic = true;
+    } else if (dlg.music || dlg.musicCategory) {
+      stopMusic = false;
+      music = dlg.music ?? music;
+      musicCategory = dlg.musicCategory ?? musicCategory;
+    }
+    if (dlg.musicVolume !== undefined) {
+      musicVolume = dlg.musicVolume;
+    }
+    if (dlg.ambient || dlg.ambientCategory) {
+      ambient = dlg.ambient ?? ambient;
+      ambientCategory = dlg.ambientCategory ?? ambientCategory;
+    }
+    if (dlg.ambientVolume !== undefined) {
+      ambientVolume = dlg.ambientVolume;
+    }
+    if (isCurrent) {
+      const variant = resolveDialogueVariant(dlg, stats);
+      if (variant.musicCategory) {
+        stopMusic = false;
+        musicCategory = variant.musicCategory;
+      }
+      if (variant.musicVolume !== undefined) {
+        musicVolume = variant.musicVolume;
+      }
+      fadeMs = variant.musicFadeMs ?? dlg.musicFadeMs ?? fadeMs;
+    }
+  };
+
+  const activeEnding = activeEndingId
+    ? scene.endingRoutes?.find((r) => r.endingId === activeEndingId)
+    : undefined;
+  const endingStartIdx = activeEnding
+    ? findDialogueIndexById(scene, activeEnding.startDialogueId)
+    : -1;
+
+  if (activeEnding && endingStartIdx >= 0 && dialogueIndex >= endingStartIdx) {
+    if (activeEnding.musicCategory) {
+      stopMusic = false;
+      music = undefined;
+      musicCategory = activeEnding.musicCategory;
+    }
+    const clampedEndIdx = Math.min(dialogueIndex, scene.dialogues.length - 1);
+    for (let i = endingStartIdx; i <= clampedEndIdx; i++) {
+      const dlg = scene.dialogues[i];
+      if (dlg) applyDialogueAudio(dlg, i === clampedEndIdx);
+    }
+    return {
+      music,
+      musicCategory,
+      musicVolume,
+      stopMusic,
+      ambient,
+      ambientCategory,
+      ambientVolume,
+      fadeMs,
+    };
+  }
+
+  const branchOnlyIds = collectBranchOnlyDialogueIds(scene);
+  const clampedIdx = Math.min(Math.max(0, dialogueIndex), scene.dialogues.length - 1);
+  for (let i = 0; i <= clampedIdx; i++) {
+    const dlg = scene.dialogues[i];
+    if (!dlg) continue;
+    const isCurrent = i === clampedIdx;
+    if (!isCurrent && branchOnlyIds.has(dlg.id)) continue;
+    applyDialogueAudio(dlg, isCurrent);
+  }
+
+  return {
+    music,
+    musicCategory,
+    musicVolume,
+    stopMusic,
+    ambient,
+    ambientCategory,
+    ambientVolume,
+    fadeMs,
+  };
+}
+
 export function selectEndingRoute(scene: Scene, stats: RelationshipStats): EndingRoute | null {
   const routes = scene.endingRoutes;
   if (!routes || routes.length === 0) return null;
