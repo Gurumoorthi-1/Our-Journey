@@ -52,9 +52,15 @@ export function ChoicePanel({ choices, onSelect, disabled = false }: ChoicePanel
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [choices, onSelect, disabled]);
 
+  const useDesktopGrid = choices.length >= 3;
+
   return (
     <div
-      className="animate-bubble-enter pointer-events-auto mx-auto mb-3 flex w-full max-w-[min(92vw,36rem)] flex-col gap-2"
+      className={`animate-bubble-enter pointer-events-auto mx-auto mb-2.5 flex w-full flex-col gap-1.5 sm:mb-3 sm:gap-2 ${
+        useDesktopGrid
+          ? 'max-w-[min(94vw,34rem)] md:grid md:max-w-[min(94vw,54rem)] md:grid-cols-3 md:gap-2.5'
+          : 'max-w-[min(94vw,36rem)]'
+      }`}
       role="group"
       aria-label="Dialogue choices"
       onClick={(e) => e.stopPropagation()}
@@ -69,21 +75,42 @@ export function ChoicePanel({ choices, onSelect, disabled = false }: ChoicePanel
             type="button"
             disabled={disabled}
             onClick={() => onSelect(choice)}
-            className={`group flex w-full cursor-pointer items-center gap-3 rounded-2xl border bg-[#191423]/88 px-4 py-3 text-left text-[#faf4f0] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 disabled:cursor-not-allowed disabled:opacity-50 ${meta.borderClass}`}
+            className={`group flex w-full cursor-pointer items-center gap-2.5 rounded-2xl border bg-[#191423]/90 px-3 py-2 text-left text-[#faf4f0] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-4 sm:py-2.5 ${
+              useDesktopGrid
+                ? 'md:h-full md:flex-col md:items-start md:justify-between md:p-3.5'
+                : ''
+            } ${meta.borderClass}`}
           >
-            <span
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[11px] font-semibold text-rose-100/90"
-              aria-hidden="true"
+            <div
+              className={`flex items-center gap-2 ${
+                useDesktopGrid ? 'md:w-full md:justify-between' : 'shrink-0'
+              }`}
             >
-              {index + 1}
-            </span>
+              <span
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[10px] font-semibold text-rose-100/90 sm:h-6 sm:w-6 sm:text-[11px]"
+                aria-hidden="true"
+              >
+                {index + 1}
+              </span>
 
-            <span className="min-w-0 flex-1 text-xs leading-snug text-[#fdf6f2] sm:text-sm">
+              {useDesktopGrid && (
+                <span
+                  className={`hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] md:inline-flex ${meta.badgeClass}`}
+                >
+                  <Icon size={11} aria-hidden="true" />
+                  <span>{meta.badge}</span>
+                </span>
+              )}
+            </div>
+
+            <span className="min-w-0 flex-1 text-[11px] leading-snug text-[#fdf6f2] sm:text-xs md:text-[13px]">
               {choice.label}
             </span>
 
             <span
-              className={`hidden shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] sm:inline-flex ${meta.badgeClass}`}
+              className={`hidden shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] sm:inline-flex ${
+                useDesktopGrid ? 'md:hidden' : ''
+              } ${meta.badgeClass}`}
             >
               <Icon size={11} aria-hidden="true" />
               <span>{meta.badge}</span>

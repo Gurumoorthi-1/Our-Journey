@@ -83,6 +83,14 @@ export function isStageCharacterId(
   return Boolean(id && id !== 'narrator');
 }
 
+export function resolveBackgroundPathById(
+  backgroundId?: string | null,
+  registry?: AssetRegistry | null
+): string | null {
+  if (!backgroundId) return null;
+  return registry?.backgrounds[backgroundId]?.path ?? null;
+}
+
 export function resolveBackgroundPath(scene: Scene, registry?: AssetRegistry | null): string {
   if (scene.backgroundId && registry?.backgrounds[scene.backgroundId]?.path) {
     return registry.backgrounds[scene.backgroundId].path;
@@ -235,6 +243,19 @@ export function preloadSceneAssets(
 ): void {
   const bgPath = resolveBackgroundPath(scene, registry);
   if (bgPath) preloadImageUrl(bgPath);
+
+  for (const route of scene.endingRoutes ?? []) {
+    const endBg = resolveBackgroundPathById(route.backgroundId, registry);
+    if (endBg) preloadImageUrl(endBg);
+  }
+  for (const dlg of scene.dialogues) {
+    const dlgBg = resolveBackgroundPathById(dlg.backgroundId, registry);
+    if (dlgBg) preloadImageUrl(dlgBg);
+    for (const variant of dlg.variants ?? []) {
+      const varBg = resolveBackgroundPathById(variant.backgroundId, registry);
+      if (varBg) preloadImageUrl(varBg);
+    }
+  }
 
   if (config) {
     for (const placement of scene.characters) {

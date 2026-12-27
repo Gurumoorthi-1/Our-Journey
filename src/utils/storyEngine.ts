@@ -1,5 +1,6 @@
 import type {
   AssetRegistry,
+  BackgroundMood,
   Chapter,
   Character,
   CharacterExpression,
@@ -132,6 +133,9 @@ export function resolveDialogueVariant(
   text: string;
   expression?: CharacterExpression;
   romanticHighlight: boolean;
+  backgroundId?: string;
+  backgroundFadeMs?: number;
+  backgroundMood?: BackgroundMood;
   musicCategory?: Dialogue['musicCategory'];
   musicVolume?: number;
   musicFadeMs?: number;
@@ -168,6 +172,9 @@ export function resolveDialogueVariant(
       text: variant.text,
       expression: variant.expression ?? dialogue.expression,
       romanticHighlight: variant.romanticHighlight ?? baseHighlight,
+      backgroundId: variant.backgroundId,
+      backgroundFadeMs: variant.backgroundFadeMs,
+      backgroundMood: variant.backgroundMood,
       musicCategory: variant.musicCategory,
       musicVolume: variant.musicVolume,
       musicFadeMs: variant.musicFadeMs,
@@ -179,6 +186,123 @@ export function resolveDialogueVariant(
     expression: dialogue.expression,
     romanticHighlight: baseHighlight,
   };
+}
+
+/**
+ * Resolves the effective background ID and lighting mood at a specific dialogue index,
+ * respecting active ending routes, earlier dialogue overrides (for exact save/load restore),
+ * and the current dialogue/variant override.
+ */
+export function resolveActiveSceneBackground(
+  scene: Scene,
+  dialogueIndex: number,
+  stats: RelationshipStats,
+  activeEndingId?: string | null
+): {
+  backgroundId?: string;
+  backgroundAssetPath?: string;
+  backgroundMood: BackgroundMood;
+  fadeMs: number;
+} {
+  let backgroundId = scene.backgroundId;
+  let backgroundAssetPath = scene.backgroundAssetPath;
+  let backgroundMood: BackgroundMood = scene.backgroundMood ?? 'default';
+  let fadeMs = 650;
+
+  const activeEnding = activeEndingId
+    ? scene.endingRoutes?.find((r) => r.endingId === activeEndingId)
+    : undefined;
+  const endingStartIdx = activeEnding
+    ? findDialogueIndexById(scene, activeEnding.startDialogueId)
+    : -1;
+
+  // If currently inside an ending branch, apply ending background as the branch base
+  if (activeEnding && endingStartIdx >= 0 && dialogueIndex >= endingStartIdx) {
+    if (activeEnding.backgroundId) {
+      backgroundId = activeEnding.backgroundId;
+      backgroundAssetPath = undefined;
+    }
+    if (activeEnding.backgroundMood) {
+      backgroundMood = activeEnding.backgroundMood;
+    }
+    for (let i = endingStartIdx; i <= Math.min(dialogueIndex, scene.dialogues.length - 1); i++) {
+      const dlg = scene.dialogues[i];
+      if (!dlg) continue;
+      if (dlg.backgroundId) {
+        backgroundId = dlg.backgroundId;
+        backgroundAssetPath = undefined;
+      }
+      if (dlg.backgroundMood) {
+        backgroundMood = dlg.backgroundMood;
+      }
+      if (i === dialogueIndex) {
+        const variant = resolveDialogueVariant(dlg, stats);
+        if (variant.backgroundId) {
+          backgroundId = variant.backgroundId;
+          backgroundAssetPath = undefined;
+        }
+        if (variant.backgroundMood) {
+          backgroundMood = variant.backgroundMood;
+        }
+        fadeMs = variant.backgroundFadeMs ?? dlg.backgroundFadeMs ?? 650;
+      }
+    }
+    return { backgroundId, backgroundAssetPath, backgroundMood, fadeMs };
+  }
+
+  // Collect choice-branch dialogue IDs so branch-only mood/bg overrides never bleed into sibling branches
+  const branchOnlyIds = new Set<string>();
+  const queueIds: string[] = [];
+  for (const dlg of scene.dialogues) {
+    for (const ch of dlg.choices ?? []) {
+      if (ch.nextDialogueId && !branchOnlyIds.has(ch.nextDialogueId)) {
+        branchOnlyIds.add(ch.nextDialogueId);
+        queueIds.push(ch.nextDialogueId);
+      }
+    }
+  }
+  while (queueIds.length > 0) {
+    const id = queueIds.shift()!;
+    const idx = findDialogueIndexById(scene, id);
+    if (idx < 0) continue;
+    const d = scene.dialogues[idx];
+    // Stop propagating once a branch explicitly jumps to a convergence line
+    if (d.nextDialogueId) continue;
+    const next = scene.dialogues[idx + 1];
+    if (next && !branchOnlyIds.has(next.id)) {
+      branchOnlyIds.add(next.id);
+      queueIds.push(next.id);
+    }
+  }
+
+  // Otherwise scan sequentially up to the active dialogue (skipping branch-only lines)
+  const clampedIdx = Math.min(Math.max(0, dialogueIndex), scene.dialogues.length - 1);
+  for (let i = 0; i <= clampedIdx; i++) {
+    const dlg = scene.dialogues[i];
+    if (!dlg) continue;
+    const isCurrent = i === clampedIdx;
+    if (!isCurrent && branchOnlyIds.has(dlg.id)) continue;
+    if (dlg.backgroundId) {
+      backgroundId = dlg.backgroundId;
+      backgroundAssetPath = undefined;
+    }
+    if (dlg.backgroundMood) {
+      backgroundMood = dlg.backgroundMood;
+    }
+    if (isCurrent) {
+      const variant = resolveDialogueVariant(dlg, stats);
+      if (variant.backgroundId) {
+        backgroundId = variant.backgroundId;
+        backgroundAssetPath = undefined;
+      }
+      if (variant.backgroundMood) {
+        backgroundMood = variant.backgroundMood;
+      }
+      fadeMs = variant.backgroundFadeMs ?? dlg.backgroundFadeMs ?? 650;
+    }
+  }
+
+  return { backgroundId, backgroundAssetPath, backgroundMood, fadeMs };
 }
 
 export function selectEndingRoute(scene: Scene, stats: RelationshipStats): EndingRoute | null {
@@ -364,6 +488,11 @@ export function validateStoryGraph(
             `Ending "${route.endingId}" references unknown musicCategory "${route.musicCategory}"`
           );
         }
+        if (route.backgroundId && !assets.backgrounds[route.backgroundId]) {
+          errors.push(
+            `Ending "${route.endingId}" references unknown backgroundId "${route.backgroundId}"`
+          );
+        }
       }
 
       const placedChars = new Set(scene.characters.map((c) => c.characterId));
@@ -433,6 +562,14 @@ export function validateStoryGraph(
               `Variant in "${dlg.id}" references unknown musicCategory "${variant.musicCategory}"`
             );
           }
+          if (variant.backgroundId && !assets.backgrounds[variant.backgroundId]) {
+            errors.push(
+              `Variant in "${dlg.id}" references unknown backgroundId "${variant.backgroundId}"`
+            );
+          }
+        }
+        if (dlg.backgroundId && !assets.backgrounds[dlg.backgroundId]) {
+          errors.push(`Dialogue "${dlg.id}" references unknown backgroundId "${dlg.backgroundId}"`);
         }
 
         if (dlg.choices?.length) {

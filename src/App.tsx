@@ -16,6 +16,10 @@ import {
   loadAssetRegistry,
   loadGameConfig,
   loadMemories,
+  resolveDialogueAmbientPath,
+  resolveDialogueMusicPath,
+  resolveSceneAmbientPath,
+  resolveSceneMusicPath,
 } from './utils/storyLoader';
 
 export function App() {
@@ -23,6 +27,10 @@ export function App() {
   const loadStatus = useGameStore((s) => s.loadStatus);
   const audioUnlocked = useGameStore((s) => s.audioUnlocked);
   const assetRegistry = useGameStore((s) => s.assetRegistry);
+  const chapters = useGameStore((s) => s.chapters);
+  const currentChapterId = useGameStore((s) => s.currentChapterId);
+  const currentSceneId = useGameStore((s) => s.currentSceneId);
+  const currentDialogueId = useGameStore((s) => s.currentDialogueId);
   const setLoadStatus = useGameStore((s) => s.setLoadStatus);
   const initializeStory = useGameStore((s) => s.initializeStory);
   const unlockAudio = useGameStore((s) => s.unlockAudio);
@@ -95,6 +103,27 @@ export function App() {
     };
   }, [audioUnlocked, unlockAudio]);
 
+  // Pre-decode menu + current/initial chapter's opening audio so Start/Continue plays instantly
+  useEffect(() => {
+    if (loadStatus !== 'ready' || !assetRegistry) return;
+    const savedChapter = chapters.find((c) => c.id === currentChapterId) ?? chapters[0];
+    const savedScene =
+      savedChapter?.scenes.find((s) => s.id === currentSceneId) ?? savedChapter?.scenes[0];
+    const savedDlg =
+      savedScene?.dialogues.find((d) => d.id === currentDialogueId) ?? savedScene?.dialogues[0];
+    const firstChapterScene = chapters[0]?.scenes[0];
+
+    audioEngine.warmTracks([
+      assetRegistry.audio?.music.menu,
+      savedScene ? resolveSceneMusicPath(savedScene, assetRegistry) : null,
+      savedScene ? resolveSceneAmbientPath(savedScene, assetRegistry) : null,
+      savedDlg ? resolveDialogueMusicPath(savedDlg, null, assetRegistry) : null,
+      savedDlg ? resolveDialogueAmbientPath(savedDlg, assetRegistry) : null,
+      firstChapterScene ? resolveSceneMusicPath(firstChapterScene, assetRegistry) : null,
+      firstChapterScene ? resolveSceneAmbientPath(firstChapterScene, assetRegistry) : null,
+    ]);
+  }, [loadStatus, assetRegistry, chapters, currentChapterId, currentSceneId, currentDialogueId]);
+
   // Play menu-theme only on menu screens (Title & Chapter Selection); crossfades to scene BGM in-game
   useEffect(() => {
     if (loadStatus !== 'ready' || !audioUnlocked) return;
@@ -105,7 +134,8 @@ export function App() {
     ) {
       const menuMusic = assetRegistry?.audio?.music.menu;
       if (menuMusic) {
-        audioEngine.playMusic(menuMusic, 600);
+        audioEngine.stopAmbient(350);
+        audioEngine.playMusic(menuMusic, 450);
       }
     }
   }, [loadStatus, audioUnlocked, currentScreen, assetRegistry]);

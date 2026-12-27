@@ -9,17 +9,47 @@
     "cafe": {
       "id": "cafe",
       "path": "/assets/backgrounds/cafe.svg",
-      "label": "Corner Cafe"
+      "label": "Corner Cafe (Placeholder)"
     },
     "garden": {
       "id": "garden",
       "path": "/assets/backgrounds/garden.svg",
-      "label": "Garden Walkway"
+      "label": "Garden Walkway (Placeholder)"
     },
     "sunset": {
       "id": "sunset",
       "path": "/assets/backgrounds/sunset.svg",
-      "label": "Golden Terrace"
+      "label": "Golden Terrace (Placeholder)"
+    },
+    "ch01-school-ground": {
+      "id": "ch01-school-ground",
+      "path": "/assets/backgrounds/chapter-01/ch01-school-ground.jpg",
+      "label": "9th School Campus & Kabaddi/Football Ground"
+    },
+    "ch01-classroom-day": {
+      "id": "ch01-classroom-day",
+      "path": "/assets/backgrounds/chapter-01/ch01-classroom-day.jpg",
+      "label": "9th Standard Classroom — Warm Afternoon"
+    },
+    "ch01-courtyard-lunch": {
+      "id": "ch01-courtyard-lunch",
+      "path": "/assets/backgrounds/chapter-01/ch01-courtyard-lunch.jpg",
+      "label": "School Courtyard — Shaded Neem Tree Lunch"
+    },
+    "ch02-school-corridor": {
+      "id": "ch02-school-corridor",
+      "path": "/assets/backgrounds/chapter-02/ch02-school-corridor.jpg",
+      "label": "School Verandah Corridor — Muted Afternoon"
+    },
+    "ch02-classroom-10th": {
+      "id": "ch02-classroom-10th",
+      "path": "/assets/backgrounds/chapter-02/ch02-classroom-10th.jpg",
+      "label": "10th Standard Classroom — Rear Diagonal View"
+    },
+    "ch02-staffroom-doorway": {
+      "id": "ch02-staffroom-doorway",
+      "path": "/assets/backgrounds/chapter-02/ch02-staffroom-doorway.jpg",
+      "label": "Staff Room Doorway — Overcast Corridor"
     }
   },
   "characters": {

@@ -85,6 +85,7 @@
       "id": "ch04-scene-02",
       "title": "WhatsApp Status Test — \"Aama\"",
       "backgroundId": "cafe",
+      "backgroundMood": "warm-golden",
       "characters": [
         {
           "characterId": "boy",
@@ -232,6 +233,7 @@
           "pose": "standing",
           "soundEffect": "romantic",
           "romanticHighlight": true,
+          "backgroundMood": "starlit-romantic",
           "musicCategory": "midnight-promise",
           "musicFadeMs": 750,
           "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.0 }
@@ -281,6 +283,7 @@
       "id": "ch04-scene-03",
       "title": "Midnight Call — \"Will You Marry Me?\"",
       "backgroundId": "sunset",
+      "backgroundMood": "starlit-romantic",
       "romanticHighlight": true,
       "unlockMemoryId": "mem-midnight-yes",
       "characters": [
@@ -384,6 +387,7 @@
       "id": "ch04-scene-04",
       "title": "Next Morning — Telling Amma",
       "backgroundId": "garden",
+      "backgroundMood": "warm-golden",
       "characters": [
         {
           "characterId": "boy",

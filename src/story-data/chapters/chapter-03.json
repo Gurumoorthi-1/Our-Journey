@@ -8,6 +8,7 @@
       "id": "ch03-scene-01",
       "title": "Morning Bus Stop — Separate Schools",
       "backgroundId": "garden",
+      "backgroundMood": "blue-hour",
       "characters": [
         {
           "characterId": "boy",
@@ -77,6 +78,7 @@
       "id": "ch03-scene-02",
       "title": "School Gate — Seven Months & a Number",
       "backgroundId": "sunset",
+      "backgroundMood": "warm-golden",
       "unlockMemoryId": "mem-phone-number",
       "characters": [
         {
@@ -160,6 +162,7 @@
       "id": "ch03-scene-03",
       "title": "Evening Texts — \"No, I'm Not Interested\"",
       "backgroundId": "sunset",
+      "backgroundMood": "blue-hour",
       "characters": [
         {
           "characterId": "boy",
@@ -239,6 +242,7 @@
           "text": "Simple — 'No, I'm not interested'-nu solliruven! Ippo edhuvum venaam pa.",
           "expression": "neutral",
           "pose": "standing",
+          "backgroundMood": "cool-melancholy",
           "musicVolume": 0.28,
           "musicFadeMs": 420,
           "cameraEffect": { "preset": "girl-close-up", "durationSeconds": 0.95 }

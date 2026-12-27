@@ -125,12 +125,27 @@ export interface DialogueChoice {
   effects?: DialogueChoiceEffect;
 }
 
+export type BackgroundMood =
+  | 'default'
+  | 'warm-golden'
+  | 'cool-tense'
+  | 'cool-muted'
+  | 'rainy-melancholy'
+  | 'twilight-hope'
+  | 'blue-hour'
+  | 'cool-melancholy'
+  | 'starlit-romantic'
+  | 'lavender-dream';
+
 export interface DialogueVariant {
   tone?: RelationshipTone;
   minScore?: Partial<RelationshipStats> & { total?: number };
   text: string;
   expression?: CharacterExpression;
   romanticHighlight?: boolean;
+  backgroundId?: string;
+  backgroundFadeMs?: number;
+  backgroundMood?: BackgroundMood;
   musicCategory?: MusicCategory;
   musicVolume?: number;
   musicFadeMs?: number;
@@ -144,6 +159,8 @@ export interface EndingRoute {
   subtitle: string;
   badge: string;
   summary: string;
+  backgroundId?: string;
+  backgroundMood?: BackgroundMood;
   musicCategory?: MusicCategory;
   romanticHighlight?: boolean;
   unlockMemoryId?: string;
@@ -174,6 +191,9 @@ export interface Dialogue {
   pose?: CharacterPose;
   voiceAudio?: string;
   soundEffect?: string;
+  backgroundId?: string;
+  backgroundFadeMs?: number;
+  backgroundMood?: BackgroundMood;
   music?: string;
   musicCategory?: MusicCategory;
   musicVolume?: number;
@@ -209,6 +229,7 @@ export interface Scene {
   title: string;
   backgroundId?: string;
   backgroundAssetPath?: string;
+  backgroundMood?: BackgroundMood;
   characters: SceneCharacterPlacement[];
   audio?: AudioConfig;
   transition: SceneTransition;

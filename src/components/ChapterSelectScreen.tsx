@@ -1,7 +1,12 @@
+import { useEffect } from 'react';
 import { ArrowLeft, CheckCircle2, Images, Lock, Play, RotateCcw } from 'lucide-react';
-import { playUiSfx } from '../audio/audioEngine';
+import { audioEngine, playUiSfx } from '../audio/audioEngine';
 import { useGameStore } from '../state/gameStore';
-import { resolveSfxPath } from '../utils/storyLoader';
+import {
+  resolveSceneAmbientPath,
+  resolveSceneMusicPath,
+  resolveSfxPath,
+} from '../utils/storyLoader';
 import { AudioSettingsControl } from './AudioSettingsControl';
 import { MenuAmbientParticles } from './MenuAmbientParticles';
 
@@ -18,6 +23,31 @@ export function ChapterSelectScreen() {
   const setScreen = useGameStore((s) => s.setScreen);
 
   const menuBgPath = assetRegistry?.backgrounds.menu?.path ?? null;
+
+  // Pre-decode opening BGM for unlocked chapters so clicking Play starts music immediately
+  useEffect(() => {
+    if (!assetRegistry) return;
+    const urls: Array<string | null> = [];
+    for (const ch of chapters) {
+      if (!unlockedChapterIds.includes(ch.id)) continue;
+      const firstScene = ch.scenes[0];
+      if (!firstScene) continue;
+      urls.push(resolveSceneMusicPath(firstScene, assetRegistry));
+      urls.push(resolveSceneAmbientPath(firstScene, assetRegistry));
+    }
+    audioEngine.warmTracks(urls);
+  }, [assetRegistry, chapters, unlockedChapterIds]);
+
+  const warmChapterAudio = (chapterId: string) => {
+    if (!assetRegistry) return;
+    const ch = chapters.find((c) => c.id === chapterId);
+    const firstScene = ch?.scenes[0];
+    if (!firstScene) return;
+    audioEngine.warmTracks([
+      resolveSceneMusicPath(firstScene, assetRegistry),
+      resolveSceneAmbientPath(firstScene, assetRegistry),
+    ]);
+  };
 
   const triggerButtonSfx = () => {
     unlockAudio();
@@ -141,6 +171,8 @@ export function ChapterSelectScreen() {
                       {isUnlocked ? (
                         <button
                           type="button"
+                          onMouseEnter={() => warmChapterAudio(chapter.id)}
+                          onFocus={() => warmChapterAudio(chapter.id)}
                           onClick={() => {
                             triggerButtonSfx();
                             startChapter(chapter.id, { resetBranchState: isCompleted });

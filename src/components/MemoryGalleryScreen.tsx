@@ -51,7 +51,8 @@ export function MemoryGalleryScreen() {
   const [filter, setFilter] = useState<GalleryFilter>('all');
   const [selectedMemory, setSelectedMemory] = useState<MemoryEntry | null>(null);
 
-  const menuBgPath = assetRegistry?.backgrounds.menu?.path ?? null;
+  const menuBgPath =
+    assetRegistry?.backgrounds.menu?.path || assetRegistry?.fallbacks?.background || null;
 
   const chapterLabelById = useMemo(() => {
     const map = new Map<string, string>();
@@ -178,7 +179,11 @@ export function MemoryGalleryScreen() {
                 const isUnlocked = unlockedMemoryIds.includes(memory.id);
                 const moodStyle = MOOD_STYLES[memory.mood] ?? MOOD_STYLES.milestone;
                 const MoodIcon = moodStyle.icon;
-                const imagePath = resolveMemoryImagePath(memory, assetRegistry);
+                const resolvedPath = resolveMemoryImagePath(memory, assetRegistry);
+                const imagePath =
+                  resolvedPath ||
+                  assetRegistry?.fallbacks?.background ||
+                  '/assets/backgrounds/sunset.svg';
                 const chapterLabel = chapterLabelById.get(memory.chapterId) ?? 'Story';
 
                 if (!isUnlocked) {
@@ -217,7 +222,7 @@ export function MemoryGalleryScreen() {
                     className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-rose-200/20 bg-[#171322]/90 text-left shadow-xl backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-rose-200/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
                   >
                     <div className="relative h-40 w-full overflow-hidden bg-[#120d17]">
-                      {imagePath && (
+                      {imagePath.trim().length > 0 && (
                         <img
                           src={imagePath}
                           alt={memory.title}
@@ -281,13 +286,19 @@ export function MemoryGalleryScreen() {
             </button>
 
             <div className="relative h-60 w-full overflow-hidden bg-[#120d17] sm:h-72">
-              {resolveMemoryImagePath(selectedMemory, assetRegistry) && (
-                <img
-                  src={resolveMemoryImagePath(selectedMemory, assetRegistry)}
-                  alt={selectedMemory.title}
-                  className="h-full w-full object-cover"
-                />
-              )}
+              {(() => {
+                const modalImg =
+                  resolveMemoryImagePath(selectedMemory, assetRegistry) ||
+                  assetRegistry?.fallbacks?.background ||
+                  '/assets/backgrounds/sunset.svg';
+                return modalImg.trim().length > 0 ? (
+                  <img
+                    src={modalImg}
+                    alt={selectedMemory.title}
+                    className="h-full w-full object-cover"
+                  />
+                ) : null;
+              })()}
               <div
                 className={`pointer-events-none absolute inset-0 bg-gradient-to-b ${
                   (MOOD_STYLES[selectedMemory.mood] ?? MOOD_STYLES.milestone).overlay

@@ -7,7 +7,8 @@
     {
       "id": "ch02-scene-01",
       "title": "School Corridor — Priya's Jealousy",
-      "backgroundId": "garden",
+      "backgroundId": "ch02-school-corridor",
+      "backgroundMood": "default",
       "characters": [
         {
           "characterId": "priya",
@@ -63,6 +64,7 @@
           "speakerId": "narrator",
           "text": "Aana Priya manasula oru poraamai start aagiduchu. Gomathi ellar kittayum — especially boys kitta — free-a pesuratha paathu avalukku pidikkala.",
           "characterExpressions": { "priya": "thoughtful" },
+          "backgroundMood": "cool-tense",
           "cameraEffect": { "preset": "pan", "panX": -14, "durationSeconds": 1.2 }
         },
         {
@@ -96,7 +98,8 @@
     {
       "id": "ch02-scene-02",
       "title": "10th Classroom — Eyebrows & Hidden Crushes",
-      "backgroundId": "cafe",
+      "backgroundId": "ch02-classroom-10th",
+      "backgroundMood": "default",
       "characters": [
         {
           "characterId": "boy",
@@ -208,6 +211,7 @@
           "pose": "standing",
           "soundEffect": "romantic",
           "romanticHighlight": true,
+          "backgroundMood": "warm-golden",
           "musicCategory": "first-spark",
           "musicFadeMs": 700,
           "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.9 }
@@ -269,6 +273,7 @@
           "speakerId": "narrator",
           "text": "Aana Gomathi-ku oru vishayam theriyadhu — antha 10th standard-la Guru manasula Sreeja-ngura vera oru ponnu mela crush irundhuchu.",
           "characterExpressions": { "sreeja": "shy" },
+          "backgroundMood": "cool-muted",
           "musicCategory": "quiet-longing",
           "musicFadeMs": 850,
           "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 1.1 }
@@ -287,7 +292,8 @@
     {
       "id": "ch02-scene-03",
       "title": "10th Classroom — Diary Note & Warning",
-      "backgroundId": "cafe",
+      "backgroundId": "ch02-classroom-10th",
+      "backgroundMood": "cool-muted",
       "characters": [
         {
           "characterId": "priya",
@@ -333,6 +339,9 @@
           "speakerId": "narrator",
           "text": "Aana antha note Priya kannula pattuduchu. Yosikkama Priya adha eduthu straight-a English Miss kitta koduthuttaa!",
           "characterExpressions": { "priya": "angry" },
+          "backgroundId": "ch02-staffroom-doorway",
+          "backgroundFadeMs": 700,
+          "backgroundMood": "cool-tense",
           "musicCategory": "corridor-tension",
           "musicVolume": 1.0,
           "musicFadeMs": 450,
@@ -370,6 +379,7 @@
       "id": "ch02-scene-04",
       "title": "Palani Home — Lockdown & Letting Go",
       "backgroundId": "sunset",
+      "backgroundMood": "rainy-melancholy",
       "characters": [
         {
           "characterId": "girl",
@@ -435,6 +445,7 @@
           "id": "ch02-sc04-dlg06",
           "speakerId": "narrator",
           "text": "Lockdown jannal-ku veliya iruttu paravudhu. Aana Gomathi-ku theriyadhu — vera vera school-la padichalum, Guru kooda ava kadhai innum mudiyala.",
+          "backgroundMood": "twilight-hope",
           "musicCategory": "quiet-longing",
           "musicVolume": 0.86,
           "musicFadeMs": 1100,

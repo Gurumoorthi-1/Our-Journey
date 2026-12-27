@@ -5,7 +5,7 @@
       "title": "Snacks Money & First Glance",
       "chapterId": "chapter-01",
       "sceneId": "ch01-scene-01",
-      "imageId": "garden",
+      "imageId": "ch01-school-ground",
       "caption": "9th standard ground-la Guru-oda friend snacks money ketta antha naal — rendu perum pesala, aana oru chinna eye-contact dhaan kadhaiya start pannuchu.",
       "unlockHint": "Play Chapter 1: First Impressions",
       "mood": "playful"
@@ -15,7 +15,7 @@
       "title": "Wrong Answer Punishment",
       "chapterId": "chapter-01",
       "sceneId": "ch01-scene-03",
-      "imageId": "cafe",
+      "imageId": "ch01-classroom-day",
       "caption": "Minus-a plus-nu thappa sonna udane, Gomathi takkunu Guru-oda lip-a pidichu ilutha antha classroom spark!",
       "unlockHint": "Make a choice during the lip-pull scene in Chapter 1",
       "mood": "playful"
@@ -25,7 +25,7 @@
       "title": "Maths Sir's Lunch Box",
       "chapterId": "chapter-01",
       "sceneId": "ch01-scene-04",
-      "imageId": "garden",
+      "imageId": "ch01-courtyard-lunch",
       "caption": "Maths Sir kodutha saapada rendu perum ooti vittukitta antha lunch break — Guru manasula irundha thappana abiprayam full-a maariduchu.",
       "unlockHint": "Reach the Courtyard Lunch scene in Chapter 1",
       "mood": "caring"
@@ -35,7 +35,7 @@
       "title": "The Eyebrow Signal",
       "chapterId": "chapter-02",
       "sceneId": "ch02-scene-02",
-      "imageId": "cafe",
+      "imageId": "ch02-classroom-10th",
       "caption": "10th standard class-la Kavipriya kooda sanda vandha aprm, Guru-kku eyebrow mela keela thookki pesuna antha cute turning point.",
       "unlockHint": "Make a choice during Chapter 2's classroom moment",
       "mood": "playful"
@@ -107,7 +107,7 @@
       "title": "Ending: 9th to Forever",
       "chapterId": "chapter-05",
       "sceneId": "ch05-scene-03",
-      "imageId": "menu",
+      "imageId": "sunset",
       "caption": "Romantic Cinematic Ending — Chennai skyline-um Palani vaanamum onnu serndhu, Nayani & Nayanithan dreams-oda oru timeless forever.",
       "unlockHint": "Unlock the Romantic Cinematic Ending in Chapter 5",
       "mood": "romantic",

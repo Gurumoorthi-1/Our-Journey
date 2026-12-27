@@ -7,7 +7,8 @@
     {
       "id": "ch01-scene-01",
       "title": "School Campus & Ground — First Impressions",
-      "backgroundId": "garden",
+      "backgroundId": "ch01-school-ground",
+      "backgroundMood": "default",
       "unlockMemoryId": "mem-snacks-spark",
       "characters": [
         {
@@ -114,7 +115,8 @@
     {
       "id": "ch01-scene-02",
       "title": "9th Classroom — First Questions",
-      "backgroundId": "cafe",
+      "backgroundId": "ch01-classroom-day",
+      "backgroundMood": "default",
       "characters": [
         {
           "characterId": "boy",
@@ -207,7 +209,8 @@
     {
       "id": "ch01-scene-03",
       "title": "9th Classroom — The Lip-Pull Moment",
-      "backgroundId": "cafe",
+      "backgroundId": "ch01-classroom-day",
+      "backgroundMood": "default",
       "characters": [
         {
           "characterId": "boy",
@@ -351,6 +354,7 @@
           "pose": "standing",
           "soundEffect": "romantic",
           "romanticHighlight": true,
+          "backgroundMood": "warm-golden",
           "musicCategory": "first-spark",
           "musicFadeMs": 750,
           "cameraEffect": { "preset": "boy-close-up", "durationSeconds": 0.95 }
@@ -388,6 +392,7 @@
               "text": "Aana unmaiya sollanum-na... indha classroom ippo munna vida romba special-a feel aagudhu.",
               "expression": "shy",
               "romanticHighlight": true,
+              "backgroundMood": "warm-golden",
               "musicCategory": "first-spark",
               "musicFadeMs": 850
             }
@@ -398,7 +403,8 @@
     {
       "id": "ch01-scene-04",
       "title": "School Courtyard — Maths Sir's Food",
-      "backgroundId": "garden",
+      "backgroundId": "ch01-courtyard-lunch",
+      "backgroundMood": "default",
       "unlockMemoryId": "mem-lunch-feed",
       "characters": [
         {
@@ -471,6 +477,7 @@
           "text": "Friends sirichitte irukka, Gomathi thannoda kaiyaala Guru-ku ooti vidra. Appo oru hesitation-oda Guru-vum avalukku thiruppi ooti vidraan.",
           "soundEffect": "romantic",
           "romanticHighlight": true,
+          "backgroundMood": "warm-golden",
           "musicVolume": 1.0,
           "musicFadeMs": 750,
           "cameraEffect": { "preset": "slow-zoom", "durationSeconds": 1.3 }
